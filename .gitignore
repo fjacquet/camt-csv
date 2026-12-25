@@ -41,7 +41,6 @@ Thumbs.db
 .vscode/
 .idea/
 .DS_Store
-go.mod
 # database/creditors.yaml
 # database/debtors.yaml
 sbom.json
