@@ -23,7 +23,7 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 
 ## Module
 
-- Module: `fjacquet/camt-csv`, Go 1.27.2+
+- Module: `fjacquet/camt-csv`, Go 1.27.5+
 - PDF support requires `poppler-utils` (`pdftotext` CLI)
 
 ## Architecture Overview
