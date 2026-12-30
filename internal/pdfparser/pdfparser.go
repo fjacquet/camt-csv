@@ -67,6 +67,10 @@ func ParseWithExtractorAndCategorizer(ctx context.Context, r io.Reader, extracto
 	logger.Debug("Extracted PDF text for processing",
 		logging.Field{Key: "text_length", Value: len(text)})
 
+	if isReka(text) {
+		return parseReka(ctx, text, logger, categorizer)
+	}
+
 	// Preprocess the text to clean it up and identify transaction blocks
 	processedText := preProcessText(text)
 

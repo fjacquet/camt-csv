@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-30
+
+### Added
+
+- Convert the PDF statement of a Reka-Pay account, in French. The balance after each row tells debit from credit and proves the amount.
+
 ## [4.6.0] - 2026-12-30
 
 ### Added
