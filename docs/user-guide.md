@@ -432,6 +432,7 @@ export CAMT_DATA_DIRECTORY="/path/to/custom/data"
 **Supported Types**:
 
 - Viseca credit card statements (specialized parsing)
+- Reka-Pay account statements, in French: the balance after each row gives the sense of its amount and proves it, so a row that does not add up refuses the file. The balance before the first row is logged (`opening_balance`)
 - Generic bank statement PDFs
 
 **Requirements**: `pdftotext` must be installed

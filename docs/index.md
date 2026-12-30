@@ -36,7 +36,7 @@ go build
 | Format | `--from` value | Description |
 |--------|-----------------|-------------|
 | CAMT.053 XML | `camt` | ISO 20022 bank statements |
-| PDF | `pdf` | PDF bank statements (Viseca, generic) |
+| PDF | `pdf` | PDF statements (Viseca, Reka-Pay in French, generic) |
 | Revolut CSV | `revolut` | Revolut app CSV exports |
 | Revolut Crypto CSV | `revolut-crypto` | Revolut crypto account exports |
 | Revolut Investment CSV | `revolut-investment` | Revolut investment transactions |
