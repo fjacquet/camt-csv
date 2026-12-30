@@ -40,7 +40,7 @@ skipped, so a report cannot overwrite a change you made afterwards.
 ## Rules
 
 - A category you chose is replaced only by a **direct mapping** (an exact match
-  on the party name). **Keyword**, **semantic** and **AI** results only fill
+  on the party name). **Family**, **keyword**, **semantic** and **AI** results only fill
   empty or unknown categories (`Divers`, `Non Classé`, `Autre`, `Uncategorized`,
   `Uncategorized (AI)`). Keyword matching proved too loose to overrule a choice:
   on real data it swapped near-synonyms such as Transferts and Virements.

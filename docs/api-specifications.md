@@ -195,8 +195,9 @@ type FullParser interface {
 **Categorization Algorithm**:
 
 1. **Direct Mapping**: Check exact match in creditor/debtor mappings
-2. **Keyword Matching**: Match against category keywords
-3. **AI Fallback**: Use Gemini API if enabled and previous steps fail
+2. **Name Families**: Known names that read alike without shop number and town, or that begin alike
+3. **Keyword Matching**: Match against category keywords
+4. **AI Fallback**: Use Gemini API if enabled and previous steps fail
 
 **Rate Limiting**: AI calls limited by `GEMINI_REQUESTS_PER_MINUTE`
 

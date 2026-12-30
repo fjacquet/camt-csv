@@ -100,12 +100,13 @@ New parsers are registered inline in `internal/container/container.go` (`NewCont
 
 **Format Detection** (`internal/container/detect.go`): `Container.DetectParser(path)` asks each parser's `ValidateFormat` in turn and returns the first that accepts the file; it backs the `convert` command. Adding a parser means adding it to `detectionOrder` — and its `ValidateFormat` must be specific enough to reject other formats, or detection breaks for everyone. `TestDetectParser_ValidatorsDoNotOverlap` enforces this by running every sample past every validator. `detectionOrder` also defines the set of valid `--from` values (`cmd/common.ParserTypeNames`), so a parser missing from it is unreachable by any route, not just auto-detection.
 
-**Four-Tier Categorization** (`internal/categorizer/`):
+**Five-Tier Categorization** (`internal/categorizer/`):
 
 1. Direct mapping - exact match from `database/creditors.yaml` / `database/debitors.yaml`
-2. Keyword matching - rules from `database/categories.yaml`
-3. Semantic search - vector embedding similarity via Gemini embeddings (`semantic_strategy.go`)
-4. AI fallback - Gemini API via `AIClient` interface (testable abstraction)
+2. Name families - the category of the known names that read alike without shop number and town, or that begin alike (`family.go`, ADR-022); the cleaning comes from `github.com/fjacquet/talent/statement`
+3. Keyword matching - rules from `database/categories.yaml`, the town left out
+4. Semantic search - vector embedding similarity via Gemini embeddings (`semantic_strategy.go`)
+5. AI fallback - Gemini API via `AIClient` interface (testable abstraction)
 
 When `--auto-learn` is enabled, AI results save directly to YAML files. When disabled (default), suggestions go to staging files (`database/staging_creditors.yaml`, `database/staging_debtors.yaml`) for manual review.
 
@@ -133,7 +134,7 @@ CLI usage: `camt-csv convert -i <input> -o <output> --format standard|icompta|ju
   - `config/` - Viper-based hierarchical configuration
   - `store/` - YAML category database management
   - `common/` - Shared CSV utilities
-  - `icompta/` - Recategorize an iCompta database (`ic25.cdb`): read-only `store`, pure `policy`/`report`, `preview` loop, `apply` with backup. Command: `cmd/recategorize`. Real-category splits run only local tiers (`Categorizer.CategorizeLocal`) and only a direct mapping may override them; keyword/semantic/AI only fill empty or "unknown" ones. Tests build fixture databases, never the real file. See `docs/icompta-recategorize.md`. `link-transfers` (`cmd/linktransfers`) reuses the same store/backup/apply rails to link both sides of own-account transfers: scope is `--folder` only, pairs are matched by `MatchTransfers` (pure), and apply writes only `linkedSplit` and modification dates. See `docs/icompta-link-transfers.md`.
+  - `icompta/` - Recategorize an iCompta database (`ic25.cdb`): read-only `store`, pure `policy`/`report`, `preview` loop, `apply` with backup. Command: `cmd/recategorize`. Real-category splits run only local tiers (`Categorizer.CategorizeLocal`) and only a direct mapping may override them; family/keyword/semantic/AI only fill empty or "unknown" ones. Tests build fixture databases, never the real file. See `docs/icompta-recategorize.md`. `link-transfers` (`cmd/linktransfers`) reuses the same store/backup/apply rails to link both sides of own-account transfers: scope is `--folder` only, pairs are matched by `MatchTransfers` (pure), and apply writes only `linkedSplit` and modification dates. See `docs/icompta-link-transfers.md`.
 - `database/` - YAML configuration files for categorization rules
 
 ### Configuration Hierarchy

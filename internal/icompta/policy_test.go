@@ -18,6 +18,8 @@ func TestDecide(t *testing.T) {
 		{"empty filled by ai", "", Proposal{"Alimentation", TierAI}, ActionChange, ""},
 		{"unknown replaced by semantic", "Divers", Proposal{"Voiture", TierSemantic}, ActionChange, ""},
 		{"real never replaced by keyword", "Alimentation", Proposal{"Courses", TierKeyword}, ActionKeep, "does not override"},
+		{"real never replaced by a family", "Alimentation", Proposal{"Courses", TierFamily}, ActionKeep, "does not override"},
+		{"unknown filled by a family", "Divers", Proposal{"Courses", TierFamily}, ActionChange, ""},
 		{"unknown filled by keyword", "Divers", Proposal{"Courses", TierKeyword}, ActionChange, ""},
 		{"empty filled by keyword", "", Proposal{"Courses", TierKeyword}, ActionChange, ""},
 		{"real replaced by direct mapping", "Alimentation", Proposal{"Courses", TierDirectMapping}, ActionChange, ""},

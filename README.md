@@ -99,12 +99,13 @@ See the [User Guide](https://fjacquet.github.io/camt-csv/user-guide/) for the co
 
 ## Categorization
 
-Four-tier strategy pattern for transaction categorization:
+Five-tier strategy pattern for transaction categorization:
 
 1. **Direct Mapping** - Exact match from `creditors.yaml`/`debtors.yaml`
-2. **Keyword Matching** - Pattern rules from `categories.yaml`
-3. **Semantic Search** - Vector embedding similarity matching
-4. **AI Fallback** - Gemini API for unknown transactions (optional, requires `--ai-enabled`)
+2. **Name Families** - A branch never seen takes the category of the known names that read alike
+3. **Keyword Matching** - Pattern rules from `categories.yaml`
+4. **Semantic Search** - Vector embedding similarity matching
+5. **AI Fallback** - Gemini API for unknown transactions (optional, requires `--ai-enabled`)
 
 When `--auto-learn` is enabled, AI results are saved directly to the main YAML files. When disabled (the default), AI suggestions are saved to staging files (`database/staging_creditors.yaml`, `database/staging_debtors.yaml`) for manual review.
 

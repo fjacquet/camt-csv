@@ -104,10 +104,12 @@
   transaction.Category = models.CategoryUncategorized   // Not "Uncategorized"
   ```
 * **AIClient Interface**: When interacting with external AI services, define an `AIClient` interface to decouple the application from the specific AI provider. This allows for easier testing and swapping of AI backends.
-* **Strategy Pattern**: The categorization system uses the strategy pattern with three tiers:
+* **Strategy Pattern**: The categorization system uses the strategy pattern with five tiers:
   1. Direct mapping (exact match from YAML)
-  2. Keyword matching (rules from categories.yaml)
-  3. AI fallback (Gemini API via AIClient interface)
+  2. Name families (known names that read alike)
+  3. Keyword matching (rules from categories.yaml)
+  4. Semantic search (embeddings)
+  5. AI fallback (Gemini API via AIClient interface)
 
   This pattern allows for graceful degradation and testability through dependency injection.
 

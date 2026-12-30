@@ -10,6 +10,7 @@ import (
 // Categorization tiers, as reported in models.Category.Source.
 const (
 	TierDirectMapping = "direct_mapping"
+	TierFamily        = "family"
 	TierKeyword       = "keyword"
 	TierSemantic      = "semantic"
 	TierAI            = "ai"
