@@ -66,7 +66,7 @@ type Categorizer struct {
 // Note: log variable removed as part of dependency injection refactoring
 
 // NewCategorizer creates a new instance of Categorizer with the given AIClient, CategoryStore, logger, auto-learn setting, and semantic threshold.
-// NewCategorizer builds the four-tier categorizer.
+// NewCategorizer builds the five-tier categorizer.
 //
 // chatClient answers the AI tier; embeddingClient powers the semantic tier.
 // They are separate parameters because they are not always the same service:
@@ -166,6 +166,7 @@ func NewCategorizer(chatClient, embeddingClient AIClient, store CategoryStoreInt
 
 	c.strategies = []CategorizationStrategy{
 		NewDirectMappingStrategy(c.creditorMappings, c.debitorMappings, store, logger),
+		NewFamilyStrategy(c.creditorMappings, c.debitorMappings, logger),
 		NewKeywordStrategy(c.categories, store, logger),
 		NewSemanticStrategyWithCache(embeddingClient, logger, c.categories, semanticThreshold, embCache),
 		NewAIStrategy(chatClient, logger),
@@ -206,8 +207,8 @@ func (c *Categorizer) CategorizeTransaction(ctx context.Context, transaction Tra
 	return c.categorizeTransaction(ctx, transaction)
 }
 
-// CategorizeLocal tries only the tiers that need no network, direct mapping
-// and keyword matching, and reports whether one matched. It does not use the
+// CategorizeLocal tries only the tiers that need no network, direct mapping,
+// names that read alike and keyword matching, and reports whether one matched. It does not use the
 // batch cache and never auto-learns, so it is safe to run over a whole
 // database without spending embedding or AI quota.
 func (c *Categorizer) CategorizeLocal(ctx context.Context, transaction Transaction) (models.Category, bool) {
@@ -216,7 +217,7 @@ func (c *Categorizer) CategorizeLocal(ctx context.Context, transaction Transacti
 	}
 	for _, strategy := range c.strategies {
 		switch strategy.(type) {
-		case *DirectMappingStrategy, *KeywordStrategy:
+		case *DirectMappingStrategy, *FamilyStrategy, *KeywordStrategy:
 		default:
 			continue
 		}

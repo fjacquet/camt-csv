@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Categorize a shop never seen from the known names that read like it: the same name under another number or town, else at least three names that begin alike and agree at 90 %. This tier, `family`, runs between direct mappings and keywords (ADR-022).
+
+### Fixed
+
+- Leave out the town at the end of a card payment when matching keywords: `…, zurich ch` is no longer filed under the insurance of that name.
+
 ## [4.4.4] - 2026-12-30
 
 ### Changed

@@ -10,7 +10,7 @@ CAMT-CSV is a command-line tool that converts various financial statement format
 ## Key Features
 
 - **Multi-format Support**: CAMT.053 XML, PDF, Revolut CSV, Revolut Crypto CSV, Revolut Investment CSV, Selma CSV, Viseca CSV, and generic debit CSV
-- **Smart Categorization**: Four-tier hybrid approach using direct mapping, keyword matching, semantic vector search, and AI fallback
+- **Smart Categorization**: Five-tier hybrid approach using direct mapping, name families, keyword matching, semantic vector search, and AI fallback
 - **Dependency Injection Architecture**: Clean architecture with explicit dependencies through `Container` pattern
 - **Format Auto-Detection**: `convert` offers each file to every parser in turn and uses the first that recognizes it — no per-format command to remember
 - **Hierarchical Configuration**: Viper-based config supporting files, environment variables, and CLI flags

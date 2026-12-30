@@ -19,7 +19,7 @@ CAMT-CSV is a powerful command-line tool that converts various financial stateme
 ### Key Features
 
 - **Multi-format Support**: CAMT.053 XML, PDF bank statements, Revolut CSV (English and French locales), Revolut Crypto CSV, Revolut Investment CSV, Selma investment CSV, Viseca CSV, and generic debit CSV
-- **Smart Categorization**: Four-tier strategy pattern using direct mapping, keyword matching, semantic search, and AI fallback with auto-learning
+- **Smart Categorization**: Five-tier strategy pattern using direct mapping, name families, keyword matching, semantic search, and AI fallback with auto-learning
 - **Dependency Injection Architecture**: Clean architecture with explicit dependencies, eliminating global state
 - **Hierarchical Configuration**: Viper-based configuration system with config files, environment variables, and CLI flags
 - **Format Auto-Detection**: A single `convert` command offers each file to every parser in turn and uses the first that recognizes it; `--from <format>` pins one explicitly
@@ -344,11 +344,13 @@ Process every file in a directory by pointing `convert` at the directory instead
 
 ### Transaction Categorization
 
-CAMT-CSV uses a sophisticated three-tier categorization system:
+CAMT-CSV uses a sophisticated five-tier categorization system:
 
 1. **Direct Mapping** (fastest): Exact matches from learned patterns
-2. **Keyword Matching**: Local rules from `database/categories.yaml`
-3. **AI Categorization** (fallback): Gemini AI for unknown transactions
+2. **Name Families**: Known names that read alike, whatever the shop number and the town
+3. **Keyword Matching**: Local rules from `database/categories.yaml`
+4. **Semantic Search**: Categories close in meaning, through embeddings
+5. **AI Categorization** (fallback): Gemini AI for unknown transactions
 
 #### Customizing Categories
 
@@ -540,7 +542,7 @@ PDF.
 
 ### How Categorization Works
 
-CAMT-CSV uses a sophisticated **Strategy Pattern** with four-tier categorization:
+CAMT-CSV uses a sophisticated **Strategy Pattern** with five-tier categorization:
 
 1. **Direct Mapping Strategy** (Fastest):
    - Checks `database/creditors.yaml` and `database/debtors.yaml`
@@ -548,19 +550,24 @@ CAMT-CSV uses a sophisticated **Strategy Pattern** with four-tier categorization
    - Instant recognition for recurring transactions
    - No processing overhead
 
-2. **Keyword Strategy** (Local Processing):
+2. **Family Strategy** (Local Processing):
+   - Compares names without shop number, town or payment intermediary: `coop pronto 9999, sion ch` reads like `coop pronto 3521`
+   - Else takes the category of at least three known names that begin alike, when 90 % of them agree
+   - For an exception, add its exact name to the mapping file: it wins
+
+3. **Keyword Strategy** (Local Processing):
    - Uses pattern matching rules from `database/categories.yaml`
    - Matches against transaction descriptions and party names
    - Configurable keyword patterns and rules
    - No API calls required, fully local processing
 
-3. **Semantic Strategy** (Advanced Matching):
+4. **Semantic Strategy** (Advanced Matching):
    - Advanced pattern matching using semantic analysis
    - Handles variations in transaction descriptions
    - More intelligent than simple keyword matching
    - Still local processing, no external API calls
 
-4. **AI Strategy** (Optional Fallback):
+5. **AI Strategy** (Optional Fallback):
    - Fallback to Gemini AI when local methods fail
    - Context-aware analysis of transaction details
    - With `--auto-learn`: saves results directly to main YAML files

@@ -20,7 +20,7 @@ A single CLI tool that:
 
 1. Accepts any supported bank export format as input
 2. Parses and normalizes transactions into a unified internal model
-3. Categorizes transactions using a four-tier strategy (exact match → keyword → semantic embedding → AI)
+3. Categorizes transactions using a five-tier strategy (exact match → name family → keyword → semantic embedding → AI)
 4. Outputs iCompta-compatible CSV (or standard 29-column CSV for other uses)
 
 ---
@@ -145,20 +145,21 @@ For custom tooling, spreadsheet analysis, or other finance apps.
 
 ## 6. Transaction Categorization
 
-### Four-Tier Strategy Chain
+### Five-Tier Strategy Chain
 
 Categorization runs each strategy in order, stopping at the first match:
 
 ```
-DirectStrategy (1.00) → KeywordStrategy (0.95) → SemanticStrategy (0.90) → AIStrategy (0.80)
+DirectStrategy (1.00) → FamilyStrategy (0.97) → KeywordStrategy (0.95) → SemanticStrategy (0.90) → AIStrategy (0.80)
 ```
 
 | Tier | Mechanism | Speed | Source |
 |------|-----------|-------|--------|
 | 1. Direct | Exact string match on party name | Instant | `database/creditors.yaml` / `database/debtors.yaml` |
-| 2. Keyword | Regex/substring match | Fast | `database/categories.yaml` |
-| 3. Semantic | Cosine similarity on Gemini embeddings | Medium | Computed from `categories.yaml` |
-| 4. AI | Gemini generative API | Slow | Google Gemini API |
+| 2. Family | Known names alike without shop number and town, or beginning alike | Instant | The two files above |
+| 3. Keyword | Regex/substring match | Fast | `database/categories.yaml` |
+| 4. Semantic | Cosine similarity on Gemini embeddings | Medium | Computed from `categories.yaml` |
+| 5. AI | Gemini generative API | Slow | Google Gemini API |
 
 Each result carries a **confidence score** (1.00 → 0.80) for audit and filtering.
 
@@ -240,6 +241,7 @@ Automatically processes all matching files in the folder (non-recursive). `--out
 | ADR-018 | Multi-LLM provider support (OpenRouter + Gemini) |
 | ADR-019 | AI response parsing robustness |
 | ADR-020 | Preserve parser-internal categories |
+| ADR-022 | Name families: a fifth tier between direct mapping and keywords |
 
 Full ADR files: `docs/adr/`
 

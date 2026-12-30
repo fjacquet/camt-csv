@@ -257,11 +257,12 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 }
 ```
 
-**Four-Tier Strategy Approach:**
+**Five-Tier Strategy Approach:**
 1. **DirectMappingStrategy**: Exact name matches from creditors.yaml/debtors.yaml (fastest)
-2. **KeywordStrategy**: Pattern matching from categories.yaml (local processing)
-3. **SemanticStrategy**: Vector-based embedding similarity matching transactions to category concepts (local AI)
-4. **AIStrategy**: Gemini API fallback with rate limiting (optional, controlled by `autoLearnEnabled`)
+2. **FamilyStrategy**: Known names that read alike without shop number and town, or that begin alike (ADR-022)
+3. **KeywordStrategy**: Pattern matching from categories.yaml (local processing)
+4. **SemanticStrategy**: Vector-based embedding similarity matching transactions to category concepts (local AI)
+5. **AIStrategy**: Gemini API fallback with rate limiting (optional, controlled by `autoLearnEnabled`)
 
 **AI Result Persistence:**
 - **Auto-learn ON**: AI results saved directly to `creditors.yaml`/`debtors.yaml` (with backups)
