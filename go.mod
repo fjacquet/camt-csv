@@ -3,7 +3,7 @@ module fjacquet/camt-csv
 go 1.27.5
 
 require (
-	github.com/fjacquet/talent v0.13.2-0.20261230130031-cd61e7b88f07
+	github.com/fjacquet/talent v0.14.0
 	github.com/gocarina/gocsv v1.0.3
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1

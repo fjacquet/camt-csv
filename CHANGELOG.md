@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-30
+
 ### Added
 
 - Categorize a shop never seen from the known names that read like it: the same name under another number or town, else at least three names that begin alike and agree at 90 %. This tier, `family`, runs between direct mappings and keywords (ADR-022).
