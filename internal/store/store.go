@@ -285,7 +285,7 @@ func (s *CategoryStore) createBackup(filePath string) error {
 	}
 
 	// Set backup file permissions to match original (0644 for category mappings per SEC-03)
-	if err := os.Chmod(backupPath, models.PermissionNonSecretFile); err != nil {
+	if err := os.Chmod(backupPath, models.PermissionNonSecretFile); err != nil { // #nosec G302 -- category mappings are non-secret, 0644 intended (SEC-03)
 		return fmt.Errorf("error setting backup file permissions: %w", err)
 	}
 
@@ -449,7 +449,7 @@ func (s *CategoryStore) SaveCreditorMappings(mappings map[string]string) error {
 	}
 
 	// SECURITY: Creditor mappings are non-secret (just category mappings), use 0644 permissions
-	if err := os.WriteFile(filePath, data, models.PermissionNonSecretFile); err != nil {
+	if err := os.WriteFile(filePath, data, models.PermissionNonSecretFile); err != nil { // #nosec G306 -- category mappings are non-secret, 0644 intended (SEC-03)
 		return fmt.Errorf("error writing creditor mappings: %w", err)
 	}
 
@@ -508,7 +508,7 @@ func (s *CategoryStore) SaveDebtorMappings(mappings map[string]string) error {
 	}
 
 	// SECURITY: Debtor mappings are non-secret (just category mappings), use 0644 permissions
-	if err := os.WriteFile(filePath, data, models.PermissionNonSecretFile); err != nil {
+	if err := os.WriteFile(filePath, data, models.PermissionNonSecretFile); err != nil { // #nosec G306 -- category mappings are non-secret, 0644 intended (SEC-03)
 		return fmt.Errorf("error writing debtor mappings: %w", err)
 	}
 

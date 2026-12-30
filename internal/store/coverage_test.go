@@ -24,7 +24,7 @@ func TestCreateBackup_FileDoesNotExist(t *testing.T) {
 func TestCreateBackup_BackupDisabled(t *testing.T) {
 	tmpDir := t.TempDir()
 	file := filepath.Join(tmpDir, "test.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	s := NewCategoryStore("", "", "")
 	s.SetBackupConfig(false, "", "20060102_150405", DefaultBackupRetention)
@@ -39,7 +39,7 @@ func TestCreateBackup_BackupDisabled(t *testing.T) {
 func TestCreateBackup_CannotCreateBackupDir(t *testing.T) {
 	tmpDir := t.TempDir()
 	file := filepath.Join(tmpDir, "test.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	// Use a path under a file (not a directory) to force MkdirAll failure
 	blockingFile := filepath.Join(tmpDir, "blocker")
@@ -56,7 +56,7 @@ func TestCreateBackup_CannotCreateBackupDir(t *testing.T) {
 func TestCreateBackup_CannotOpenSourceFile(t *testing.T) {
 	tmpDir := t.TempDir()
 	file := filepath.Join(tmpDir, "test.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	s := NewCategoryStore("", "", "")
 
@@ -72,7 +72,7 @@ func TestCreateBackup_CannotOpenSourceFile(t *testing.T) {
 func TestCreateBackup_CannotCreateBackupFile(t *testing.T) {
 	tmpDir := t.TempDir()
 	file := filepath.Join(tmpDir, "test.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("data"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	// Create backup directory as read-only so backup file creation fails
 	backupDir := filepath.Join(tmpDir, "backups")
@@ -91,7 +91,7 @@ func TestCreateBackup_CannotCreateBackupFile(t *testing.T) {
 func TestCreateBackup_SameDirectoryAsOriginal(t *testing.T) {
 	tmpDir := t.TempDir()
 	file := filepath.Join(tmpDir, "creditors.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("original"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("original"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	s := NewCategoryStore("", "", "")
 	// backupDirectory is empty, so backup goes to same dir as original
@@ -135,7 +135,7 @@ func TestSaveCreditorMappings_ReadOnlyDirectory(t *testing.T) {
 	require.NoError(t, os.MkdirAll(readOnlyDir, 0750))
 
 	file := filepath.Join(readOnlyDir, "creditors.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("Test: Cat"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("Test: Cat"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	// Make directory read-only so backup file creation fails
 	require.NoError(t, os.Chmod(readOnlyDir, 0555))    // #nosec G302 -- restrictive for testing
@@ -174,7 +174,7 @@ func TestSaveDebtorMappings_ReadOnlyDirectory(t *testing.T) {
 	require.NoError(t, os.MkdirAll(readOnlyDir, 0750))
 
 	file := filepath.Join(readOnlyDir, "debtors.yaml")
-	require.NoError(t, os.WriteFile(file, []byte("Test: Cat"), models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(file, []byte("Test: Cat"), models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	require.NoError(t, os.Chmod(readOnlyDir, 0555))    // #nosec G302 -- restrictive for testing
 	defer func() { _ = os.Chmod(readOnlyDir, 0750) }() // #nosec G302 -- restore for cleanup
@@ -192,7 +192,7 @@ func TestSaveDebtorMappings_BackupCreatedBeforeSave(t *testing.T) {
 	initialMappings := map[string]string{"Original": "Category"}
 	data, err := yaml.Marshal(initialMappings)
 	require.NoError(t, err)
-	require.NoError(t, os.WriteFile(debtorsFile, data, models.PermissionNonSecretFile))
+	require.NoError(t, os.WriteFile(debtorsFile, data, models.PermissionNonSecretFile)) // #nosec G306 -- test file
 
 	s := NewCategoryStore("", "", debtorsFile)
 

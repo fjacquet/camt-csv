@@ -84,7 +84,7 @@ func (s *StagingStore) merge(filePath string, suggestions map[string]string) err
 	if err != nil {
 		return fmt.Errorf("error marshaling staging suggestions: %w", err)
 	}
-	if err := os.WriteFile(resolvedPath, data, models.PermissionNonSecretFile); err != nil {
+	if err := os.WriteFile(resolvedPath, data, models.PermissionNonSecretFile); err != nil { // #nosec G306 -- category mappings are non-secret, 0644 intended (SEC-03)
 		return fmt.Errorf("error writing staging file %s: %w", resolvedPath, err)
 	}
 	return nil
