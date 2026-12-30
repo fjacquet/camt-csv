@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"fjacquet/camt-csv/internal/config"
+	"fjacquet/camt-csv/internal/xlsx/xlsxtest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -67,6 +68,15 @@ BTC,Achat,0.001,50000.00,50.00,0.50,15 mars 2026 10:00:00`
 TRX2026031500001,000000XXXXXXXXXX,2026-03-15 15:12:22,2026-03-16 00:00:00,29.000,CHF,29.000,CHF,Coop,Montreux,CHE,BOOKED,Coop Montreux,merchant,1.000000`
 )
 
+func creditAgricoleXLSX(t *testing.T) string {
+	return string(xlsxtest.Workbook(t, false, []string{"Téléchargement du 30/12/2026"}, []string{"Compte de Dépôt n° 70000001111"},
+		[]string{"Date d'opération", "Libellé", "Débit euros", "Crédit euros"}))
+}
+
+func lendosphereXLSX(t *testing.T) string {
+	return string(xlsxtest.Workbook(t, true, []string{"Lendosphere - Mes transactions"}, []string{"Date transaction", "Détail", "Montant (€)"}))
+}
+
 // Every supported format must be recognized as itself. This is the contract the
 // `convert` command rests on.
 func TestDetectParser_RecognizesEveryFormat(t *testing.T) {
@@ -85,6 +95,8 @@ func TestDetectParser_RecognizesEveryFormat(t *testing.T) {
 		{"Revolut Crypto CSV", "crypto.csv", revolutCryptoCSV, RevolutCrypto},
 		{"Selma CSV", "selma.csv", selmaCSV, Selma},
 		{"Visa Debit CSV", "debit.csv", debitCSV, Debit},
+		{"Crédit Agricole XLSX", "ca.xlsx", creditAgricoleXLSX(t), CreditAgricole},
+		{"Lendosphere XLSX", "lendosphere.xlsx", lendosphereXLSX(t), Lendosphere},
 	}
 
 	for _, tt := range tests {
@@ -114,6 +126,8 @@ func TestDetectParser_ValidatorsDoNotOverlap(t *testing.T) {
 		Selma:             selmaCSV,
 		Debit:             debitCSV,
 		Viseca:            visecaCSV,
+		CreditAgricole:    creditAgricoleXLSX(t),
+		Lendosphere:       lendosphereXLSX(t),
 	}
 
 	for owner, content := range samples {

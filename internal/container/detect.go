@@ -7,7 +7,8 @@ import (
 // detectionOrder is the order in which parsers are offered a file during format
 // detection. Structurally distinctive formats come first — CAMT.053 is XML and
 // PDF has a magic header, so neither can be confused with a CSV — followed by
-// the CSV formats, each of which identifies itself by its exact header row.
+// the CSV formats, each of which identifies itself by its exact header row, then
+// the XLSX workbooks, which name themselves in their first cell.
 //
 // The order matters only as a tie-break; every validator in the list is
 // specific enough that at most one should accept a given file.
@@ -21,6 +22,8 @@ func detectionOrder() []ParserType {
 		Selma,
 		Debit,
 		Viseca,
+		CreditAgricole,
+		Lendosphere,
 	}
 }
 

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-30
+
+### Added
+
+- Convert the XLSX download of the French bank Crédit Agricole (`credit-agricole`): several accounts in one sheet, each transaction with the number of its account, and the opening balance of each account in the log.
+- Convert the XLSX export of the lending platform Lendosphere (`lendosphere`): money paid in and interest only, since lending does not change what the account is worth.
+
 ## [4.5.0] - 2026-12-30
 
 ### Added
