@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Update dependencies: `gocarina/gocsv` v1.0.3 (tagged release instead of a pseudo-version), `modernc.org/libc` 1.83.6, `ncruces/go-strftime` 1.3.0, `stretchr/objx` 0.9.0.
 
+### Removed
+
+- Stop tracking `database/creditors.yaml` and `database/debtors.yaml`, which hold personal payee mappings. They are now git-ignored and no longer shipped in the Docker images; the application starts with empty mappings when they are absent. Back up your local copies before pulling this version, as git deletes the tracked files.
+
 ## [4.4.3] - 2026-12-25
 
 ### Changed
