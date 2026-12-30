@@ -41,8 +41,9 @@ Thumbs.db
 .vscode/
 .idea/
 .DS_Store
-# database/creditors.yaml
-# database/debtors.yaml
+# Personal payee mappings
+database/creditors.yaml
+database/debtors.yaml
 sbom.json
 sbom.cdx.json
 coverage.html

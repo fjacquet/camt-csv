@@ -502,7 +502,7 @@ func TestCategoryStore_BackupCreatedBeforeSave(t *testing.T) {
 	initialMappings := map[string]string{"Alice": "Food", "Bob": "Transport"}
 	data, err := yaml.Marshal(initialMappings)
 	assert.NoError(t, err)
-	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile)
+	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile) // #nosec G306 -- test file
 	assert.NoError(t, err)
 
 	store := NewCategoryStore("", creditorsFile, "")
@@ -543,7 +543,7 @@ func TestCategoryStore_BackupUsesConfiguredLocation(t *testing.T) {
 	initialMappings := map[string]string{"Test": "Category"}
 	data, err := yaml.Marshal(initialMappings)
 	assert.NoError(t, err)
-	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile)
+	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile) // #nosec G306 -- test file
 	assert.NoError(t, err)
 
 	// Configure store with custom backup directory
@@ -574,7 +574,7 @@ func TestCategoryStore_BackupFailurePreventsSave(t *testing.T) {
 	initialMappings := map[string]string{"Test": "Category"}
 	data, err := yaml.Marshal(initialMappings)
 	assert.NoError(t, err)
-	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile)
+	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile) // #nosec G306 -- test file
 	assert.NoError(t, err)
 
 	// Create read-only backup directory
@@ -609,7 +609,7 @@ func TestCategoryStore_BackupDisabledSkipsBackup(t *testing.T) {
 	initialMappings := map[string]string{"Test": "Category"}
 	data, err := yaml.Marshal(initialMappings)
 	assert.NoError(t, err)
-	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile)
+	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile) // #nosec G306 -- test file
 	assert.NoError(t, err)
 
 	// Configure store with backup disabled
@@ -643,7 +643,7 @@ func TestCategoryStore_MultipleBackupsWithTimestamps(t *testing.T) {
 	mappings1 := map[string]string{"Version": "1"}
 	data, err := yaml.Marshal(mappings1)
 	assert.NoError(t, err)
-	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile)
+	err = os.WriteFile(creditorsFile, data, models.PermissionNonSecretFile) // #nosec G306 -- test file
 	assert.NoError(t, err)
 
 	store := NewCategoryStore("", creditorsFile, "")
