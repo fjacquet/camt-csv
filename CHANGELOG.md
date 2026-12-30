@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.4.4] - 2026-12-30
+
 ### Changed
 
 - Update dependencies: `gocarina/gocsv` v1.0.3 (tagged release instead of a pseudo-version), `modernc.org/libc` 1.83.6, `ncruces/go-strftime` 1.3.0, `stretchr/objx` 0.9.0.
