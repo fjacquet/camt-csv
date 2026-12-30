@@ -18,7 +18,7 @@ CAMT-CSV is a powerful command-line tool that converts various financial stateme
 
 ### Key Features
 
-- **Multi-format Support**: CAMT.053 XML, PDF bank statements, Revolut CSV (English and French locales), Revolut Crypto CSV, Revolut Investment CSV, Selma investment CSV, Viseca CSV, and generic debit CSV
+- **Multi-format Support**: CAMT.053 XML, PDF bank statements, Revolut CSV (English and French locales), Revolut Crypto CSV, Revolut Investment CSV, Selma investment CSV, Viseca CSV, Crédit Agricole XLSX, Lendosphere XLSX, and generic debit CSV
 - **Smart Categorization**: Five-tier strategy pattern using direct mapping, name families, keyword matching, semantic search, and AI fallback with auto-learning
 - **Dependency Injection Architecture**: Clean architecture with explicit dependencies, eliminating global state
 - **Hierarchical Configuration**: Viper-based configuration system with config files, environment variables, and CLI flags
@@ -180,7 +180,7 @@ All commands support these global flags and configuration options:
 | CLI Flag | Default | Description |
 |----------|---------|-------------|
 | `-f, --format` | `icompta` | Output format: `icompta` (semicolon-delimited), `standard` (29-col, comma), or `jumpsoft` (7-col, comma) |
-| `--from` | - | Pin the input format instead of auto-detecting it: `camt`, `pdf`, `revolut`, `revolut-crypto`, `revolut-investment`, `selma`, `viseca`, `debit`. On a directory this pins every file; files it cannot read fail individually |
+| `--from` | - | Pin the input format instead of auto-detecting it: `camt`, `pdf`, `revolut`, `revolut-crypto`, `revolut-investment`, `selma`, `viseca`, `credit-agricole`, `lendosphere`, `debit`. On a directory this pins every file; files it cannot read fail individually |
 | `--recursive` | `false` | When the input is a directory, also process files in its subdirectories |
 | `--keep-payments` | `false` | Import the monthly Viseca card settlement rows (dropped by default because the bank statement carries the same payments) |
 | `--date-format` | `DD.MM.YYYY` | Deprecated, has no effect — output dates are always `DD.MM.YYYY` |
@@ -276,7 +276,7 @@ CAMT-CSV has two commands:
 | `convert` | Convert a statement, or a directory of statements, to CSV. The format is auto-detected per file; pass `--from <format>` to pin one |
 | `categorize` | Categorize a single party name using the AI model, without converting a file |
 
-`convert` recognizes: CAMT.053 XML, PDF bank statements (including Viseca card statements), Revolut CSV, Revolut Crypto CSV, Revolut Investment CSV, Selma CSV, Viseca CSV, and generic debit CSV.
+`convert` recognizes: CAMT.053 XML, PDF bank statements (including Viseca card statements), Revolut CSV, Revolut Crypto CSV, Revolut Investment CSV, Selma CSV, Viseca CSV, Crédit Agricole XLSX, Lendosphere XLSX, and generic debit CSV.
 
 ### Quick Start Examples
 
@@ -467,6 +467,39 @@ PDF.
 
 # Keep the monthly settlement row (only if you are not also importing the bank statement)
 ./camt-csv convert -i viseca_export.csv -o transactions.csv --keep-payments
+```
+
+### Crédit Agricole XLSX
+
+**Description**: Processes the Excel download of the French bank Crédit Agricole, which puts every account of the customer in one sheet
+
+**Features**:
+
+- Every transaction carries the number of its account. Give a directory as input to get one CSV per account
+- The balance of each account before its first transaction is computed and logged (`opening_balance`): the file only gives the last one. An account without transactions is logged too
+- The other party is read from the label (`Virement émis`, `Prélèvement`…). A message is never taken for a name: such a transfer is from `Virement reçu`
+
+**Example Usage**:
+
+```bash
+./camt-csv convert --format standard -i credit-agricole/ -o releves.csv
+```
+
+### Lendosphere XLSX
+
+**Description**: Processes the export « Mes transactions » of the lending platform Lendosphere
+
+**Features**:
+
+- The account is worth the money available plus the capital lent, and the log says both
+- Loans made and capital paid back are left out: they do not change that value, and would read as spending and income
+- Interest is filed under `Revenus Financiers`, money paid in under `Transferts`
+- A row of an unknown kind refuses the file: left out in silence, it would make the balance wrong
+
+**Example Usage**:
+
+```bash
+./camt-csv convert --format standard -i transactions.xlsx -o lendosphere.csv
 ```
 
 ### Revolut CSV Files

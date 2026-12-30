@@ -12,7 +12,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/fjacquet/camt-csv)](https://github.com/fjacquet/camt-csv/releases/latest)
 [![Docker Pulls](https://img.shields.io/badge/docker-ghcr.io-blue)](https://github.com/fjacquet/camt-csv/pkgs/container/camt-csv)
 
-CAMT-CSV converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Revolut Crypto CSV, Revolut Investment CSV, Selma CSV, Viseca CSV, generic debit CSV) into standardized CSV files with AI-powered transaction categorization.
+CAMT-CSV converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Revolut Crypto CSV, Revolut Investment CSV, Selma CSV, Viseca CSV, Crédit Agricole XLSX, Lendosphere XLSX, generic debit CSV) into standardized CSV files with AI-powered transaction categorization.
 
 ## Installation
 
@@ -68,7 +68,7 @@ camt-csv --version
 `convert` detects the format automatically by offering each file to every
 parser in turn. Supported formats: CAMT.053 XML, PDF (including Viseca card
 statements), Revolut, Revolut Crypto, Revolut Investment, Selma, Viseca CSV,
-and generic debit CSV. Prefer the Viseca CSV export over the PDF statement
+Crédit Agricole XLSX, Lendosphere XLSX, and generic debit CSV. Prefer the Viseca CSV export over the PDF statement
 when both are available — the export carries the merchant name, the
 foreign-currency detail and a stable transaction identifier that the PDF
 does not.

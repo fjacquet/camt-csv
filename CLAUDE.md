@@ -28,7 +28,7 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 
 ## Architecture Overview
 
-This is a Go CLI tool that converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Selma CSV) into standardized CSV with AI-powered categorization.
+This is a Go CLI tool that converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Selma CSV, Crédit Agricole and Lendosphere XLSX) into standardized CSV with AI-powered categorization.
 
 ### CAMT File Format (ISO 20022)
 

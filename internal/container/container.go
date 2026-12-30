@@ -11,9 +11,11 @@ import (
 	"fjacquet/camt-csv/internal/camtparser"
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
+	"fjacquet/camt-csv/internal/creditagricoleparser"
 	"fjacquet/camt-csv/internal/debitparser"
 	"fjacquet/camt-csv/internal/formatter"
 	"fjacquet/camt-csv/internal/icompta"
+	"fjacquet/camt-csv/internal/lendosphereparser"
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/pdfparser"
@@ -37,6 +39,8 @@ const (
 	Selma             ParserType = "selma"
 	Debit             ParserType = "debit"
 	Viseca            ParserType = "viseca"
+	CreditAgricole    ParserType = "credit-agricole"
+	Lendosphere       ParserType = "lendosphere"
 )
 
 // Container holds all application dependencies and provides methods to access them.
@@ -203,6 +207,15 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	visecaParser.SetCategorizer(cat)
 	visecaParser.SetKeepPayments(cfg.Parsers.Viseca.KeepPayments)
 	parsers[Viseca] = visecaParser
+
+	// XLSX parsers
+	creditAgricoleParser := creditagricoleparser.NewAdapter(logger)
+	creditAgricoleParser.SetCategorizer(cat)
+	parsers[CreditAgricole] = creditAgricoleParser
+
+	lendosphereParser := lendosphereparser.NewAdapter(logger)
+	lendosphereParser.SetCategorizer(cat)
+	parsers[Lendosphere] = lendosphereParser
 
 	logger.Info("Container initialized successfully",
 		logging.Field{Key: "parsers_count", Value: len(parsers)},
