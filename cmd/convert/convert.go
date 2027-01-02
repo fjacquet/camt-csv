@@ -104,7 +104,6 @@ func runConvert(cmd *cobra.Command, _ []string) {
 	}
 
 	processFile(ctx, res.Parser, inputPath, resolvedOutput, root.SharedFlags.Validate, root.Log, appContainer, format)
-	root.Log.Info("Conversion completed successfully!")
 }
 
 // convertDirectory reads every file under inputDir and writes one CSV per

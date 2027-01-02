@@ -74,13 +74,19 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 		return fmt.Errorf("error writing CSV: %w", err)
 	}
 
-	// The CSV holds the other rows; the exit status says that some are missing.
-	if n := len(parsed.Rejected); n > 0 {
-		parser.WarnRejected(log, inputFile, parsed.Rejected)
-		log.Warn("Some rows could not be read", logging.Field{Key: "rejected", Value: n})
-		root.SetExitCode(1)
+	n := len(parsed.Rejected)
+	if n == 0 {
+		log.Info("Conversion completed successfully!")
+		return nil
 	}
 
-	log.Info("Conversion completed successfully!")
+	// The CSV holds the other rows; the exit status says that some are missing.
+	parser.WarnRejected(log, inputFile, parsed.Rejected)
+	message := "Some rows could not be read"
+	if len(parsed.Transactions) == 0 {
+		message = "No row could be read: no CSV was written, and an older file may stand at the output path"
+	}
+	log.Warn(message, logging.Field{Key: "rejected", Value: n})
+	root.SetExitCode(1)
 	return nil
 }

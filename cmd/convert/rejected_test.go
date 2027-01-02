@@ -19,12 +19,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// oneRejected is a parser that reads one row of a file and cannot read another.
-type oneRejected struct{ parser.BaseParser }
+// oneRejected is a parser that reads one row of a file, unless noneRead, and
+// cannot read another.
+type oneRejected struct {
+	parser.BaseParser
+	noneRead bool
+}
 
 func (*oneRejected) ValidateFormat(string) (bool, error) { return true, nil }
 
-func (*oneRejected) Parse(context.Context, io.Reader) (parser.Parsed, error) {
+func (p *oneRejected) Parse(context.Context, io.Reader) (parser.Parsed, error) {
 	tx, err := models.NewTransactionBuilder().
 		WithDate("2026-03-02").
 		WithAmount(decimal.NewFromInt(-5), "CHF").
@@ -32,10 +36,14 @@ func (*oneRejected) Parse(context.Context, io.Reader) (parser.Parsed, error) {
 	if err != nil {
 		return parser.Parsed{}, err
 	}
-	return parser.Parsed{
+	parsed := parser.Parsed{
 		Transactions: []models.Transaction{tx},
 		Rejected:     []parser.Rejection{{Line: 3, Reason: "amount"}},
-	}, nil
+	}
+	if p.noneRead {
+		parsed.Transactions = []models.Transaction{}
+	}
+	return parsed, nil
 }
 
 // warnedRejection reports whether a row was named by its line and reason, and
@@ -76,6 +84,24 @@ func TestRejectedRowIsReported(t *testing.T) {
 		assert.FileExists(t, output)
 		assert.Equal(t, 1, root.ExitCode())
 		warnedRejection(t, logger)
+		assert.False(t, logger.HasEntry("INFO", "Conversion completed successfully!"))
+		assert.True(t, logger.HasEntry("WARN", "Some rows could not be read"))
+	})
+
+	t.Run("file with no row read", func(t *testing.T) {
+		root.ResetExitCode()
+		defer root.ResetExitCode()
+		logger := logging.NewMockLogger()
+		output := filepath.Join(t.TempDir(), "out.csv")
+
+		require.NoError(t, processFileWithErrorFormatted(
+			context.Background(), &oneRejected{noneRead: true}, input, output, false, logger, c, "standard"))
+
+		assert.NoFileExists(t, output)
+		assert.Equal(t, 1, root.ExitCode())
+		assert.True(t, logger.HasEntry("WARN",
+			"No row could be read: no CSV was written, and an older file may stand at the output path"))
+		assert.False(t, logger.HasEntry("INFO", "Conversion completed successfully!"))
 	})
 
 	t.Run("folder", func(t *testing.T) {
