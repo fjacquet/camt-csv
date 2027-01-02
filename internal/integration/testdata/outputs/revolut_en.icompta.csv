@@ -6,8 +6,8 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 04.04.2026;Exchanged to EUR;104.00;Exchanged to EUR;cleared;Uncategorized;104.00;0.00;0.00;EXCHANGE;04.04.2026;CRDT;;;;;;;*;
 05.04.2026;Transfert to CHF Vacances;-200.00;Transfert to CHF Vacances;cleared;Uncategorized;-200.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;Transfert to CHF Vacances;*;
 05.04.2026;Transferred To CHF Vacances;200.00;Transferred To CHF Vacances;cleared;Uncategorized;200.00;0.00;0.00;TRANSFER;05.04.2026;CRDT;;;;;;;*;
-05.04.2026;To CHF Vacances;-30.00;Transfert to CHF Vacances;cleared;Uncategorized;-30.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;To CHF Vacances;*;
-05.04.2026;To CHF Vacances;30.00;Transferred To CHF Vacances;cleared;Uncategorized;30.00;0.00;0.00;TRANSFER;05.04.2026;CRDT;;;;;;;*;
+05.04.2026;Transfert to CHF Vacances;-30.00;Transfert to CHF Vacances;cleared;Uncategorized;-30.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;Transfert to CHF Vacances;*;
+05.04.2026;Transferred To CHF Vacances;30.00;Transferred To CHF Vacances;cleared;Uncategorized;30.00;0.00;0.00;TRANSFER;05.04.2026;CRDT;;;;;;;*;
 05.04.2026;Transfert to CHF Vacances;-10.00;Transfert to CHF Vacances;cleared;Uncategorized;-10.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;Transfert to CHF Vacances;*;
 06.04.2026;To Jane Example;-50.00;To Jane Example;cleared;Uncategorized;-50.00;0.00;0.00;TRANSFER;06.04.2026;DBIT;;;;;;To Jane Example;*;
 06.04.2026;To CHF Vacances;-1.00;To CHF Vacances;cleared;Uncategorized;-1.00;0.00;0.00;CARD_PAYMENT;06.04.2026;DBIT;;;;;;To CHF Vacances;*;
