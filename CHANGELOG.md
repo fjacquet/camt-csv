@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CAMT.053: an entry with a value date only, skipped before, is written and dated by it.
 - CAMT.053, entry of several payments: the name, IBAN, message and reference are given only when all its payments
   share them; before, those of the last one were.
+- CAMT.053: `PartyIBAN` is the account of the other party, or empty; before, it could be the customer's own.
 - Revolut account exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and
   the command ends with status 1; a row with an unreadable fee, written with no fee before, is one. Rows of one day in a folder may come in another order.
   Products are written in capitals (`CURRENT`, `SAVINGS`), and a transfer to the pocket `CHF Vacances` has one name,
