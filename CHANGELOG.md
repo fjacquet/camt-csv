@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.3.0] - 2027-01-02
+
+### Security
+
+- go-bankfiles v1.1.0: a hostile PDF of a few MB could take hundreds of MB of memory. It is now refused as too large.
+
 ## [5.2.0] - 2027-01-02
 
 ### Security
