@@ -15,4 +15,5 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 08.04.2026;Metal plan fee;-12.99;Metal plan fee;cleared;Uncategorized;-12.99;0.00;0.00;FEE;08.04.2026;DBIT;;;;;;Metal plan fee;*;
 09.04.2026;Metal plan fee refund;12.99;Metal plan fee refund;cleared;Uncategorized;12.99;0.00;0.00;FEE;09.04.2026;CRDT;;;;;;;*;
 09.04.2026;Small credit under fee;-2.00;Small credit under fee;cleared;Uncategorized;-2.00;0.00;0.00;TRANSFER;09.04.2026;DBIT;;;;;;Small credit under fee;*;
+11.04.2026;;-2.00;;cleared;Uncategorized;-2.00;0.00;0.00;CARD_PAYMENT;11.04.2026;DBIT;;;;;;;*;
 12.04.2026;No Fee Column Value;-1234.56;No Fee Column Value;cleared;Uncategorized;-1234.56;0.00;0.00;CARD_PAYMENT;12.04.2026;DBIT;;;;;;No Fee Column Value;*;
