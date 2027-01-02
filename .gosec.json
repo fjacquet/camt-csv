@@ -4,9 +4,6 @@
   "exclude": {
     "G101": [
       "internal/xmlutils/constants.go"
-    ],
-    "G204": [
-      "internal/pdfparser/pdfparser_helpers.go"
     ]
   },
   "exclude-rules": [

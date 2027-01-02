@@ -1,25 +1,21 @@
 Numéro de compte 11-222-333-4
 Forme d’argent Reka Reka-Pay
 Extrait de compte du 01.01.2026 au 31.12.2026 Page 1 / 2
-Date Texte comptable Carte Débit Crédit Solde
-05.01.2026 Reka Berne 1’000.00 1’000.00
-02.06.2026 Achat chez Schweizer Reisekasse
-(Reka) Genossenschaft, Bern
-Carte
-principale
-995.80 4.20
-Suite à la page suivante
+Date        Texte comptable             Carte            Débit     Crédit      Solde
+05.01.2026  Reka Berne                                           1’000.00   1’000.00
+02.06.2026  Achat chez Schweizer        Carte           995.80                  4.20
+            Reisekasse (Reka)           principale
+            Genossenschaft, Bern
+                                                            Suite à la page suivante
 Schweizer Reisekasse (Reka) Genossenschaft Neuengasse 15 | Postfach | CH-3001 Bern
-Extrait de compte du 01.01.2026 au 31.12.2026 Page 2 / 2
-Date Texte comptable Carte Débit Crédit Solde
-02.06.2026 Remboursement de Schweizer
-Reisekasse (Reka) Genossenschaft,
-Bern
-Carte
-principale
-995.80 1’000.00
-07.07.2026 Achat chez Bahn Exemple, Modeleville Carte
-principale
-33.00 967.00
-02.11.2026 Frais pour la carte principale 12.00 955.00
-Suite à la page suivante
+Extrait de compte du 01.01.2026 au 31.12.2026 Page 2 / 2
+Date        Texte comptable             Carte            Débit     Crédit      Solde
+02.06.2026  Remboursement de            Carte                      995.80   1’000.00
+            Schweizer Reisekasse        principale
+            (Reka)
+            Genossenschaft, Bern
+07.07.2026  Achat chez Bahn Exemple,    Carte            33.00                967.00
+            Modeleville                 principale
+02.11.2026  Frais pour la carte                          12.00                955.00
+            principale
+                                                            Suite à la page suivante

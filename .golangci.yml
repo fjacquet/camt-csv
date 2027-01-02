@@ -15,7 +15,6 @@ linters:
       # Whitelist specific security issues that are false positives
       excludes:
         - G101 # Hardcoded credentials (false positive for XPath constants)
-        - G204 # Subprocess launched with variable (expected for pdftotext)
         - G304 # File inclusion via variable (expected for file parsers)
       # Additional configuration
       severity: "medium"
