@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"maps"
 	"slices"
 	"strings"
 	"unicode"
@@ -56,7 +57,7 @@ func (a *SelmaAdapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, e
 		}
 	}
 	// Never created here: the user adds the security and its ticker in iCompta.
-	for isin := range missing {
+	for _, isin := range slices.Sorted(maps.Keys(missing)) {
 		a.GetLogger().Warn("NEW SECURITY NEEDED in iCompta (not created): create it as \"ISIN-name\" with its ticker, then re-import",
 			logging.Field{Key: "isin", Value: isin})
 	}
