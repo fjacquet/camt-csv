@@ -1,0 +1,118 @@
+// Package bankparser reads bank files with go-bankfiles and turns their rows into
+// transactions. Reading belongs to the library; what camt-csv chooses is here.
+package bankparser
+
+import (
+	"cmp"
+	"context"
+	"fmt"
+	"io"
+	"maps"
+	"os"
+	"slices"
+
+	"fjacquet/camt-csv/internal/common"
+	"fjacquet/camt-csv/internal/logging"
+	"fjacquet/camt-csv/internal/models"
+	"fjacquet/camt-csv/internal/parser"
+
+	"github.com/fjacquet/go-bankfiles/statement"
+)
+
+// detectionBytes is how much of a file the library needs to name its format.
+const detectionBytes = 4096
+
+// Converter turns one row into transactions. leftOut says why a row is
+// deliberately not written, and is "" for a row that is. An error is a fault of
+// the converter, and never quotes the row.
+type Converter func(statement.Statement, statement.Row) (txs []models.Transaction, leftOut string, err error)
+
+// Adapter implements parser.FullParser for a format that the library reads.
+type Adapter struct {
+	parser.BaseParser
+	format        string // as the library names it
+	toTransaction Converter
+}
+
+// New creates the adapter of one format of the library.
+func New(logger logging.Logger, format string, toTransaction Converter) *Adapter {
+	return &Adapter{
+		BaseParser:    parser.NewBaseParser(logger),
+		format:        format,
+		toTransaction: toTransaction,
+	}
+}
+
+// Parse reads r and returns its transactions, categorized and in the order of the
+// file, and the rows that could not be read.
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
+	result, err := statement.Parse(ctx, a.format, r, nil)
+	if err != nil {
+		return parser.Parsed{}, err
+	}
+
+	type converted struct {
+		line int
+		txs  []models.Transaction
+	}
+	var rows []converted
+	leftOut := map[string]int{}
+	for _, s := range result.Statements {
+		for _, row := range s.Rows {
+			txs, why, err := a.toTransaction(s, row)
+			if err != nil {
+				return parser.Parsed{}, fmt.Errorf("line %d: %w", row.Line, err)
+			}
+			if why != "" {
+				leftOut[why]++
+			}
+			rows = append(rows, converted{row.Line, txs})
+		}
+	}
+	// The library groups the rows by account and currency.
+	slices.SortStableFunc(rows, func(x, y converted) int { return cmp.Compare(x.line, y.line) })
+
+	transactions := []models.Transaction{}
+	for _, row := range rows {
+		transactions = append(transactions, row.txs...)
+	}
+	for _, why := range slices.Sorted(maps.Keys(leftOut)) {
+		a.GetLogger().Info("Rows left out",
+			logging.Field{Key: "reason", Value: why},
+			logging.Field{Key: "count", Value: leftOut[why]})
+	}
+
+	transactions, err = common.ProcessTransactionsWithCategorizationStats(ctx, transactions,
+		a.GetLogger(), a.GetCategorizer(), a.format)
+	if err != nil {
+		return parser.Parsed{}, err
+	}
+
+	parsed := parser.Parsed{Transactions: transactions}
+	for _, rejected := range result.Rejected {
+		parsed.Rejected = append(parsed.Rejected, parser.Rejection{Line: rejected.Line, Reason: rejected.Reason})
+	}
+	return parsed, nil
+}
+
+// ValidateFormat reports whether the first bytes of the file are of the
+// adapter's format.
+func (a *Adapter) ValidateFormat(file string) (bool, error) {
+	f, err := os.Open(file) // #nosec G304 -- CLI tool requires user-provided file paths
+	if err != nil {
+		return false, err
+	}
+	defer func() {
+		if err := f.Close(); err != nil {
+			a.GetLogger().WithError(err).Warn("Failed to close file during format validation",
+				logging.Field{Key: "file", Value: file})
+		}
+	}()
+
+	head, err := io.ReadAll(io.LimitReader(f, detectionBytes))
+	if err != nil {
+		return false, err
+	}
+	format, _ := statement.Detect(head)
+	return format == a.format, nil
+}
