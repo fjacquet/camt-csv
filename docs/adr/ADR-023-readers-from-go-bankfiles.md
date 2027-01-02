@@ -1,4 +1,4 @@
-# ADR-023: The Readers of CSV and XML Come from go-bankfiles
+# ADR-023: The Readers of CSV, XML and XLSX Come from go-bankfiles
 
 ## Status
 
@@ -13,11 +13,15 @@ skipped rows, or wrote a guessed value, without a word.
 ## Decision
 
 [go-bankfiles](https://github.com/fjacquet/go-bankfiles) reads the files and camt-csv chooses what to write. Its
-package `statement` replaces the seven readers of CAMT.053, Viseca, Revolut, Selma, Revolut Invest, Revolut Crypto and
-Visa Debit.
+package `statement` replaces the nine readers of CAMT.053, Viseca, Revolut, Selma, Revolut Invest, Revolut Crypto,
+Visa Debit, and the XLSX of Crédit Agricole and Lendosphere.
 
 - `internal/bankparser` holds one `Adapter`, which implements `parser.FullParser`, and one `Converter` per format, which
   turns a row of the library into transactions. Visa Debit is a CSV read through a column mapping.
+- The first bytes of an XLSX do not say which bank it is of: to recognize Crédit Agricole or Lendosphere, the adapter
+  reads the whole workbook. A workbook of another bank is refused as an unrecognized file.
+- camt-csv keeps what it chooses: the categories of Lendosphere, by the kind of row, and the log of the balances of
+  each account of Crédit Agricole.
 - `Parse` returns `parser.Parsed`: the transactions, and the rows that could not be read.
 - A rejected row is named by its line and reason, never by its content. The CSV holds the other rows and the command
   ends with status 1. A folder lists them under `rejected` in its manifest; with no transaction at all it ends with
@@ -26,8 +30,8 @@ Visa Debit.
   (Revolut), `staking` (crypto), `no date` (CAMT.053) and `amount zero`.
 - A fault of reading, naming or filing is fixed in the library, with a test.
 
-What stays here, for now: the readers of PDF, Crédit Agricole and Lendosphere. The categorizer, the formatters,
-iCompta, the AI and the batch stay here.
+What stays here, for now: the reader of PDF. The categorizer, the formatters, iCompta, the AI and the batch stay
+here.
 
 ## Accepted differences of output
 
@@ -73,6 +77,10 @@ iCompta, the AI and the batch stay here.
 | Visa Debit | cells and currency as written, a separator before three digits read as decimals | trimmed, in capitals, thousands |
 | Visa Debit | a row with more cells or a bad quote fails the file | the other rows are written |
 | Visa Debit | `--from debit` on another file: no rows | error |
+| Crédit Agricole | a credit written with a minus sign: written as money in | rejected |
+| Crédit Agricole, Lendosphere | an unreadable or unknown row: the file refused, or the row skipped | rejected, the others written |
+| Crédit Agricole | the opening balance of an account logged, whatever was read | not logged for an account with a rejected row |
+| Lendosphere | a balance computed from the rows and logged | not logged |
 
 The [change log](../../CHANGELOG.md) says each of them in full.
 

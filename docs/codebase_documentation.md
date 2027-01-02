@@ -62,7 +62,7 @@ The `camt-csv` project, particularly its `internal` packages, demonstrates a str
 * **`main.go`**: Main entry point for the CLI application.
 
 * **`internal/`**: 
-  * **`bankparser/`**: Reads CAMT.053, Viseca, Revolut, Revolut Invest, Revolut Crypto, Selma and Visa Debit files with the library go-bankfiles: one `Adapter`, one `Converter` per format (ADR-023).
+  * **`bankparser/`**: Reads CAMT.053, Viseca, Revolut, Revolut Invest, Revolut Crypto, Selma, Visa Debit, Crédit Agricole and Lendosphere files with the library go-bankfiles: one `Adapter`, one `Converter` per format (ADR-023).
   * **`categorizer/`**: Core logic for transaction categorization. Manages local keyword matching, creditor/debtor mappings, and integrates with the Gemini AI for fallback categorization. It also handles rate limiting for AI calls.
   * **`common/`**: Provides shared utilities, including CSV reading/writing (`csv.go`) and a generalized conversion function (`GeneralizedConvertToCSV`).
   * **`config/`**: Handles application configuration using Viper, supporting hierarchical configuration from files, environment variables, and CLI flags.
@@ -75,7 +75,6 @@ The `camt-csv` project, particularly its `internal` packages, demonstrates a str
   * **`parser/`**: Defines segregated parser interfaces following Interface Segregation Principle (`Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable`, `FullParser`) and provides the `BaseParser` foundation that all parsers embed for the logger and the categorizer.
   * **`parsererror/`**: `ParseError`, used by the PDF parser.
   * **`pdfparser/`**: Parses PDF bank statements with dependency injection for PDF extraction. Embeds `BaseParser` and implements the `parser.Parser` interface. Includes specialized logic for Viseca credit card statements.
-  * **`creditagricoleparser/`**, **`lendosphereparser/`**: Parse the XLSX workbooks of Crédit Agricole and Lendosphere.
   * **`store/`**: Manages loading and saving categorization data (categories, creditors, debtors) from YAML files.
   * **`textutils/`**: Utilities for text extraction and manipulation.
   * **`xmlutils/`**: Utilities for XML processing (e.g., XPath, constants).

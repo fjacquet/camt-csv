@@ -165,7 +165,7 @@ func (b *BaseParser) SetLogger(logger logging.Logger) {
 
 ### Parser Layer
 
-CSV and CAMT.053 files are read by the library [go-bankfiles](https://github.com/fjacquet/go-bankfiles), package
+CSV, CAMT.053 and XLSX files are read by the library [go-bankfiles](https://github.com/fjacquet/go-bankfiles), package
 `statement`. camt-csv only chooses what to write
 ([ADR-023](adr/ADR-023-readers-from-go-bankfiles.md)).
 
@@ -181,10 +181,9 @@ internal/
 │   ├── camt.go            # CAMT.053
 │   ├── securities.go      # Selma
 │   ├── invest.go          # Revolut Invest
-│   └── crypto.go          # Revolut Crypto
-├── pdfparser/             # PDF statements
-├── creditagricoleparser/  # Crédit Agricole XLSX
-└── lendosphereparser/     # Lendosphere XLSX
+│   ├── crypto.go          # Revolut Crypto
+│   └── workbooks.go       # Crédit Agricole and Lendosphere XLSX
+└── pdfparser/             # PDF statements
 ```
 
 **The way of a file:**
@@ -200,8 +199,8 @@ flowchart LR
 
 `Adapter.Parse` gives each row to the `Converter` of its format, puts the transactions back in the order of the file,
 categorizes them, and passes on the rejected rows with their line and reason. A converter that leaves a row out says
-why, and the log counts these rows. PDF, Crédit Agricole and Lendosphere are still read here, and reject no row one by
-one.
+why, and the log counts these rows. A workbook is read whole to tell its bank, since its first bytes do not say it.
+PDF is still read here, and rejects no row one by one.
 
 ### Categorization Layer
 
@@ -267,9 +266,9 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 
 **Cleaning and filing of names:**
 - The rules of families and of words are those of go-bankfiles' `payee`; camt-csv keeps the order of its steps and its mappings
-- The categorizer and the reader of Crédit Agricole clean names with [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
+- The categorizer, and the library for the rows of Crédit Agricole, clean names with [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
   package `payee`, which talent uses too; a fault there is fixed there, with a test, whichever program showed it
-- The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here
+- The PDF reader still cleans names here until it moves, so a fault there is fixed here
 
 **AI Result Persistence:**
 - **Auto-learn ON**: AI results saved directly to `creditors.yaml`/`debtors.yaml` (with backups)

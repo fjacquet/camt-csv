@@ -477,7 +477,8 @@ PDF.
 **Features**:
 
 - Every transaction carries the number of its account. Give a directory as input to get one CSV per account
-- The balance of each account before its first transaction is computed and logged (`opening_balance`): the file only gives the last one. An account without transactions is logged too
+- The balance of each account before its first transaction is computed and logged (`opening_balance`): the file only gives the last one. An account without transactions is logged too. A balance that cannot be told is not logged: no opening one for an account with a rejected row
+- A row that cannot be read, such as a credit written with a minus sign, is rejected with its line; the others are written and the command ends with status 1
 - The other party is read from the label (`Virement émis`, `Prélèvement`…). A message is never taken for a name: such a transfer is from `Virement reçu`
 
 **Example Usage**:
@@ -492,10 +493,10 @@ PDF.
 
 **Features**:
 
-- The account is worth the money available plus the capital lent, and the log says both
+- The account is worth the money available plus the capital lent. The export prints no balance, and none is computed
 - Loans made and capital paid back are left out: they do not change that value, and would read as spending and income
 - Interest is filed under `Revenus Financiers`, money paid in under `Transferts`
-- A row of an unknown kind refuses the file: left out in silence, it would make the balance wrong
+- A row of an unknown kind, or that cannot be read, is rejected with its line; the others are written and the command ends with status 1
 
 **Example Usage**:
 
@@ -586,7 +587,7 @@ PDF.
 
 ## Rows That Cannot Be Read, and Rows Left Out
 
-This applies to CAMT.053 and to the CSV exports above.
+This applies to CAMT.053, to the CSV exports and to the XLSX workbooks above.
 
 A row that cannot be read is never guessed. The log names it by its line and reason, never by its content, the CSV holds
 the other rows, and the command ends with status 1. Check the exit status in your scripts. On a directory, the report

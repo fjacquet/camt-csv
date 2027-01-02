@@ -87,8 +87,10 @@ Go developers and financial data engineers who need a reference implementation o
 | `selma` | Selma CSV export | Selma automated investment accounts |
 | `revolut-crypto` | Revolut Crypto CSV | Revolut Crypto account (buy/staking, French locale) |
 | `debit` | Generic debit CSV | Generic debit card transaction exports |
+| `credit-agricole` | Crédit Agricole XLSX | Download of the French bank, several accounts in one sheet |
+| `lendosphere` | Lendosphere XLSX | Transactions of the lending platform |
 
-The CSV and CAMT.053 formats are read by [go-bankfiles](https://github.com/fjacquet/go-bankfiles)
+The CSV, CAMT.053 and XLSX formats are read by [go-bankfiles](https://github.com/fjacquet/go-bankfiles)
 ([ADR-023](adr/ADR-023-readers-from-go-bankfiles.md)). A row that cannot be read is reported with its line and reason,
 and the command ends with status 1.
 

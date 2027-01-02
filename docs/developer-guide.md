@@ -59,7 +59,7 @@ camt-csv/
 │   ├── logging/           # Logging abstraction
 │   ├── container/         # Dependency injection
 │   ├── bankparser/        # Formats read by go-bankfiles
-│   └── ...                # PDF and XLSX parsers, formatters, batch
+│   └── ...                # PDF parser, formatters, batch
 ├── database/              # Configuration YAML files
 ├── docs/                  # Documentation
 ├── samples/               # Sample input files
@@ -376,8 +376,8 @@ file to each `ValidateFormat` and the source of the `--from` values: a parser mi
 
 `README.md`, `docs/user-guide.md` and `CHANGELOG.md`.
 
-PDF and XLSX are still read here (`pdfparser`, `creditagricoleparser`, `lendosphereparser`) until they move to the
-library. Their adapters embed `parser.BaseParser` and return `parser.Parsed`.
+PDF is still read here (`pdfparser`) until it moves to the library. Its adapter embeds `parser.BaseParser` and returns
+`parser.Parsed`.
 
 ## Adding Categorization Strategies
 

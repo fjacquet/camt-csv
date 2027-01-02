@@ -31,12 +31,11 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 The readers of bank files and the cleaning and filing of payees move to [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
 in `/Users/fjacquet/Projects/go-bankfiles`, shared with talent in `/Users/fjacquet/Projects/talent`; its design is in `docs/superpowers/specs/` there.
 PDF text will come from go-pdf, in `/Users/fjacquet/Projects/go-pdf`. What has moved is no longer changed here.
-The readers of CAMT.053 and of the CSV exports have moved (ADR-023): `internal/bankparser` only chooses what to write, and
+The readers of CAMT.053, of the CSV exports and of the XLSX workbooks have moved (ADR-023): `internal/bankparser` only chooses what to write, and
 a fault of reading is fixed in go-bankfiles, with a test.
 The filing of payees has moved: the categorizer uses its package `payee` for families and words. The cleaning of names has
-moved for the categorizer and the reader of Crédit Agricole only. The PDF reader still cleans names here until it moves.
-The readers of PDF, Crédit Agricole and Lendosphere have not moved yet: a fault there is fixed here, and looked for in
-talent too. iCompta, output formats, AI and batch stay here.
+moved for the categorizer and the library's readers only. The PDF reader still cleans names here until it moves.
+The reader of PDF has not moved yet: a fault there is fixed here, and looked for in talent too. iCompta, output formats, AI and batch stay here.
 
 ## Architecture Overview
 
@@ -137,7 +136,7 @@ CLI usage: `camt-csv convert -i <input> -o <output> --format standard|icompta|ju
 - `cmd/` - Cobra CLI commands (`convert` — detects the format, or pin one with `--from`; `categorize`)
 - `internal/` - Core application logic:
   - `bankparser/` - The formats read by go-bankfiles: one `Adapter`, one `Converter` per format
-  - `pdfparser/`, `creditagricoleparser/`, `lendosphereparser/` - Readers that have not moved yet
+  - `pdfparser/` - The reader that has not moved yet
   - `categorizer/` - Transaction categorization with AI integration
   - `models/` - Core data structures (`Transaction`, `Category`)
   - `config/` - Viper-based hierarchical configuration
