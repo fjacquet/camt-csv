@@ -11,6 +11,7 @@ viseca 2026-03-10 TRX-0014
 viseca 2026-03-10 TRX-0015
 viseca 2026-03-10 TRX-0016
 viseca 2026-03-12 TRX-0017
+viseca 2026-03-12 TRX-0023
 viseca 2026-03-14 TRX-0025
 viseca_payments 2026-03-02 TRX-0001
 viseca_payments 2026-03-02 TRX-0002
@@ -30,6 +31,7 @@ viseca_payments 2026-03-10 TRX-0014
 viseca_payments 2026-03-10 TRX-0015
 viseca_payments 2026-03-10 TRX-0016
 viseca_payments 2026-03-12 TRX-0017
+viseca_payments 2026-03-12 TRX-0023
 viseca_payments 2026-03-14 TRX-0025
 camt053 2026-08-03 SVC-001
 camt053 2026-08-03 SVC-002

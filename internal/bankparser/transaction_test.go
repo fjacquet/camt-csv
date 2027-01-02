@@ -142,3 +142,10 @@ func TestVisecaUnreadableOriginalAmountRejectsTheRow(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
 }
+
+func TestVisecaRowWithoutValueDateIsDatedByItsOperation(t *testing.T) {
+	txs := readViseca(t, false, strings.Replace(purchaseRow, "2026-03-03 00:00:00", "", 1))
+	require.Len(t, txs, 1)
+
+	assert.Equal(t, txs[0].Date, txs[0].ValueDate)
+}

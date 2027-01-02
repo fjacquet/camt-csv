@@ -17,4 +17,5 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 10.03.2026;Zeta Cafe;-16.00;ZETA CAFE;pending;Uncategorized;-16.00;0.00;0.00;;11.03.2026;DBIT;TRX-0015;;;;;Zeta Cafe;;
 10.03.2026;Zeta Cafe;-17.00;ZETA CAFE;cleared;Uncategorized;-17.00;0.00;0.00;;11.03.2026;DBIT;TRX-0016;;;;;Zeta Cafe;;
 12.03.2026;Annual card fee;-2.50;Annual card fee;cleared;Uncategorized;-2.50;0.00;0.00;;12.03.2026;DBIT;TRX-0017;;;;;Annual card fee;;
+12.03.2026;No Value Date;-4.00;NO VALUE DATE;cleared;Uncategorized;-4.00;0.00;0.00;;12.03.2026;DBIT;TRX-0023;;;;;No Value Date;;
 14.03.2026;Last Shop;-11.00;LAST SHOP;cleared;Uncategorized;-11.00;0.00;0.00;;14.03.2026;DBIT;TRX-0025;;;;;Last Shop;;
