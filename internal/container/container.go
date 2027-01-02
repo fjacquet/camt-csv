@@ -20,7 +20,6 @@ import (
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/pdfparser"
 	"fjacquet/camt-csv/internal/revolutcryptoparser"
-	"fjacquet/camt-csv/internal/revolutinvestmentparser"
 	"fjacquet/camt-csv/internal/store"
 )
 
@@ -172,7 +171,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[Revolut] = revolutParser
 
 	// Revolut Investment parser
-	revolutInvestmentParser := revolutinvestmentparser.NewAdapter(logger)
+	revolutInvestmentParser := bankparser.New(logger, "revolut-invest", bankparser.Invest)
 	revolutInvestmentParser.SetCategorizer(cat)
 	parsers[RevolutInvestment] = revolutInvestmentParser
 

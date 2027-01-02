@@ -67,7 +67,7 @@ func (c Candidate) PartyName() string {
 	return strings.TrimSpace(c.Name)
 }
 
-// IsDebtor follows the repo convention (see revolutinvestmentparser): money
+// IsDebtor follows the repo convention (see bankparser.Invest): money
 // out is a debtor transaction.
 func (c Candidate) IsDebtor() bool {
 	return c.Amount.IsNegative()
