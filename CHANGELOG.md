@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.1] - 2027-01-02
+
 ### Fixed
 
 - Viseca PDF: an amount of 1,000 or more lost its thousands, so that `1'234.56` was read as 234.56. Amounts converted from a PDF before this version need a check.
+
+### Changed
+
+- Names are compared with the cleaning rules of talent v0.28.3, the same in both programs.
 
 ## [4.7.0] - 2026-12-30
 
