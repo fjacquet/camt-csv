@@ -27,6 +27,9 @@ category (`Non Classé`, `Divers`…). The two directions stay apart. Keywords n
 The cleaning of names (`statement.Alike`, `statement.WithoutTown`) is imported from
 `github.com/fjacquet/talent`, which reads the same bank texts: one list of rules for both programs.
 
+Note of 2 January 2027: since then the cleaning comes from `github.com/fjacquet/go-bankfiles`, package `payee`,
+which talent uses too; camt-csv no longer depends on talent.
+
 ## Consequences
 
 - Good: a branch never seen needs no line and no AI request.

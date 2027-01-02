@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Names are cleaned by the library go-bankfiles instead of the talent module; the output does not change.
+
 ### Fixed
 
 - Viseca PDF: an amount of 1,000 or more lost its thousands, so that `1'234.56` was read as 234.56. Amounts converted from a PDF before this version need a check.

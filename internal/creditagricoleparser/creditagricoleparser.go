@@ -23,7 +23,7 @@ import (
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/xlsx"
 
-	"github.com/fjacquet/talent/statement"
+	"github.com/fjacquet/go-bankfiles/payee"
 	"github.com/shopspring/decimal"
 )
 
@@ -195,22 +195,22 @@ func partyOf(parts []string) string {
 	}
 	switch kind {
 	case debited:
-		return statement.CleanPayee(who)
+		return payee.Clean(who)
 	case received:
 		if m := fromPerson.FindStringSubmatch(who); m != nil {
-			return statement.CleanPayee(m[1])
+			return payee.Clean(m[1])
 		}
 		// A firm is written in capitals, a message as it was typed.
 		if who == strings.ToUpper(who) {
-			return statement.CleanPayee(who)
+			return payee.Clean(who)
 		}
 		return "Virement reçu"
 	case sent:
 		if _, name, ok := strings.Cut(who, " vers "); ok {
-			return statement.CleanPayee(name)
+			return payee.Clean(name)
 		}
 		if name, ok := strings.CutPrefix(who, "WEB "); ok {
-			return statement.CleanPayee(withoutMessage(name, message))
+			return payee.Clean(withoutMessage(name, message))
 		}
 	}
 	return kind

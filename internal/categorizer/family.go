@@ -10,7 +10,7 @@ import (
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
 
-	"github.com/fjacquet/talent/statement"
+	"github.com/fjacquet/go-bankfiles/payee"
 	"golang.org/x/text/unicode/norm"
 )
 
@@ -82,7 +82,7 @@ func newFamilies(mappings map[string]string) families {
 // familyKey is what the names of the shops of one chain have in common, as words without case, accents or signs.
 func familyKey(name string) string {
 	var b strings.Builder
-	for _, r := range norm.NFKD.String(statement.Alike(name)) {
+	for _, r := range norm.NFKD.String(payee.Alike(name)) {
 		switch {
 		case unicode.Is(unicode.Mn, r):
 		case isWordRune(r):
