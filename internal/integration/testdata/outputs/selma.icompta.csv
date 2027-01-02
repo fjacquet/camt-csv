@@ -12,5 +12,3 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 16.01.2026;XX0000000005;7.00;dividend;cleared;Revenus Financiers;7.00;0.00;0.00;;16.01.2026;CRDT;1000018;Dividend;XX0000000005;;;;*;
 20.01.2026;Selma;-200.00;cash_transfer;cleared;Revenus Financiers;-200.00;0.00;0.00;;20.01.2026;DBIT;1000024;;;;;;*;
 21.01.2026;XX0000000001;-0.10;stamp_duty;cleared;Impôts;-0.10;0.00;0.00;;21.01.2026;DBIT;1000025;Tax;XX0000000001;;;;*;
-23.01.2026;XX0000000006;-50.00;Buy XX0000000006;cleared;Investissements;-50.00;0.00;0.00;;23.01.2026;DBIT;1000027;Buy;XX0000000006;1;;;*;
-24.01.2026;Selma;-2.00;selma_fee;cleared;Frais Bancaires;-2.00;0.00;0.00;;24.01.2026;DBIT;1000028;;;;;;*;

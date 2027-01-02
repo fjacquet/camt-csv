@@ -237,3 +237,12 @@ func TestSelmaRejectsTradeWithoutAmount(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}}, parsed.Rejected)
 }
+
+func TestSelmaRejectsRaggedRows(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), `2031-11-06,selma_fee,105,,-2,CHF
+2031-11-06,selma_fee,106,,-2,CHF,,extra
+`)
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "row"}, {Line: 3, Reason: "row"}}, parsed.Rejected)
+}

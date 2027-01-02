@@ -12,5 +12,3 @@ COMPLETED,12.01.2026,12.01.2026,,Selma,,selma_fee,,-8.90,DBIT,CHF,,0.00,0.00,Exp
 COMPLETED,16.01.2026,16.01.2026,,XX0000000005,,dividend,,7.00,CRDT,USD,,0.00,0.00,Dividend,*,Revenus Financiers,,XX0000000005,0,0.00,,,,,,,0.00,0.00,
 COMPLETED,20.01.2026,20.01.2026,,Selma,,cash_transfer,,-200.00,DBIT,CHF,,0.00,0.00,Income,*,Revenus Financiers,,,0,0.00,,,,,,,0.00,0.00,
 COMPLETED,21.01.2026,21.01.2026,Made Up Fund,Made Up Fund,,stamp_duty,,-0.10,DBIT,CHF,,0.00,0.00,Tax,*,Impôts,,XX0000000001-Made Up Fund,0,0.00,,,,,,,0.00,0.00,
-COMPLETED,23.01.2026,23.01.2026,,XX0000000006,,Buy XX0000000006,,-50.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000006,1,0.00,,,,,,,0.00,0.00,
-COMPLETED,24.01.2026,24.01.2026,,Selma,,selma_fee,,-2.00,DBIT,CHF,,0.00,0.00,Expense,*,Frais Bancaires,,,0,0.00,,,,,,,0.00,0.00,
