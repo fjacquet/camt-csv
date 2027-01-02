@@ -168,3 +168,11 @@ func TestSelmaMoneyAddsUp(t *testing.T) {
 		})
 	}
 }
+
+func TestSelmaDutyWithoutATradeIsARow(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "2031-09-01,stamp_duty,93,XX0000000009,-0.33,CHF,\n")
+
+	assert.Equal(t, []string{
+		"93|09-01|09-01|stamp_duty|XX0000000009|Tax|Impôts|XX0000000009|-0.33|0|0|DBIT",
+	}, written(parsed.Transactions))
+}

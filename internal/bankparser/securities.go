@@ -143,7 +143,8 @@ func Securities(_ statement.Statement, row statement.Row) ([]models.Transaction,
 		tx.Category, tx.PartyName = "Investissements", isin
 	case "dividend":
 		tx.Investment, tx.Category, tx.PartyName = "Dividend", "Revenus Financiers", isin
-	case withholdingTax:
+	case stampDuty, withholdingTax:
+		// A duty is a row of its own only when no trade can take it.
 		tx.Investment, tx.Category, tx.PartyName = "Tax", "Impôts", isin
 	}
 	return []models.Transaction{tx}, "", nil
