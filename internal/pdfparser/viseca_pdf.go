@@ -93,7 +93,7 @@ func parseVisecaTransactionsWithCategorizer(ctx context.Context, lines []string,
 		isCredit := len(amountMatch) > 2 && amountMatch[2] == "-"
 
 		// Extract description (everything between dates and amount)
-		descriptionEndPos := strings.LastIndex(remainingLine, amount)
+		descriptionEndPos := strings.LastIndex(remainingLine, amountMatch[1])
 		if descriptionEndPos <= 0 {
 			logger.Debug("Could not determine description boundaries",
 				logging.Field{Key: "line", Value: line})

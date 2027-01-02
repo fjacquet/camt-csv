@@ -63,3 +63,26 @@ Viseca Payment Services SA
 	assert.Equal(t, "0.95545395", txs[1].ExchangeRate.String())
 	assert.Equal(t, "1.65", txs[2].Fees.String())
 }
+
+// An amount of 1,000 or more keeps its thousands, in francs and in the original currency.
+func TestVisecaPDF_Thousands(t *testing.T) {
+	text := `Date       valeur Détails                 Monnaie     Montant         CHF
+23.09.26 24.09.26 EXAMPLE TRAVEL, ZURICH CH                                  1'234.56
+24.09.26 25.09.26 EXAMPLE HOTEL, PARIS FR            EUR    2'100.50       2'011.25
+25.09.26 26.09.26 EXAMPLE TRAVEL, ZURICH CH                                  1'234.56 -
+26.09.26 27.09.26 EXAMPLE JET, GENEVE CH                                1'234'567.80
+`
+	adapter := NewAdapter(logging.NewLogrusAdapter("info", "text"), NewMockPDFExtractor(text, nil))
+	txs, err := adapter.Parse(context.Background(), strings.NewReader("x"))
+	require.NoError(t, err)
+	require.Len(t, txs, 4)
+
+	for i, want := range []string{"1234.56", "2011.25", "1234.56", "1234567.80"} {
+		assert.Equal(t, want, txs[i].Amount.Abs().StringFixed(2), "tx %d", i)
+	}
+	assert.True(t, txs[2].IsCredit())
+	assert.Equal(t, "2100.50", txs[1].OriginalAmount.Abs().StringFixed(2))
+	assert.Equal(t, "EUR", txs[1].OriginalCurrency)
+	assert.Equal(t, "EXAMPLE TRAVEL, ZURICH CH", txs[0].Description)
+	assert.Equal(t, "EXAMPLE HOTEL, PARIS FR", txs[1].Description)
+}
