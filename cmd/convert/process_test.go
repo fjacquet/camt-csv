@@ -8,6 +8,7 @@ import (
 
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
+	internalparser "fjacquet/camt-csv/internal/parser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
@@ -23,9 +24,9 @@ type MockFullParser struct {
 	logger         logging.Logger
 }
 
-func (m *MockFullParser) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
+func (m *MockFullParser) Parse(ctx context.Context, r io.Reader) (internalparser.Parsed, error) {
 	args := m.Called(ctx, r)
-	return args.Get(0).([]models.Transaction), args.Error(1)
+	return internalparser.Transactions(args.Get(0).([]models.Transaction), args.Error(1))
 }
 
 func (m *MockFullParser) SetLogger(logger logging.Logger) {
@@ -72,7 +73,8 @@ func TestMockFullParser_ImplementsInterface(t *testing.T) {
 	assert.False(t, valid)
 
 	// Test Parse
-	txns, err := parser.Parse(context.Background(), nil)
+	parsed, err := parser.Parse(context.Background(), nil)
+	txns := parsed.Transactions
 	assert.NoError(t, err)
 	assert.Empty(t, txns)
 

@@ -1,0 +1,17 @@
+Bénéficiaire;Date;Montant;Monnaie;Buchungs-Nr.;Referenznummer;Status Kontoführung
+PMT CARTE Alpha Bakery;01.07.2026;-12,50;CHF;900001;REF-1;Comptabilisé
+PMT CARTE Alpha Bakery;01.07.2026;-12,50;CHF;900002;REF-2;Comptabilisé
+PMT CARTEBeta Shop;02.07.2026;-7.00;CHF;900003;REF-3;Comptabilisé
+PMT TWINT Gamma;2026-07-03;-3,00;CHF;900004;REF-4;
+Delta Refund;04/07/2026;25,00;CHF;900005;;Comptabilisé
+Epsilon Abroad;05.07.2026;-40,00;EUR;900006;REF-6;En attente
+Zeta Big;06.07.2026;-1'234,50;CHF;900007;REF-7;Comptabilisé
+Eta Spaced;07.07.2026;-1 234.50;CHF;900008;REF-8;Comptabilisé
+Theta Grouped;08.07.2026;1,234.50;CHF;900009;REF-9;Comptabilisé
+Iota Unreadable Date;someday;-6,00;CHF;900010;REF-10;Comptabilisé
+Kappa No Date;;-6,00;CHF;900011;REF-11;Comptabilisé
+Lambda No Amount;09.07.2026;;CHF;900012;REF-12;Comptabilisé
+Mu Bad Amount;09.07.2026;abc;CHF;900013;REF-13;Comptabilisé
+Nu Zero;09.07.2026;0,00;CHF;900014;REF-14;Comptabilisé
+Xi No Currency;09.07.2026;-1,00;;900015;REF-15;Comptabilisé
+PMT CARTE Omicron;10.07.2026;-2,00 CHF;CHF;900016;REF-16;Comptabilisé

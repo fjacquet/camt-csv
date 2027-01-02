@@ -1,0 +1,15 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+01.06.2026;Revolut Investment;2000.00;Cash top-up to investment account;cleared;In Invest Cash;2000.00;0.00;0.00;CASH TOP-UP;01.06.2026;CRDT;;;;;;;*;
+02.06.2026;Revolut Investment - ALPHA;-102.00;Buy 4 shares of ALPHA;cleared;Out Invest;-102.00;25.50;0.00;BUY - MARKET;02.06.2026;DBIT;;ALPHA;ALPHA;4;;Revolut Investment - ALPHA;*;
+02.06.2026;Revolut Investment - ALPHA;-102.00;Buy 4 shares of ALPHA;cleared;Out Invest;-102.00;25.50;0.00;BUY - MARKET;02.06.2026;DBIT;;ALPHA;ALPHA;4;;Revolut Investment - ALPHA;*;
+03.06.2026;Revolut Investment - BETA;-1234.56;Buy 0.5 shares of BETA;cleared;Uncategorized;-1234.56;2469.12;0.00;BUY - LIMIT;03.06.2026;DBIT;;BETA;BETA;0.5;;Revolut Investment - BETA;*;
+04.06.2026;Revolut Investment - ALPHA;60.00;Sold 2 shares of ALPHA;cleared;Uncategorized;60.00;0.00;0.00;SELL - MARKET;04.06.2026;CRDT;;ALPHA;ALPHA;2;;;*;
+05.06.2026;Revolut Investment - BETA;1300.00;Sold 1 shares of BETA;cleared;Uncategorized;1300.00;0.00;0.00;SELL - MARKET;05.06.2026;CRDT;;BETA;BETA;1;;;*;
+06.06.2026;Revolut Investment - ALPHA;1.23;Dividend from ALPHA;cleared;Uncategorized;1.23;0.00;0.00;DIVIDEND;06.06.2026;CRDT;;ALPHA;ALPHA;;;;*;
+07.06.2026;Revolut Investment;-0.50;CUSTODY FEE transaction for ;cleared;Uncategorized;-0.50;0.00;0.00;CUSTODY FEE;07.06.2026;DBIT;;;;;;Revolut Investment;*;
+07.06.2026;Revolut Investment;-0.60;Custody fee for ;cleared;Uncategorized;-0.60;0.00;0.00;CUSTODY_FEE;07.06.2026;DBIT;;;;;0.60;Revolut Investment;*;
+08.06.2026;Revolut Investment - GAMMA;-30.00;Buy 3 shares of GAMMA;cleared;Uncategorized;-30.00;10.00;0.00;BUY - MARKET;08.06.2026;DBIT;;GAMMA;GAMMA;3;;Revolut Investment - GAMMA;*;
+09.06.2026;Revolut Investment;-100.00;CASH WITHDRAWAL transaction for ;cleared;Uncategorized;-100.00;0.00;0.00;CASH WITHDRAWAL;09.06.2026;DBIT;;;;;;Revolut Investment;*;
+15.06.2026;Revolut Investment - EPSILON;-10.00;Buy 2 shares of EPSILON;cleared;Uncategorized;-10.00;5.00;0.00;BUY - MARKET;15.06.2026;DBIT;;EPSILON;EPSILON;2;;Revolut Investment - EPSILON;*;
+16.06.2026;Revolut Investment - EPSILON;0.75;Dividend from EPSILON;cleared;Uncategorized;0.75;0.00;0.00;DIVIDEND;16.06.2026;CRDT;;EPSILON;EPSILON;;;;*;
+17.06.2026;Revolut Investment - EPSILON;-10.00;Buy 2 shares of EPSILON;cleared;Uncategorized;-10.00;0.00;0.00;BUY - MARKET;17.06.2026;DBIT;;EPSILON;EPSILON;2;;Revolut Investment - EPSILON;*;

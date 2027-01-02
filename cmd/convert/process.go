@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 
+	"fjacquet/camt-csv/cmd/root"
 	internalcommon "fjacquet/camt-csv/internal/common"
 	"fjacquet/camt-csv/internal/container"
 	"fjacquet/camt-csv/internal/logging"
@@ -63,16 +64,29 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	}()
 
 	// Parse transactions
-	transactions, err := p.Parse(ctx, file)
+	parsed, err := p.Parse(ctx, file)
 	if err != nil {
 		return fmt.Errorf("error parsing file: %w", err)
 	}
 
 	// Write transactions using the selected formatter
-	if err := internalcommon.WriteTransactionsToCSVWithFormatter(transactions, outputFile, log, formatter, delimiter); err != nil {
+	if err := internalcommon.WriteTransactionsToCSVWithFormatter(parsed.Transactions, outputFile, log, formatter, delimiter); err != nil {
 		return fmt.Errorf("error writing CSV: %w", err)
 	}
 
-	log.Info("Conversion completed successfully!")
+	n := len(parsed.Rejected)
+	if n == 0 {
+		log.Info("Conversion completed successfully!")
+		return nil
+	}
+
+	// The CSV holds the other rows; the exit status says that some are missing.
+	parser.WarnRejected(log, inputFile, parsed.Rejected)
+	message := "Some rows could not be read"
+	if len(parsed.Transactions) == 0 {
+		message = "No transaction to write: no CSV was written, and an older file may stand at the output path"
+	}
+	log.Warn(message, logging.Field{Key: "rejected", Value: n})
+	root.SetExitCode(1)
 	return nil
 }

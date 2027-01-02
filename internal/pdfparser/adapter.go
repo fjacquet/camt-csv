@@ -6,7 +6,6 @@ import (
 	"os"
 
 	"fjacquet/camt-csv/internal/logging"
-	"fjacquet/camt-csv/internal/models"
 	"fjacquet/camt-csv/internal/parser"
 )
 
@@ -29,8 +28,8 @@ func NewAdapter(logger logging.Logger, extractor PDFExtractor) *Adapter {
 }
 
 // Parse reads data from the provided io.Reader and returns a slice of Transaction models.
-func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
-	return ParseWithExtractorAndCategorizer(ctx, r, a.extractor, a.GetLogger(), a.GetCategorizer())
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
+	return parser.Transactions(ParseWithExtractorAndCategorizer(ctx, r, a.extractor, a.GetLogger(), a.GetCategorizer()))
 }
 
 // pdfMagicHeader is the byte signature every PDF file starts with.

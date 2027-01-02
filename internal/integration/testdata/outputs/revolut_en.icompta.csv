@@ -1,0 +1,19 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+02.04.2026;Alpha Bakery;-5.50;Alpha Bakery;cleared;Out Alpha;-5.50;0.00;0.00;CARD_PAYMENT;01.04.2026;DBIT;;;;;;Alpha Bakery;*;
+02.04.2026;Alpha Bakery;-5.50;Alpha Bakery;cleared;Out Alpha;-5.50;0.00;0.00;CARD_PAYMENT;01.04.2026;DBIT;;;;;;Alpha Bakery;*;
+03.04.2026;Beta Abroad;-20.40;Beta Abroad;cleared;Uncategorized;-20.40;0.00;0.00;CARD_PAYMENT;03.04.2026;DBIT;;;;;;Beta Abroad;*;
+04.04.2026;Exchanged to EUR;-101.00;Exchanged to EUR;cleared;Uncategorized;-101.00;0.00;0.00;EXCHANGE;04.04.2026;DBIT;;;;;;Exchanged to EUR;*;
+04.04.2026;Exchanged to EUR;104.00;Exchanged to EUR;cleared;Uncategorized;104.00;0.00;0.00;EXCHANGE;04.04.2026;CRDT;;;;;;;*;
+05.04.2026;To CHF Holidays;-200.00;To CHF Holidays;cleared;Out Holidays;-200.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;To CHF Holidays;*;
+05.04.2026;To CHF Holidays;200.00;To CHF Holidays;cleared;In Holidays;200.00;0.00;0.00;TRANSFER;05.04.2026;CRDT;;;;;;;*;
+05.04.2026;To CHF Holidays;-30.00;To CHF Holidays;cleared;Out Holidays;-30.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;To CHF Holidays;*;
+05.04.2026;To CHF Holidays;30.00;To CHF Holidays;cleared;In Holidays;30.00;0.00;0.00;TRANSFER;05.04.2026;CRDT;;;;;;;*;
+05.04.2026;Pocket To CHF Holidays weekly;-10.00;Pocket To CHF Holidays weekly;cleared;Uncategorized;-10.00;0.00;0.00;TRANSFER;05.04.2026;DBIT;;;;;;Pocket To CHF Holidays weekly;*;
+06.04.2026;To Jane Example;-50.00;To Jane Example;cleared;Uncategorized;-50.00;0.00;0.00;TRANSFER;06.04.2026;DBIT;;;;;;To Jane Example;*;
+06.04.2026;To CHF Holidays;-1.00;To CHF Holidays;cleared;Out Holidays;-1.00;0.00;0.00;CARD_PAYMENT;06.04.2026;DBIT;;;;;;To CHF Holidays;*;
+07.04.2026;Top-Up by card;500.00;Top-Up by card;cleared;In TopUp;500.00;0.00;0.00;TOPUP;07.04.2026;CRDT;;;;;;;*;
+08.04.2026;Metal plan fee;-12.99;Metal plan fee;cleared;Uncategorized;-12.99;0.00;0.00;FEE;08.04.2026;DBIT;;;;;;Metal plan fee;*;
+09.04.2026;Metal plan fee refund;12.99;Metal plan fee refund;cleared;Uncategorized;12.99;0.00;0.00;FEE;09.04.2026;CRDT;;;;;;;*;
+09.04.2026;Small credit under fee;-2.00;Small credit under fee;cleared;Uncategorized;-2.00;0.00;0.00;TRANSFER;09.04.2026;DBIT;;;;;;Small credit under fee;*;
+11.04.2026;;-2.00;;cleared;Uncategorized;-2.00;0.00;0.00;CARD_PAYMENT;11.04.2026;DBIT;;;;;;;*;
+12.04.2026;No Fee Column Value;-1234.56;No Fee Column Value;cleared;Uncategorized;-1234.56;0.00;0.00;CARD_PAYMENT;12.04.2026;DBIT;;;;;;No Fee Column Value;*;

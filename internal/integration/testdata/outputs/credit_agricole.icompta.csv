@@ -1,0 +1,20 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+29.12.2026;Invente Noe;50.00;Virement en votre faveur - DE M. INVENTE NOE - cadeau;cleared;In Noe;50.00;0.00;0.00;;29.12.2026;CRDT;;;;;;;;
+28.12.2026;Ou Mlle Imagine Zoe;25.00;Virement en votre faveur - DE MME OU MLLE IMAGINE ZOE;cleared;Uncategorized;25.00;0.00;0.00;;28.12.2026;CRDT;;;;;;;;
+28.12.2026;Fictif Alex;10.00;Virement en votre faveur - DE M OU MME FICTIF ALEX;cleared;Uncategorized;10.00;0.00;0.00;;28.12.2026;CRDT;;;;;;;;
+27.12.2026;Ateliers Fictifs Sa;1234.56;Virement en votre faveur - ATELIERS FICTIFS SA - facture 12;cleared;In Ateliers;1234.56;0.00;0.00;;27.12.2026;CRDT;;;;;;;;
+26.12.2026;Virement reçu;33.00;Virement en votre faveur - remboursement du billet;cleared;Uncategorized;33.00;0.00;0.00;;26.12.2026;CRDT;;;;;;;;
+24.12.2026;Noe Invente;-750.00;Virement émis - WEB NOE INVENTE loye - loyer de janvier;cleared;Out Noe;-750.00;0.00;0.00;;24.12.2026;DBIT;;;;;;Noe Invente;;
+23.12.2026;zoe imagine;-20.00;Virement émis - VIR INST vers zoe imagine - merci;cleared;Uncategorized;-20.00;0.00;0.00;;23.12.2026;DBIT;;;;;;zoe imagine;;
+22.12.2026;Virement émis;-15.50;Virement émis - un simple message;cleared;Uncategorized;-15.50;0.00;0.00;;22.12.2026;DBIT;;;;;;Virement émis;;
+20.12.2026;Peages Inventes;-42.10;Prélèvement - PEAGES INVENTES - Télépéage - 122026;cleared;Out Tolls;-42.10;0.00;0.00;;20.12.2026;DBIT;;;;;;Peages Inventes;;
+19.12.2026;Eaux Imaginaires;-31.40;Prélèvement - EAUX IMAGINAIRES - contrat 0000;cleared;Uncategorized;-31.40;0.00;0.00;;19.12.2026;DBIT;;;;;;Eaux Imaginaires;;
+18.12.2026;Crédit Agricole;-2.50;Frais - Cotisation carte 000000XXXXX0000 - Fourniture d'une carte;cleared;Out Bank;-2.50;0.00;0.00;;18.12.2026;DBIT;;;;;;Crédit Agricole;;
+17.12.2026;Crédit Agricole;-12.48;Cotisation - Offre Compte Service;cleared;Out Bank;-12.48;0.00;0.00;;17.12.2026;DBIT;;;;;;Crédit Agricole;;
+16.12.2026;Crédit Agricole;0.37;Intérêts créditeurs - PS FICTIF;cleared;In Bank;0.37;0.00;0.00;;16.12.2026;CRDT;;;;;;;;
+15.12.2026;Remise de chèque;80.00;Remise de chèque;cleared;Uncategorized;80.00;0.00;0.00;;15.12.2026;CRDT;;;;;;;;
+14.12.2026;Retrait mur d'argent;-60.00;Retrait mur d'argent - VILLEFICTIVE 000000;cleared;Uncategorized;-60.00;0.00;0.00;;14.12.2026;DBIT;;;;;;Retrait mur d'argent;;
+13.12.2026;Assurances Chimeriques;-99.90;Prélèvement - ASSURANCES CHIMERIQUES - cotisation auto;cleared;Uncategorized;-99.90;0.00;0.00;;13.12.2026;DBIT;;;;;;Assurances Chimeriques;;
+12.12.2026;Peages Inventes;-8.20;Prélèvement - PEAGES INVENTES - Télépéage;cleared;Out Tolls;-8.20;0.00;0.00;;12.12.2026;DBIT;;;;;;Peages Inventes;;
+12.12.2026;Peages Inventes;-8.20;Prélèvement - PEAGES INVENTES - Télépéage;cleared;Out Tolls;-8.20;0.00;0.00;;12.12.2026;DBIT;;;;;;Peages Inventes;;
+11.12.2026;Fictif Camille;1000.00;Virement en votre faveur - DE MR FICTIF CAMILLE;cleared;Uncategorized;1000.00;0.00;0.00;;11.12.2026;CRDT;;;;;;;;

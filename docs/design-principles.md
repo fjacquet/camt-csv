@@ -12,7 +12,8 @@ The CAMT-CSV project is built on a foundation of solid software engineering prin
 
 **Implementation**:
 
-- **Core Interfaces**: `Parser`, `Validator`, `CSVConverter`, `LoggerConfigurable`, `CategorizerConfigurable`, `BatchConverter`, `FullParser`
+- **Core Interfaces**: `Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable`, `FullParser`
+- **One adapter for go-bankfiles**: `internal/bankparser` implements them for every format the library reads (ADR-023)
 - **BaseParser Foundation**: All parsers embed `BaseParser` struct for common functionality
 - **Composition over Inheritance**: Parsers compose interfaces rather than inheriting from large base classes
 - **Single Responsibility per Interface**: Each interface has one clear purpose
@@ -20,7 +21,7 @@ The CAMT-CSV project is built on a foundation of solid software engineering prin
 **Example**:
 ```go
 type MyParser struct {
-    parser.BaseParser  // Provides logging and CSV writing
+    parser.BaseParser  // Provides the logger and the categorizer
     // parser-specific fields
 }
 ```
@@ -39,7 +40,7 @@ type MyParser struct {
 
 **Implementation**:
 
-- **Parsers**: Handle format-specific parsing logic
+- **Parsers**: go-bankfiles reads the format; camt-csv chooses what to write
 - **Models**: Define data structures and validation
 - **Categorizer**: Handles transaction categorization logic
 - **Common**: Provides shared utilities and CSV writing
@@ -292,10 +293,6 @@ type OutputFormatter interface {
 
 - **Custom Error Types**: Comprehensive error types in `internal/parsererror/`
   - `ParseError`: General parsing failures with parser, field, and value context
-  - `ValidationError`: Format validation failures with file path and reason
-  - `CategorizationError`: Transaction categorization failures with strategy context
-  - `InvalidFormatError`: Files not matching expected format with content snippets
-  - `DataExtractionError`: Field extraction failures with raw data context
 - **Error Wrapping**: Proper error context using `fmt.Errorf` with `%w` verb
 - **Error Inspection**: Use of `errors.Is` and `errors.As` for error type checking
 - **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
@@ -305,7 +302,7 @@ type OutputFormatter interface {
 ```go
 if err != nil {
     return nil, &parsererror.ParseError{
-        Parser: "CAMT",
+        Parser: "PDF",
         Field:  "amount",
         Value:  rawValue,
         Err:    err,
@@ -391,48 +388,9 @@ if err != nil {
 
 ### Adding New Parsers
 
-1. **Create Parser Package**: Create `internal/<format>parser/` directory
-2. **Embed BaseParser**: Struct should embed `parser.BaseParser` for common functionality
-3. **Implement Interfaces**: Implement `parser.Parser` interface (minimum requirement)
-4. **Constructor Pattern**: Use `NewMyParser(logger logging.Logger)` constructor accepting logger
-5. **Error Handling**: Use custom error types from `internal/parsererror/`
-6. **Constants Usage**: Use constants from `internal/models/constants.go` instead of magic strings
-7. **Structured Logging**: Use injected logger with structured fields
-8. **Testing**: Include comprehensive tests with mock dependencies
-9. **Documentation**: Document format-specific considerations and usage examples
-
-**Example Structure**:
-```go
-type MyParser struct {
-    parser.BaseParser
-    // format-specific fields
-}
-
-func NewMyParser(logger logging.Logger) *MyParser {
-    return &MyParser{
-        BaseParser: parser.NewBaseParser(logger),
-    }
-}
-
-func (p *MyParser) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
-    p.GetLogger().Info("Starting parse operation")
-
-    // Use constants instead of magic strings
-    transaction.CreditDebit = models.TransactionTypeDebit
-
-    // Use custom error types with context
-    if err != nil {
-        return nil, &parsererror.ParseError{
-            Parser: "MyParser",
-            Field:  "amount",
-            Value:  rawValue,
-            Err:    err,
-        }
-    }
-
-    return transactions, nil
-}
-```
+The reader goes to go-bankfiles, the converter to `internal/bankparser`. See
+[Adding New Parsers](developer-guide.md#adding-new-parsers) and
+[ADR-023](adr/ADR-023-readers-from-go-bankfiles.md).
 
 ### Extending Functionality
 

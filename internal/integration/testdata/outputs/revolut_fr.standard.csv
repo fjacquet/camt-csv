@@ -1,0 +1,12 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate,(AccountKey)
+COMPLETED,02.05.2026,01.05.2026,Boulangerie Alpha,Boulangerie Alpha,,Boulangerie Alpha,,-4.20,DBIT,CHF,CURRENT,0.00,0.00,CARD_PAYMENT,*,Out Boulangerie,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,02.05.2026,01.05.2026,Boulangerie Alpha,Boulangerie Alpha,,Boulangerie Alpha,,-4.20,DBIT,CHF,CURRENT,0.00,0.00,CARD_PAYMENT,*,Out Boulangerie,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,03.05.2026,03.05.2026,To CHF Holidays,To CHF Holidays,,To CHF Holidays,,-100.00,DBIT,CHF,CURRENT,0.00,0.00,TRANSFER,*,Out Holidays,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,03.05.2026,03.05.2026,To CHF Holidays,To CHF Holidays,,To CHF Holidays,,100.00,CRDT,CHF,SAVINGS,0.00,0.00,TRANSFER,*,In Holidays,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf-savings
+COMPLETED,04.05.2026,04.05.2026,Conversion en EUR,Conversion en EUR,,Conversion en EUR,,-50.50,DBIT,CHF,CURRENT,0.00,0.00,EXCHANGE,*,Uncategorized,EXCHANGE,,0,0.00,,,,,,CHF,50.50,0.00,revolut-chf
+COMPLETED,05.05.2026,05.05.2026,Recharge,Recharge,,Recharge,,200.00,CRDT,CHF,CURRENT,0.00,0.00,TOPUP,*,In Recharge,TOPUP,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,06.05.2026,06.05.2026,Frais rendus,Frais rendus,,Frais rendus,,1.50,CRDT,CHF,CURRENT,0.00,0.00,FEE_REFUND,*,Uncategorized,FEE_REFUND,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,07.05.2026,07.05.2026,Beta Boutique,Beta Boutique,,Beta Boutique,,-12.00,DBIT,EUR,CURRENT,0.00,0.00,CARD_PAYMENT,*,Uncategorized,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-eur
+COMPLETED,08.05.2026,08.05.2026,Distributeur Gamma,Distributeur Gamma,,Distributeur Gamma,,-62.00,DBIT,CHF,CURRENT,0.00,0.00,ATM,*,Uncategorized,ATM,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,09.05.2026,09.05.2026,Delta Magasin,Delta Magasin,,Delta Magasin,,15.00,CRDT,CHF,CURRENT,0.00,0.00,CARD_REFUND,*,Uncategorized,CARD_REFUND,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,10.05.2026,10.05.2026,Vers dépôt,Vers dépôt,,Vers dépôt,,-25.00,DBIT,CHF,DEPOSIT,0.00,0.00,TRANSFER,*,Uncategorized,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf-deposit

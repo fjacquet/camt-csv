@@ -1,0 +1,5 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate,(AccountKey)
+Comptabilisé,01.07.2026,01.07.2026,,,,Alpha Bakery,,-12.50,DBIT,CHF,,0.00,0.00,,*,Out Alpha,,,0,0.00,,REF-1,,,,,0.00,0.00,
+Comptabilisé,01.07.2026,01.07.2026,,,,Alpha Bakery,,-12.50,DBIT,CHF,,0.00,0.00,,*,Out Alpha,,,0,0.00,,REF-2,,,,,0.00,0.00,
+En attente,05.07.2026,05.07.2026,,,,Epsilon Abroad,,-40.00,DBIT,EUR,,0.00,0.00,,*,Uncategorized,,,0,0.00,,REF-6,,,,,0.00,0.00,
+Comptabilisé,06.07.2026,06.07.2026,,,,Zeta Big,,-1234.50,DBIT,CHF,,0.00,0.00,,*,Uncategorized,,,0,0.00,,REF-7,,,,,0.00,0.00,

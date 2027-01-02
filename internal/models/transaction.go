@@ -165,44 +165,6 @@ func (t *Transaction) GetPartyName() string {
 	return t.Payer
 }
 
-// StandardizeAmount formats amount consistently with 2 decimal places
-func StandardizeAmount(amountStr string) string {
-	// Remove any currency symbols, spaces, commas, etc.
-	amount := strings.TrimSpace(amountStr)
-	amount = strings.ReplaceAll(amount, " ", "")
-	amount = strings.ReplaceAll(amount, "'", "")
-	amount = strings.ReplaceAll(amount, "CHF", "")
-	amount = strings.ReplaceAll(amount, "EUR", "")
-	amount = strings.ReplaceAll(amount, "USD", "")
-	amount = strings.ReplaceAll(amount, "$", "")
-	amount = strings.ReplaceAll(amount, "€", "")
-
-	// Replace comma with dot for decimal separator
-	amount = strings.ReplaceAll(amount, ",", ".")
-
-	// Remove minus sign if present (we'll handle the sign separately)
-	isNegative := strings.HasPrefix(amount, "-")
-	if isNegative {
-		amount = strings.TrimPrefix(amount, "-")
-	}
-
-	// Convert to decimal and back to string to standardize decimal places
-	dec, err := decimal.NewFromString(amount)
-	if err != nil {
-		return amountStr // Return original if parsing fails
-	}
-
-	// Format with exactly 2 decimal places
-	formatted := dec.StringFixed(2)
-
-	// Add back minus sign if it was negative
-	if isNegative {
-		return "-" + formatted
-	}
-
-	return formatted
-}
-
 func (t *Transaction) MarshalCSV() ([]string, error) {
 	// Make sure the derived fields are populated correctly
 	t.UpdateNameFromParties()

@@ -1,0 +1,5 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+01.07.2026;;-12.50;Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;;01.07.2026;DBIT;;;;;;;*;
+01.07.2026;;-12.50;Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;;01.07.2026;DBIT;;;;;;;*;
+05.07.2026;;-40.00;Epsilon Abroad;cleared;Uncategorized;-40.00;0.00;0.00;;05.07.2026;DBIT;;;;;;;*;
+06.07.2026;;-1234.50;Zeta Big;cleared;Uncategorized;-1234.50;0.00;0.00;;06.07.2026;DBIT;;;;;;;*;

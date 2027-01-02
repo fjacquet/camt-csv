@@ -87,11 +87,17 @@ Go developers and financial data engineers who need a reference implementation o
 | `selma` | Selma CSV export | Selma automated investment accounts |
 | `revolut-crypto` | Revolut Crypto CSV | Revolut Crypto account (buy/staking, French locale) |
 | `debit` | Generic debit CSV | Generic debit card transaction exports |
+| `credit-agricole` | Crédit Agricole XLSX | Download of the French bank, several accounts in one sheet |
+| `lendosphere` | Lendosphere XLSX | Transactions of the lending platform |
+
+The CSV, CAMT.053 and XLSX formats are read by [go-bankfiles](https://github.com/fjacquet/go-bankfiles)
+([ADR-023](adr/ADR-023-readers-from-go-bankfiles.md)). A row that cannot be read is reported with its line and reason,
+and the command ends with status 1.
 
 ### CAMT.053 Specifics
 
 - Namespace: `urn:iso:std:iso:20022:tech:xsd:camt.053.001.02`
-- Version tested: 001.02 (newer versions parsed best-effort)
+- Versions read: 001.02 to 001.08
 - Swiss bank extensions: partial support
 
 ### Revolut Specifics

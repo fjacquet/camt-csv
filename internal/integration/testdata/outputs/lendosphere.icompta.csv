@@ -1,0 +1,6 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+20.12.2026;Lendosphere;45.30;Intérêts : Toiture Fictive (capital rendu : 1000.00 EUR);cleared;Revenus Financiers;45.30;0.00;0.00;;20.12.2026;CRDT;;;;;;;;
+20.09.2026;Lendosphere;45.30;Intérêts : Toiture Fictive;cleared;Revenus Financiers;45.30;0.00;0.00;;20.09.2026;CRDT;;;;;;;;
+15.06.2026;Lendosphere;7.25;Intérêts : Moulin Imaginaire;cleared;Revenus Financiers;7.25;0.00;0.00;;15.06.2026;CRDT;;;;;;;;
+15.06.2026;Lendosphere;7.25;Intérêts : Moulin Imaginaire;cleared;Revenus Financiers;7.25;0.00;0.00;;15.06.2026;CRDT;;;;;;;;
+01.01.2026;Versement Lendosphere;1500.00;Crédit par carte bancaire;cleared;Transferts;1500.00;0.00;0.00;;01.01.2026;CRDT;;;;;;;;

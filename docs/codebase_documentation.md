@@ -22,7 +22,7 @@ The project follows a clean separation of concerns built on dependency injection
 * **`internal/`**: Houses the core application logic, divided into specialized packages. This directory adheres to Go best practices, ensuring its contents are not importable by external projects, promoting encapsulation. Key architectural improvements include:
   - **Dependency Injection**: All components receive dependencies through constructors
   - **Logging Abstraction**: Framework-agnostic `logging.Logger` interface with `LogrusAdapter` implementation
-  - **Interface Segregation**: Parsers implement segregated interfaces (`Parser`, `Validator`, `CSVConverter`, `LoggerConfigurable`)
+  - **Interface Segregation**: Parsers implement segregated interfaces (`Parser`, `Validator`, `LoggerConfigurable`)
   - **Strategy Pattern**: Categorization uses pluggable strategies (`DirectMappingStrategy`, `KeywordStrategy`, `AIStrategy`)
   - **Builder Pattern**: Transaction construction with validation and type safety
   - **Enhanced Backward Compatibility**: Direction-based methods (`GetPayee()`, `GetPayer()`, `GetCounterparty()`) for seamless migration
@@ -43,7 +43,7 @@ camt-csv/
 
 The `camt-csv` project, particularly its `internal` packages, demonstrates a strong adherence to functional programming principles, as outlined in the `GEMINI.md` guidelines:
 
-* **Pure Functions:** Many functions, especially within `internal/models`, `internal/currencyutils`, and `internal/dateutils`, are pure. For example, `models.FormatDate` and `currencyutils.StandardizeAmount` take inputs and return outputs without side effects, always producing the same output for the same input.
+* **Pure Functions:** Many functions, especially within `internal/models`, `internal/currencyutils`, and `internal/dateutils`, are pure. For example, `models.ParseAmount` takes a string and returns a value without side effects, always the same for the same input.
 * **Immutability:** Data structures like `models.Transaction` are designed to be passed by value or explicitly copied when modifications are needed, although Go's struct behavior means they are not strictly immutable by default. The `Update...` methods on `Transaction` modify the receiver, which is a common Go idiom, but the overall design encourages treating `Transaction` objects as value types.
 * **Function Composition:** The `parser.DefaultParser` and `common.GeneralizedConvertToCSV` exemplify composition. `GeneralizedConvertToCSV` takes `parseFunc` and `validateFunc` as arguments, composing them to create a complete conversion pipeline.
 * **Strict Separation of Core Logic and Side Effects:
@@ -62,23 +62,19 @@ The `camt-csv` project, particularly its `internal` packages, demonstrates a str
 * **`main.go`**: Main entry point for the CLI application.
 
 * **`internal/`**: 
-  * **`camtparser/`**: Parses CAMT.053 XML files. Embeds `BaseParser` and implements the `parser.Parser` interface.
+  * **`bankparser/`**: Reads CAMT.053, Viseca, Revolut, Revolut Invest, Revolut Crypto, Selma, Visa Debit, Crédit Agricole and Lendosphere files with the library go-bankfiles: one `Adapter`, one `Converter` per format (ADR-023).
   * **`categorizer/`**: Core logic for transaction categorization. Manages local keyword matching, creditor/debtor mappings, and integrates with the Gemini AI for fallback categorization. It also handles rate limiting for AI calls.
   * **`common/`**: Provides shared utilities, including CSV reading/writing (`csv.go`) and a generalized conversion function (`GeneralizedConvertToCSV`).
   * **`config/`**: Handles application configuration using Viper, supporting hierarchical configuration from files, environment variables, and CLI flags.
   * **`currencyutils/`**: Utility functions for currency parsing, formatting, and calculations (e.g., tax amounts).
   * **`dateutils/`**: Utility functions for date parsing, formatting, and business day calculations.
-  * **`debitparser/`**: Parses generic debit CSV files. Embeds `BaseParser` and implements the `parser.Parser` interface.
   * **`fileutils/`**: General file system utilities.
   * **`container/`**: Manages dependency injection with the `Container` struct that creates and wires all application dependencies, eliminating global state and improving testability.
   * **`logging/`**: Framework-agnostic logging abstraction layer with `Logger` interface and `LogrusAdapter` implementation. Provides structured logging with `Field` struct for key-value pairs, enabling dependency injection and easier testing with mock loggers.
   * **`models/`**: Defines the core data structures with decomposed transaction types (`TransactionCore`, `TransactionWithParties`, `CategorizedTransaction`, `Transaction`). Includes `TransactionBuilder` for fluent construction with validation, `Money` and `Party` value objects, and comprehensive constants in `constants.go` to eliminate magic strings and numbers throughout the codebase.
-  * **`parser/`**: Defines segregated parser interfaces following Interface Segregation Principle (`Parser`, `Validator`, `CSVConverter`, `LoggerConfigurable`, `CategorizerConfigurable`, `BatchConverter`, `FullParser`) and provides the `BaseParser` foundation that all parsers embed for common functionality including logging and CSV writing.
-  * **`parsererror/`**: Defines comprehensive custom error types for parsing operations, including `ParseError`, `ValidationError`, `CategorizationError`, `InvalidFormatError`, and `DataExtractionError` with proper error wrapping and context.
+  * **`parser/`**: Defines segregated parser interfaces following Interface Segregation Principle (`Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable`, `FullParser`) and provides the `BaseParser` foundation that all parsers embed for the logger and the categorizer.
+  * **`parsererror/`**: `ParseError`, used by the PDF parser.
   * **`pdfparser/`**: Parses PDF bank statements with dependency injection for PDF extraction. Embeds `BaseParser` and implements the `parser.Parser` interface. Includes specialized logic for Viseca credit card statements.
-  * **`revolutparser/`**: Parses Revolut CSV export files. Embeds `BaseParser` and implements the `parser.Parser` interface.
-  * **`revolutinvestmentparser/`**: Parses Revolut investment transaction CSV files. Embeds `BaseParser` and implements the `parser.Parser` interface. Handles investment-specific transaction types like BUY, DIVIDEND, and CASH TOP-UP.
-  * **`selmaparser/`**: Parses Selma investment CSV files, with specific logic for handling investment-related transactions and stamp duty. Embeds `BaseParser` and implements the `parser.Parser` interface.
   * **`store/`**: Manages loading and saving categorization data (categories, creditors, debtors) from YAML files.
   * **`textutils/`**: Utilities for text extraction and manipulation.
   * **`xmlutils/`**: Utilities for XML processing (e.g., XPath, constants).
@@ -96,54 +92,25 @@ The project employs a highly standardized parser architecture built around segre
 
 The architecture is built on several segregated interfaces defined in `internal/parser/parser.go`:
 
-* **`Parser`**: Core parsing interface with `Parse(r io.Reader) ([]models.Transaction, error)` method
-* **`Validator`**: Interface for format validation with `ValidateFormat(filePath string) (bool, error)` method
-* **`CSVConverter`**: Interface for CSV conversion with `ConvertToCSV(inputFile, outputFile string) error` method
-* **`LoggerConfigurable`**: Interface for logger management with `SetLogger(logger logging.Logger)` method
-* **`CategorizerConfigurable`**: Interface for categorizer management with `SetCategorizer(categorizer models.TransactionCategorizer)` method
-* **`BatchConverter`**: Interface for batch directory conversion with `BatchConvert(inputDir, outputDir string) (int, error)` method
-* **`FullParser`**: Composite interface combining all capabilities for parsers that need complete functionality
+* **`Parser`**: `Parse(ctx, r)` returns `parser.Parsed`: the transactions, and the rows that could not be read
+* **`Validator`**: `ValidateFormat(filePath string) (bool, error)`
+* **`LoggerConfigurable`**: `SetLogger(logger logging.Logger)`
+* **`CategorizerConfigurable`**: `SetCategorizer(categorizer models.TransactionCategorizer)`
+* **`FullParser`**: the four together
 
 **BaseParser Foundation:**
 
-All parser implementations embed the `BaseParser` struct from `internal/parser/base.go`, which provides:
+The parsers embed the `BaseParser` struct from `internal/parser/base.go`, which holds the logger and the categorizer.
 
-* **Common Logger Management**: Implements `LoggerConfigurable` interface with `SetLogger()` and `GetLogger()` methods
-* **Shared CSV Writing**: Provides `WriteToCSV()` method using the common CSV writer from `internal/common`
-* **Consistent Initialization**: `NewBaseParser(logger)` constructor ensures proper setup
-* **Framework-Agnostic Logging**: Uses `logging.Logger` interface for dependency injection
+**Formats read by go-bankfiles:**
 
-**Parser Implementation Pattern:**
-
-```go
-type MyParser struct {
-    parser.BaseParser
-    // parser-specific fields
-}
-
-func NewMyParser(logger logging.Logger) *MyParser {
-    return &MyParser{
-        BaseParser: parser.NewBaseParser(logger),
-    }
-}
-
-func (p *MyParser) Parse(r io.Reader) ([]models.Transaction, error) {
-    p.GetLogger().Info("Starting parse operation")
-    // implementation using structured logging
-}
-```
-
-This architecture eliminates code duplication while maintaining the flexibility to add parser-specific functionality. All concrete parser implementations (e.g., `camtparser`, `pdfparser`, `revolutparser`, `revolutinvestmentparser`, `selmaparser`, `debitparser`) follow this pattern.
+`internal/bankparser` holds one `Adapter` for all of them. A format is a `Converter`, a function that turns a row of the
+library into transactions. See [Adding New Parsers](developer-guide.md#adding-new-parsers).
 
 **Error Handling:**
 
-The parser architecture includes comprehensive error handling with custom error types defined in `internal/parsererror/`:
-
-* **`ParseError`**: For general parsing failures with context
-* **`ValidationError`**: For format validation failures  
-* **`InvalidFormatError`**: For files that don't match expected format
-* **`DataExtractionError`**: For failures extracting specific data fields
-* **`CategorizationError`**: For transaction categorization failures
+A row that cannot be read is a `parser.Rejection`: its line and reason, never its content. An error means that the
+whole file failed. The PDF parser uses `parsererror.ParseError`.
 
 **Constants and Magic String Elimination:**
 
@@ -197,7 +164,7 @@ categorizer := categorizer.NewCategorizer(store, aiClient, logger)
 
 The project employs a comprehensive testing strategy using Go's built-in `testing` package and the `stretchr/testify/assert` library for assertions.
 
-* **Unit Tests:** Each significant package (e.g., `camtparser`, `categorizer`, `common`, `currencyutils`, `dateutils`, `debitparser`, `models`, `pdfparser`, `revolutparser`, `selmaparser`, `store`) has its own `_test.go` file containing unit tests.
+* **Unit Tests:** Each significant package (e.g., `bankparser`, `categorizer`, `common`, `dateutils`, `models`, `pdfparser`, `store`) has its own `_test.go` file containing unit tests.
 * **Test Setup and Teardown:** Tests frequently use `t.TempDir()` to create temporary directories for test files, ensuring isolation and automatic cleanup (`defer os.RemoveAll(tempDir)`).
 * **Mocking:**
   * **File System:** Tests often create mock input files (`os.WriteFile`) to simulate real data without relying on external resources.

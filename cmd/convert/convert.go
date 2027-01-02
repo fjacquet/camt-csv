@@ -104,7 +104,6 @@ func runConvert(cmd *cobra.Command, _ []string) {
 	}
 
 	processFile(ctx, res.Parser, inputPath, resolvedOutput, root.SharedFlags.Validate, root.Log, appContainer, format)
-	root.Log.Info("Conversion completed successfully!")
 }
 
 // convertDirectory reads every file under inputDir and writes one CSV per
@@ -157,6 +156,15 @@ func convertDirectory(ctx context.Context, appContainer *container.Container, re
 	if manifest.FailureCount > 0 {
 		logger.Warn(fmt.Sprintf("%d files failed (see %s for details)",
 			manifest.FailureCount, manifestPath))
+	}
+
+	rejected := 0
+	for _, result := range manifest.Results {
+		rejected += len(result.Rejected)
+	}
+	if rejected > 0 {
+		logger.Warn(fmt.Sprintf("Some rows could not be read (see %s for details)", manifestPath),
+			logging.Field{Key: "rejected", Value: rejected})
 	}
 
 	if exitCode := manifest.ExitCode(); exitCode != 0 {

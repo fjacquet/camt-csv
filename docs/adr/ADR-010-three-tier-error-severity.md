@@ -44,3 +44,8 @@ Custom error types (`ParseError`, `ValidationError`, etc.) carry a `Severity` fi
 
 - Add tier-aware metrics/telemetry once observability tooling is added
 - Consider per-tier configurable retry counts (currently hardcoded backoff for Retryable)
+
+## Note of 2 January 2027
+
+`ValidationError` and the other unused types of `internal/parsererror` are removed; `ParseError` is left. A row that
+cannot be read is a `parser.Rejection` ([ADR-023](ADR-023-readers-from-go-bankfiles.md)).

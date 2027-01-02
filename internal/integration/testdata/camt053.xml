@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02">
+  <BkToCstmrStmt>
+    <Stmt>
+      <Id>S1</Id>
+      <Acct><Id><IBAN>XX0000000000000000091</IBAN></Id></Acct>
+      <Ntry>
+        <Amt Ccy="CHF">12.50</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-001</AcctSvcrRef>
+        <AddtlNtryInf>PMT CARTE Alpha Bakery</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">12.50</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-002</AcctSvcrRef>
+        <AddtlNtryInf>PMT CARTE Alpha Bakery</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">8.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-003</AcctSvcrRef>
+        <NtryDtls><TxDtls><Refs><MsgId>MSG-3</MsgId><EndToEndId>E2E-3</EndToEndId><TxId>TX-3</TxId></Refs></TxDtls></NtryDtls>
+        <AddtlNtryInf>PMT TWINT Beta Stand</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">150.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-004</AcctSvcrRef>
+        <NtryDtls><TxDtls><Refs><EndToEndId>E2E-4</EndToEndId><TxId>TX-4</TxId></Refs><RltdPties><Cdtr><Nm>Gamma Owner</Nm></Cdtr><CdtrAcct><Id><IBAN>XX0000000000000000004</IBAN></Id></CdtrAcct></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>BCV-NET Gamma Rent</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">60.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-005</AcctSvcrRef>
+        <NtryDtls><TxDtls><Refs><TxId>TX-5</TxId></Refs></TxDtls></NtryDtls>
+        <AddtlNtryInf>VIRT BANC Delta Club</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">75.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-006</AcctSvcrRef>
+        <NtryDtls><TxDtls><Refs><AcctSvcrRef>SUB-6</AcctSvcrRef></Refs><RltdPties><Cdtr><Nm>Epsilon Insurance</Nm></Cdtr></RltdPties><RmtInf><Ustrd>Premium August</Ustrd></RmtInf></TxDtls></NtryDtls>
+        <AddtlNtryInf>ORDRE LSV +</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">76.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-007</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>Myself</Nm></Dbtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>ORDRE LSV +</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">77.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-008</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Cdtr><Nm>Zeta Energy</Nm></Cdtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>ORDRE LSV + monthly</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">5.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-009</AcctSvcrRef>
+        <AddtlNtryInf>PMT CARTE</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">6.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-010</AcctSvcrRef>
+        <NtryDtls><TxDtls><RmtInf><Ustrd>Invoice 42 Eta Garage</Ustrd></RmtInf></TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">7.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-011</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Cdtr><Nm>Theta Dentist</Nm></Cdtr></RltdPties><RmtInf><Ustrd>Check-up</Ustrd></RmtInf></TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">9.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-012</AcctSvcrRef>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">2500.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-013</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>Iota Employer</Nm></Dbtr><DbtrAcct><Id><IBAN>XX0000000000000000013</IBAN></Id></DbtrAcct></RltdPties><RmtInf><Ustrd>August salary</Ustrd></RmtInf></TxDtls></NtryDtls>
+        <AddtlNtryInf>Salary</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">20.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-014</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>Kappa F.</Nm></Dbtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>PMT TWINT Kappa Friend</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">31.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-015</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>Lambda Person</Nm><Acct><Id><IBAN>XX0000000000000000015</IBAN></Id></Acct></Dbtr></RltdPties></TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">32.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-016</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Cdtr><Nm>Mu Supplier SA</Nm><Acct><Id><IBAN>XX0000000000000000016</IBAN></Id></Acct></Cdtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>Mu Supplier</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">33.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-017</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdAccts><DbtrAcct><Id><IBAN>XX0000000000000000017</IBAN></Id></DbtrAcct></RltdAccts></TxDtls></NtryDtls>
+        <AddtlNtryInf>Nu Related</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">34.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-018</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdAccts><CdtrAcct><Id><IBAN>XX0000000000000000018</IBAN></Id></CdtrAcct></RltdAccts></TxDtls></NtryDtls>
+        <AddtlNtryInf>Xi Related</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">35.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-019</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Acct><Id><Othr><Id>XX0000000000000000019</Id></Othr></Id></Acct></Dbtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>Omicron Other Id</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">36.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-020</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Cdtr><Acct><Id><Othr><Id>12-345678-9</Id></Othr></Id></Acct></Cdtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>Pi Other Id</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">37.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>PDNG</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-021</AcctSvcrRef>
+        <AddtlNtryInf>Rho Pending</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">38.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>REVD</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-022</AcctSvcrRef>
+        <AddtlNtryInf>Sigma Reverted</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">39.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><DtTm>2026-08-03T10:00:00</DtTm></BookgDt>
+        <ValDt><DtTm>2026-08-03T10:00:00</DtTm></ValDt>
+        <AcctSvcrRef>SVC-023</AcctSvcrRef>
+        <AddtlNtryInf>Tau DateTime</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">40.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-024</AcctSvcrRef>
+        <AddtlNtryInf>Upsilon Value Date Only</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">41.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <AcctSvcrRef>SVC-025</AcctSvcrRef>
+        <AddtlNtryInf>Phi Booking Date Only</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">42.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-026</AcctSvcrRef>
+        <AddtlNtryInf>PMT CARTE Chi Abroad</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">43.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AddtlNtryInf>Psi No Reference</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">0.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-028</AcctSvcrRef>
+        <AddtlNtryInf>Omega Zero</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">abc</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-029</AcctSvcrRef>
+        <AddtlNtryInf>Bad Amount</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">1'234,50</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-030</AcctSvcrRef>
+        <AddtlNtryInf>Comma Amount</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">44.00</Amt>
+        <CdtDbtInd>OTHER</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-031</AcctSvcrRef>
+        <AddtlNtryInf>Unknown Indicator</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">45.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-032</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>PMT TWINT Friend Behind Prefix</Nm></Dbtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>Shared dinner</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+    <Stmt>
+      <Id>S2</Id>
+      <Acct><Id><Othr><Id>XX00-SECOND-ACCOUNT</Id></Othr></Id></Acct>
+      <Ntry>
+        <Amt Ccy="CHF">12.50</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-101</AcctSvcrRef>
+        <AddtlNtryInf>PMT CARTE Alpha Bakery</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">100.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-102</AcctSvcrRef>
+        <AddtlNtryInf>VIRT BANC Own Account</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

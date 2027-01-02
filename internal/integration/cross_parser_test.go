@@ -186,7 +186,8 @@ func TestEndToEndConversion_StandardFormat(t *testing.T) {
 			require.NoError(t, err)
 			defer func() { _ = file.Close() }()
 
-			transactions, err := parser.Parse(context.Background(), file)
+			parsed, err := parser.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err, "Parsing should succeed for %s", tc.description)
 
 			outputFile := filepath.Join(tempDir, fmt.Sprintf("%s_output.csv", tc.parserType))
@@ -252,7 +253,8 @@ func TestEndToEndConversion_iComptaFormat(t *testing.T) {
 	require.NoError(t, err)
 	defer func() { _ = file.Close() }()
 
-	transactions, err := parser.Parse(context.Background(), file)
+	parsed, err := parser.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	require.NoError(t, err, "Parsing should succeed")
 	require.NotEmpty(t, transactions, "Should have at least one transaction")
 
@@ -327,7 +329,8 @@ func TestEndToEndConversion_JumpsoftFormat(t *testing.T) {
 	require.NoError(t, err)
 	defer func() { _ = file.Close() }()
 
-	transactions, err := parser.Parse(context.Background(), file)
+	parsed, err := parser.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	require.NoError(t, err, "Parsing should succeed")
 	require.NotEmpty(t, transactions, "Should have at least one transaction")
 

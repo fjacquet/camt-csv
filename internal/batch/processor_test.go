@@ -38,12 +38,12 @@ func newMockParser() *mockFullParser {
 	}
 }
 
-func (m *mockFullParser) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
+func (m *mockFullParser) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
 	if m.parseFunc != nil {
-		return m.parseFunc(ctx, r)
+		return parser.Transactions(m.parseFunc(ctx, r))
 	}
 	// Default: return empty transactions
-	return []models.Transaction{}, nil
+	return parser.Parsed{Transactions: []models.Transaction{}}, nil
 }
 
 func (m *mockFullParser) ValidateFormat(filePath string) (bool, error) {
@@ -1541,4 +1541,15 @@ func TestProcessDirectory_AccountKeySplitsWhenThereIsNoIBAN(t *testing.T) {
 
 func TestErrNoParserIsTheSharedSentinel(t *testing.T) {
 	assert.ErrorIs(t, ErrNoParser, parser.ErrFormatNotRecognized)
+}
+
+// A run that converted nothing has failed, whatever it says of its rows.
+func TestExitCodeOfNothingConvertedWinsOverARejectedRow(t *testing.T) {
+	manifest := &BatchManifest{
+		TotalFiles:   1,
+		SuccessCount: 1,
+		Results:      []BatchResult{{Success: true, Rejected: []parser.Rejection{{Line: 2, Reason: "amount"}}}},
+	}
+
+	assert.Equal(t, 2, manifest.ExitCode())
 }

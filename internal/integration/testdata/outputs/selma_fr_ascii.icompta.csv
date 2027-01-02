@@ -1,0 +1,3 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+09.02.2026;XX0000000002;-90.00;Buy XX0000000002;cleared;Investissements;-90.00;0.00;0.00;;09.02.2026;DBIT;2000006;Buy;XX0000000002;1.5;;;*;
+09.02.2026;Selma;-1.00;selma_fee;cleared;Frais Bancaires;-1.00;0.00;0.00;;09.02.2026;DBIT;2000007;;;;;;*;

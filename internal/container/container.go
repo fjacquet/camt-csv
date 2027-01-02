@@ -8,23 +8,15 @@ import (
 	"fmt"
 	"os"
 
-	"fjacquet/camt-csv/internal/camtparser"
+	"fjacquet/camt-csv/internal/bankparser"
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
-	"fjacquet/camt-csv/internal/creditagricoleparser"
-	"fjacquet/camt-csv/internal/debitparser"
 	"fjacquet/camt-csv/internal/formatter"
 	"fjacquet/camt-csv/internal/icompta"
-	"fjacquet/camt-csv/internal/lendosphereparser"
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/pdfparser"
-	"fjacquet/camt-csv/internal/revolutcryptoparser"
-	"fjacquet/camt-csv/internal/revolutinvestmentparser"
-	"fjacquet/camt-csv/internal/revolutparser"
-	"fjacquet/camt-csv/internal/selmaparser"
 	"fjacquet/camt-csv/internal/store"
-	"fjacquet/camt-csv/internal/visecaparser"
 )
 
 // ParserType defines the types of parsers available.
@@ -160,7 +152,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers := make(map[ParserType]parser.FullParser)
 
 	// CAMT parser
-	camtParser := camtparser.NewAdapter(logger)
+	camtParser := bankparser.NewCAMT(logger)
 	camtParser.SetCategorizer(cat)
 	parsers[CAMT] = camtParser
 
@@ -170,22 +162,22 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[PDF] = pdfParser
 
 	// Revolut parser
-	revolutParser := revolutparser.NewAdapter(logger)
+	revolutParser := bankparser.New(logger, "revolut", bankparser.Revolut)
 	revolutParser.SetCategorizer(cat)
 	parsers[Revolut] = revolutParser
 
 	// Revolut Investment parser
-	revolutInvestmentParser := revolutinvestmentparser.NewAdapter(logger)
+	revolutInvestmentParser := bankparser.New(logger, "revolut-invest", bankparser.Invest)
 	revolutInvestmentParser.SetCategorizer(cat)
 	parsers[RevolutInvestment] = revolutInvestmentParser
 
 	// Revolut Crypto parser
-	revolutCryptoParser := revolutcryptoparser.NewAdapter(logger)
+	revolutCryptoParser := bankparser.New(logger, "revolut-crypto", bankparser.Crypto)
 	revolutCryptoParser.SetCategorizer(cat)
 	parsers[RevolutCrypto] = revolutCryptoParser
 
 	// Selma parser
-	selmaParser := selmaparser.NewAdapter(logger)
+	selmaParser := bankparser.NewSelma(logger)
 	selmaParser.SetCategorizer(cat)
 	if dbPath := cfg.Parsers.Selma.ICComptaDB; dbPath != "" {
 		names, err := icompta.SecurityNames(context.Background(), dbPath)
@@ -198,22 +190,21 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[Selma] = selmaParser
 
 	// Debit parser
-	debitParser := debitparser.NewAdapter(logger)
+	debitParser := bankparser.NewDebit(logger)
 	debitParser.SetCategorizer(cat)
 	parsers[Debit] = debitParser
 
 	// Viseca parser
-	visecaParser := visecaparser.NewAdapter(logger)
+	visecaParser := bankparser.New(logger, "viseca", bankparser.Viseca(cfg.Parsers.Viseca.KeepPayments))
 	visecaParser.SetCategorizer(cat)
-	visecaParser.SetKeepPayments(cfg.Parsers.Viseca.KeepPayments)
 	parsers[Viseca] = visecaParser
 
 	// XLSX parsers
-	creditAgricoleParser := creditagricoleparser.NewAdapter(logger)
+	creditAgricoleParser := bankparser.NewCreditAgricole(logger)
 	creditAgricoleParser.SetCategorizer(cat)
 	parsers[CreditAgricole] = creditAgricoleParser
 
-	lendosphereParser := lendosphereparser.NewAdapter(logger)
+	lendosphereParser := bankparser.NewLendosphere(logger)
 	lendosphereParser.SetCategorizer(cat)
 	parsers[Lendosphere] = lendosphereParser
 

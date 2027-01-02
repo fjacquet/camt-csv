@@ -1,0 +1,6 @@
+Date,Description,Tenue des comptes n°,Nom du fonds,ISIN,Montant,Devise,Nombre d’actions
+2026-02-05,cash_transfer,2000001,,,3000.00,CHF,
+2026-02-06,trade,2000002,Fonds Inventé,XX0000000001,-800.00,CHF,8
+2026-02-06,stamp_duty,2000003,Fonds Inventé,XX0000000001,-0.60,CHF,
+2026-02-07,dividend,2000004,Fonds Inventé,XX0000000001,6.50,CHF,8
+2026-02-08,selma_fee,2000005,,,-5.00,CHF,

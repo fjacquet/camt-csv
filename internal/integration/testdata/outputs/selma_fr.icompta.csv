@@ -1,0 +1,5 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+05.02.2026;Selma;3000.00;cash_transfer;cleared;Revenus Financiers;3000.00;0.00;0.00;;05.02.2026;CRDT;2000001;;;;;;*;
+06.02.2026;XX0000000001;-800.00;Buy XX0000000001;cleared;Investissements;-800.00;0.00;0.00;;06.02.2026;DBIT;2000002;Buy;XX0000000001;8;-0.60;;*;
+07.02.2026;XX0000000001;6.50;dividend;cleared;Revenus Financiers;6.50;0.00;0.00;;07.02.2026;CRDT;2000004;Dividend;XX0000000001;8;;;*;
+08.02.2026;Selma;-5.00;selma_fee;cleared;Frais Bancaires;-5.00;0.00;0.00;;08.02.2026;DBIT;2000005;;;;;;*;

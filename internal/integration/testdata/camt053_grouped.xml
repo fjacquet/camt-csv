@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02">
+  <BkToCstmrStmt>
+    <Stmt>
+      <Id>G1</Id>
+      <Acct><Id><IBAN>XX0000000000000000092</IBAN></Id></Acct>
+      <Ntry>
+        <Amt Ccy="CHF">30.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>GRP-001</AcctSvcrRef>
+        <NtryDtls>
+          <TxDtls><Refs><MsgId>MSG-A</MsgId><EndToEndId>E2E-A</EndToEndId></Refs><Amt Ccy="CHF">10.00</Amt><RltdPties><Cdtr><Nm>Alpha Utility</Nm></Cdtr></RltdPties><RmtInf><Ustrd>Part one</Ustrd></RmtInf></TxDtls>
+          <TxDtls><Refs><EndToEndId>E2E-B</EndToEndId></Refs><Amt Ccy="CHF">20.00</Amt><RltdPties><Cdtr><Nm>Alpha Utility</Nm></Cdtr><CdtrAcct><Id><IBAN>XX0000000000000000001</IBAN></Id></CdtrAcct></RltdPties><RmtInf><Ustrd>Part two</Ustrd></RmtInf></TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">50.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>GRP-002</AcctSvcrRef>
+        <NtryDtls>
+          <TxDtls><Refs><TxId>TX-A</TxId></Refs><RltdPties><Dbtr><Nm>Beta One</Nm></Dbtr><DbtrAcct><Id><IBAN>XX0000000000000000002</IBAN></Id></DbtrAcct></RltdPties><RmtInf><Ustrd>Only text</Ustrd></RmtInf></TxDtls>
+          <TxDtls><Refs><AcctSvcrRef>SUB-B</AcctSvcrRef></Refs><RltdPties><Dbtr><Nm>Beta Two</Nm></Dbtr></RltdPties></TxDtls>
+        </NtryDtls>
+        <AddtlNtryInf>Collected payments</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">70.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>GRP-003</AcctSvcrRef>
+        <NtryDtls>
+          <TxDtls><RltdPties><Cdtr><Nm>Gamma First</Nm></Cdtr></RltdPties><RmtInf><Ustrd>First order</Ustrd></RmtInf></TxDtls>
+          <TxDtls><RltdPties><Cdtr><Nm>Delta Last</Nm></Cdtr></RltdPties><RmtInf><Ustrd>Last order</Ustrd></RmtInf></TxDtls>
+        </NtryDtls>
+        <AddtlNtryInf>ORDRE LSV +</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

@@ -7,6 +7,133 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+#### Every CSV and CAMT.053 export
+
+- The seven readers of CSV and CAMT.053 files (Viseca, Revolut, Revolut Invest, Revolut Crypto, CAMT.053, Selma,
+  Visa Debit) are those of the library [go-bankfiles](https://github.com/fjacquet/go-bankfiles)
+  ([ADR-023](docs/adr/ADR-023-readers-from-go-bankfiles.md)).
+- **Breaking**: a row that cannot be read is named by its line and reason, and the command ends with status 1. The CSV
+  holds the other rows. A folder lists the rows under `rejected` in its manifest, and a folder with no transaction at
+  all still ends with status 2. Before, such a row was skipped, written with a made-up value, or failed the whole file,
+  as each format says below.
+- A file above 10 MB or 5,000 rows is refused.
+- Rows that are deliberately not written are counted in the log, by reason.
+
+#### Crédit Agricole and Lendosphere
+
+- The two XLSX files are read by go-bankfiles too, with the same limits: 10 MB and 5,000 rows.
+- **Breaking**: a row that cannot be read or is of an unknown kind is rejected with its line, the others are written and
+  the command ends with status 1. Before, the whole file was refused, or the row skipped without a word.
+- A Crédit Agricole operation whose credit is written with a minus sign is rejected; before, it was written as money in,
+  without its sign.
+- A Crédit Agricole operation of amount zero is left out and counted; before, the whole file was refused.
+- With `--validate`, or a folder with `--from`, a workbook over the limits is said to be too large.
+- The opening balance of a Crédit Agricole account with a rejected row is no longer logged: it could only be wrong.
+- Nor is it when the period of the file is not known to reach the day of the printed balance: before, the wrong one was
+  logged.
+- A section of a Crédit Agricole file in another currency than the euro is rejected; before, its plain numbers were
+  written as euros.
+- The balance that was computed and logged for a Lendosphere export is no longer: the export prints none.
+
+#### CAMT.053
+
+- An entry is rejected when its amount, currency, direction or a date of it cannot be read: an amount that is not
+  written as ISO 20022 asks (`1'234,50`) and a `CdtDbtInd` that is neither `DBIT` nor `CRDT` (before, the amount was
+  read anyway and the entry written as money in), a booking date with an unreadable value date, and an unreadable
+  original amount or exchange rate. One with no amount or currency was skipped with a warning before.
+- An entry in another currency than its account is rejected.
+- A file with a document type, or declared in another encoding than UTF-8, ISO-8859-1, ISO-8859-15, Windows-1252 or
+  US-ASCII, is refused. A file in ISO-8859-1 is now recognised.
+- An entry without a status is pending: `PDNG`, and `pending` in the iCompta `Status` column. Before, the status was
+  empty, and iCompta's column said `cleared`.
+- The status and the name of the party of version 001.08 are read.
+- Money out with no payment method in the text is named after the creditor, no longer after the debtor, who is the
+  customer. A mapping learnt under the former name no longer applies.
+- `PartyIBAN` is the account of the other party, or empty; before, it could be the customer's own.
+- An entry whose date has a time or a time zone, or that has a value date only, is written; before, it was skipped.
+- An entry of several payments gives the name, IBAN, message and reference only when all its payments share them;
+  before, those of the last one were given.
+- A message written on several lines is whole; only the last line was kept.
+
+#### Viseca
+
+- A row whose exchange rate or original amount cannot be read is rejected; before, it was written without it.
+- A row without `ValutaDate`, dropped before, is written and dated by its operation.
+- A row with an empty `Details` takes the merchant as its description.
+
+#### Revolut
+
+- A row with an unreadable fee, written with no fee before, or an unreadable balance is rejected.
+- A completed row with an empty `Description`, dropped before, is written.
+- Rows of a transfer to a pocket are no longer renamed, in a French export neither: they are written `To CHF <pocket>`
+  as in the file, so that they match the mapping of that name.
+- Products are written in capitals (`CURRENT`, `SAVINGS`). French kinds and products that were left in French are
+  written in English (`CARD_REFUND`, `DEPOSIT`), also in the name of the account's CSV; a type written `Card Payment`
+  is `CARD_PAYMENT`.
+- An exchange of an English export now has its original amount.
+- Rows of one day in a folder may come in another order.
+
+#### Revolut Invest
+
+- A sale or a fee of 1,000 or more, written with its thousands apart, is written; before, the sale was dropped and the
+  fee read as zero.
+- A row is rejected when its amount or date cannot be read, its kind is unknown, its amount is in another currency than
+  the row's, a trade, dividend or top-up is negative, or a trade has no readable quantity. Before, it was dropped,
+  written as zero, as money out, the other way round or without shares.
+- A price that cannot be read, or is in another currency, is left empty; before, the row was dropped with a warning. An
+  unreadable rate is still written as 1.
+- A custody fee written negative has positive `Fees`; before, negative.
+- A ticker is written in capitals.
+- A file with a header only gives no rows and no error; before, it was an error.
+
+#### Revolut Crypto
+
+- **Breaking**: a sale is money in, with its fees in `Fees`; before, it was written as money out, without them. A
+  mapping learnt for the sale of a coin belongs in the creditors now.
+- Coins put at stake or taken back are left out; before, they were written as money out.
+- A row is rejected when it is of another kind than a buy, a sale, a staking reward or a stake; when its symbol, date,
+  quantity, value or fees cannot be read; when its value names no known currency or its fee is in another; or when it
+  is a reward of no coins. Before, it was dropped, or written as money out, without the fees, in CHF, or with a made-up
+  amount.
+- An amount whose thousands are parted by a no-break space is read; before, the row was dropped.
+- A symbol is written in capitals.
+- A buy or a sale of no value that has a fee is written as the fee alone, money out, with `Fees` empty; before, the
+  purchase was dropped.
+- A file with a header only gives no rows and no error; before, it was an error.
+
+#### Selma
+
+- A duty that no trade can take is a row of its own, `stamp_duty`, in « Impôts »; before, one without a trade of its
+  day was dropped.
+- Several duties of one day for one security go each to their trade; before, every trade of the day was given the last
+  one. A duty is found by the day, the security and the number of shares; the legal rate, 0.15 % or 0.075 % of the
+  trade, is used only for a duty that this leaves alone. Several duties of one trade are summed in `Fees`. A duty that
+  cannot be told apart is a row of its own.
+- A row is rejected when its date, amount, currency or number of shares cannot be read, its number of shares is
+  negative, its kind is unknown or missing, its security is no valid ISIN (except for a cash transfer or a Selma fee),
+  a trade has no shares or no amount, or it has a column more or less than the header. Before, it was dropped, or
+  written with zero shares, padded or cut.
+- A number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before, the
+  shares were written as zero and the other two rows were dropped.
+
+#### Visa Debit
+
+- A row is rejected when its date or amount is empty or cannot be read, or its currency is empty or unknown. Before, it
+  was skipped, or written with the date of the day.
+- A file has one date format and one way to write amounts; a row that differs is rejected, where each row was read on
+  its own. The date format is the one that fits the most dates, day first when several fit equally, so that one date
+  that can only be month first makes the other slash dates month first. Dates are read as `02.01.2006`, `2006-01-02`,
+  `02/01/2006`, `01/02/2006`, `2006/01/02`, `02.01.06` or `02/01/06`; other forms (a time of day, `1.7.2026`, a month
+  by name) are rejected.
+- An amount cell that holds a currency code or sign is rejected; before, it was read without it.
+- The file must be UTF-8; one with other bytes is refused.
+- Spaces around a cell are trimmed, a currency is written in capitals, and a separator followed by three digits parts
+  thousands (`1,500` in a file with decimal points).
+- A row with more cells than the header, or with a bad quote, no longer fails the whole file.
+- `--from debit` on a file without the columns of the export is an error, where it gave no rows.
+
 ## [4.8.0] - 2027-01-02
 
 ### Changed

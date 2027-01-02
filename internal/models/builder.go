@@ -102,44 +102,6 @@ func (b *TransactionBuilder) WithValueDatetime(date time.Time) *TransactionBuild
 	return b
 }
 
-// WithDateFromDatetime sets the transaction date from a datetime string (YYYY-MM-DD HH:MM:SS)
-func (b *TransactionBuilder) WithDateFromDatetime(datetimeStr string) *TransactionBuilder {
-	if b.err != nil {
-		return b
-	}
-	// Try parsing as datetime first
-	date, err := time.Parse(dateutils.DateLayoutFull, datetimeStr)
-	if err != nil {
-		// If that fails, try parsing as date only
-		date, err = time.Parse(dateutils.DateLayoutISO, datetimeStr)
-		if err != nil {
-			b.err = fmt.Errorf("invalid datetime format '%s': %w", datetimeStr, err)
-			return b
-		}
-	}
-	b.tx.Date = date
-	return b
-}
-
-// WithValueDateFromDatetime sets the value date from a datetime string (YYYY-MM-DD HH:MM:SS)
-func (b *TransactionBuilder) WithValueDateFromDatetime(datetimeStr string) *TransactionBuilder {
-	if b.err != nil {
-		return b
-	}
-	// Try parsing as datetime first
-	date, err := time.Parse(dateutils.DateLayoutFull, datetimeStr)
-	if err != nil {
-		// If that fails, try parsing as date only
-		date, err = time.Parse(dateutils.DateLayoutISO, datetimeStr)
-		if err != nil {
-			b.err = fmt.Errorf("invalid datetime format '%s': %w", datetimeStr, err)
-			return b
-		}
-	}
-	b.tx.ValueDate = date
-	return b
-}
-
 // WithAmount sets the transaction amount and currency
 func (b *TransactionBuilder) WithAmount(amount decimal.Decimal, currency string) *TransactionBuilder {
 	if b.err != nil {

@@ -97,32 +97,16 @@ func TestParser_ParseTransaction(t *testing.T) {
 **Test Structure**:
 
 ```go
-func TestCAMTParser_Integration(t *testing.T) {
-    // IMPORTANT: Use t.TempDir() for all file system tests
-    // It provides automatic cleanup and isolation
-    tempDir := t.TempDir()
-    testFile := filepath.Join(tempDir, "test.xml")
-    outputFile := filepath.Join(tempDir, "output.csv")
+func TestCAMT_Integration(t *testing.T) {
+    // A made-up document, read through the adapter
+    adapter := bankparser.NewCAMT(logging.NewMockLogger())
 
-    // Create test data
-    err := os.WriteFile(testFile, []byte(validCAMTXML), 0644)
+    // Execute (note: context.Context is first parameter)
+    parsed, err := adapter.Parse(context.Background(), strings.NewReader(validCAMTXML))
+
     require.NoError(t, err)
-
-    // Execute integration (note: context.Context is first parameter)
-    parser := camtparser.New()
-    err = parser.ConvertToCSV(context.Background(), testFile, outputFile)
-
-    // Verify results
-    assert.NoError(t, err)
-    assert.FileExists(t, outputFile)
-
-    // Verify CSV content
-    content, err := os.ReadFile(outputFile)
-    require.NoError(t, err)
-
-    lines := strings.Split(string(content), "\n")
-    assert.Contains(t, lines[0], "Date,Description,Amount")
-    assert.Greater(t, len(lines), 1)
+    assert.Empty(t, parsed.Rejected)
+    assert.NotEmpty(t, parsed.Transactions)
 }
 ```
 
@@ -305,13 +289,14 @@ func GenerateTestTransactions(count int) []models.Transaction {
 **Purpose**: Measure and track performance over time
 
 ```go
-func BenchmarkParser_ParseFile(b *testing.B) {
-    parser := camtparser.New()
-    testFile := "testdata/large_statement.xml"
-    
+func BenchmarkCAMT_Parse(b *testing.B) {
+    data, err := os.ReadFile("testdata/large_statement.xml")
+    require.NoError(b, err)
+    adapter := bankparser.NewCAMT(logging.NewMockLogger())
+
     b.ResetTimer()
     for i := 0; i < b.N; i++ {
-        _, err := parser.ParseFile(testFile)
+        _, err := adapter.Parse(context.Background(), bytes.NewReader(data))
         if err != nil {
             b.Fatal(err)
         }
@@ -337,28 +322,8 @@ func BenchmarkCategorizer_CategorizeTransaction(b *testing.B) {
 
 ### 2. Load Testing
 
-**Purpose**: Test behavior under high load
-
-```go
-func TestParser_LargeFile(t *testing.T) {
-    if testing.Short() {
-        t.Skip("Skipping large file test in short mode")
-    }
-    
-    // Generate large test file (10MB+)
-    largeFile := generateLargeCAMTFile(t, 10000) // 10k transactions
-    
-    parser := camtparser.New()
-    
-    start := time.Now()
-    transactions, err := parser.ParseFile(largeFile)
-    duration := time.Since(start)
-    
-    assert.NoError(t, err)
-    assert.Equal(t, 10000, len(transactions))
-    assert.Less(t, duration, 10*time.Second, "Large file parsing took too long")
-}
-```
+go-bankfiles refuses a file above 10 MB or 5,000 rows; `TestDebitTooManyRowsIsRefused` in `internal/bankparser` holds
+that bound here, and the library tests the others.
 
 ## Test Organization
 
@@ -403,7 +368,7 @@ make security         # Run gosec security scan
 # Direct commands (for specific cases)
 go test ./...                        # Run all tests
 go test -cover ./...                 # Run tests with coverage
-go test ./internal/camtparser        # Run specific test package
+go test ./internal/bankparser        # Run specific test package
 go test -bench=. ./...               # Run benchmarks
 go test -race ./...                  # Run tests with race detection
 go test -v -run TestFunctionName ./path/to/package  # Single test

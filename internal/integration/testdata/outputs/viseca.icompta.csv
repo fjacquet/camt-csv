@@ -1,0 +1,16 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Out Alpha;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0001;;;;;Alpha Bakery;;
+02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Out Alpha;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0002;;;;;Alpha Bakery;;
+04.03.2026;Beta Shop;20.00;BETA SHOP REFUND;cleared;In Beta Shop;20.00;0.00;0.00;;05.03.2026;CRDT;TRX-0003;;;;;;;
+06.03.2026;Gamma Pay;7.00;Your payment at Gamma;cleared;Uncategorized;7.00;0.00;0.00;;06.03.2026;CRDT;TRX-0007;;;;;;;
+06.03.2026;Credit adjustment;8.00;Credit adjustment;cleared;Uncategorized;8.00;0.00;0.00;;06.03.2026;CRDT;TRX-0008;;;;;;;
+06.03.2026;Your payment plan charge;-9.00;Your payment plan charge;cleared;Uncategorized;-9.00;0.00;0.00;;06.03.2026;DBIT;TRX-0009;;;;;Your payment plan charge;;
+07.03.2026;Delta Hotel;-47.30;DELTA HOTEL ABROAD;cleared;Uncategorized;-47.30;0.00;0.00;;09.03.2026;DBIT;TRX-0010;;;;;Delta Hotel;;
+07.03.2026;Delta Hotel;23.65;DELTA HOTEL ABROAD;cleared;Uncategorized;23.65;0.00;0.00;;09.03.2026;CRDT;TRX-0011;;;;;;;
+08.03.2026;Epsilon Kiosk;-5.00;EPSILON KIOSK;cleared;Uncategorized;-5.00;0.00;0.00;;09.03.2026;DBIT;TRX-0012;;;;;Epsilon Kiosk;;
+10.03.2026;Zeta Cafe;-15.00;ZETA CAFE;pending;Uncategorized;-15.00;0.00;0.00;;11.03.2026;DBIT;TRX-0014;;;;;Zeta Cafe;;
+10.03.2026;Zeta Cafe;-16.00;ZETA CAFE;pending;Uncategorized;-16.00;0.00;0.00;;11.03.2026;DBIT;TRX-0015;;;;;Zeta Cafe;;
+10.03.2026;Zeta Cafe;-17.00;ZETA CAFE;cleared;Uncategorized;-17.00;0.00;0.00;;11.03.2026;DBIT;TRX-0016;;;;;Zeta Cafe;;
+12.03.2026;Annual card fee;-2.50;Annual card fee;cleared;Uncategorized;-2.50;0.00;0.00;;12.03.2026;DBIT;TRX-0017;;;;;Annual card fee;;
+12.03.2026;No Value Date;-4.00;NO VALUE DATE;cleared;Uncategorized;-4.00;0.00;0.00;;12.03.2026;DBIT;TRX-0023;;;;;No Value Date;;
+14.03.2026;Last Shop;-11.00;LAST SHOP;cleared;Uncategorized;-11.00;0.00;0.00;;14.03.2026;DBIT;TRX-0025;;;;;Last Shop;;

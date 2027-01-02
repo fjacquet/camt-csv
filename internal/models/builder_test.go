@@ -868,35 +868,6 @@ func TestTransactionBuilder_UncoveredMethods(t *testing.T) {
 		assert.Equal(t, datetime, tx.ValueDate)
 	})
 
-	t.Run("WithDateFromDatetime", func(t *testing.T) {
-		datetimeStr := "2025-01-15 14:30:45"
-
-		tx, err := NewTransactionBuilder().
-			WithDateFromDatetime(datetimeStr).
-			WithAmount(decimal.NewFromFloat(100), "CHF").
-			Build()
-
-		require.NoError(t, err)
-		// The method actually preserves the full datetime, not just the date part
-		expectedDate := time.Date(2025, 1, 15, 14, 30, 45, 0, time.UTC)
-		assert.Equal(t, expectedDate, tx.Date)
-	})
-
-	t.Run("WithValueDateFromDatetime", func(t *testing.T) {
-		datetimeStr := "2025-01-16 14:30:45"
-
-		tx, err := NewTransactionBuilder().
-			WithDate("2025-01-15").
-			WithValueDateFromDatetime(datetimeStr).
-			WithAmount(decimal.NewFromFloat(100), "CHF").
-			Build()
-
-		require.NoError(t, err)
-		// The method actually preserves the full datetime, not just the date part
-		expectedDate := time.Date(2025, 1, 16, 14, 30, 45, 0, time.UTC)
-		assert.Equal(t, expectedDate, tx.ValueDate)
-	})
-
 	t.Run("WithPartyName", func(t *testing.T) {
 		tx, err := NewTransactionBuilder().
 			WithDate("2025-01-15").

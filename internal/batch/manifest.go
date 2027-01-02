@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"time"
+
+	"fjacquet/camt-csv/internal/parser"
 )
 
 // BatchResult represents the result of processing a single file
@@ -16,6 +18,8 @@ type BatchResult struct {
 	Error       string   `json:"error"`        // Only populated if Success=false
 	RecordCount int      `json:"record_count"` // Number of transactions extracted
 	Accounts    []string `json:"accounts"`     // Accounts this file's rows were written to, in the order first seen
+	// Rows of the file that could not be read, and so are in no CSV.
+	Rejected []parser.Rejection `json:"rejected,omitempty"`
 }
 
 // AccountSummary names one CSV a batch wrote and the account it holds.
@@ -49,7 +53,8 @@ type BatchManifest struct {
 // Returns 0 if all files succeeded and transactions were produced, 2 if all
 // files failed, no files were processed, or every file that "succeeded"
 // still produced zero transactions (e.g. the wrong parser was pinned via
-// --from and validated but extracted nothing), 1 if partial success.
+// --from and validated but extracted nothing), 1 if partial success: a file
+// failed, or a row of a file could not be read.
 func (m *BatchManifest) ExitCode() int {
 	// Treat no files as failure
 	if m.TotalFiles == 0 {
@@ -63,6 +68,11 @@ func (m *BatchManifest) ExitCode() int {
 		return 2
 	}
 	if m.FailureCount == 0 {
+		for _, result := range m.Results {
+			if len(result.Rejected) > 0 {
+				return 1 // Some rows are missing
+			}
+		}
 		return 0 // All success
 	}
 	if m.SuccessCount == 0 {

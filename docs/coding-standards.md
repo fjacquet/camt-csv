@@ -21,10 +21,6 @@
   * Use `fmt.Errorf` with `%w` for wrapping errors where appropriate (`errors.Is`, `errors.As`).
   * **Custom Error Types**: Use standardized error types from `internal/parsererror/`:
     - `ParseError`: General parsing failures with parser, field, and value context
-    - `ValidationError`: Format validation failures with file path and reason
-    - `CategorizationError`: Transaction categorization failures with strategy context
-    - `InvalidFormatError`: Files not matching expected format with content snippets
-    - `DataExtractionError`: Field extraction failures with raw data context
   * **Error Context**: Provide detailed context in error messages to aid troubleshooting
   * **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
   * Return errors as the last return value.
@@ -88,15 +84,13 @@
   * `cmd` package should handle flag parsing and command execution.
   * Core logic should reside in `internal` or `pkg` packages.
 * **Parser Architecture**: Follow the standardized parser architecture:
-  - **Segregated Interfaces**: Use `Parser`, `Validator`, `CSVConverter`, `LoggerConfigurable` interfaces
+  - **Segregated Interfaces**: Use `Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable` interfaces
   - **BaseParser Embedding**: All parsers should embed `parser.BaseParser` for common functionality
   - **Constructor Pattern**: Accept logger through constructor: `NewMyParser(logger logging.Logger)`
   - **Interface Implementation**: Implement only the interfaces your parser needs
   - **Context Convention**: All parser methods MUST take `context.Context` as first parameter for cancellation support
     ```go
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
-    BatchConvert(ctx context.Context, inputDir, outputDir string) (int, error)
+    Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
     ```
 * **Constants Usage**: Use constants from `internal/models/constants.go` instead of magic strings:
   ```go

@@ -73,6 +73,10 @@ when both are available — the export carries the merchant name, the
 foreign-currency detail and a stable transaction identifier that the PDF
 does not.
 
+CAMT.053, the CSV exports and the XLSX workbooks are read by [go-bankfiles](https://github.com/fjacquet/go-bankfiles). A row that cannot
+be read is never guessed: it is reported with its line and reason, the other rows are written, and the command ends with
+status 1.
+
 ## Configuration
 
 Settings come from a config file and from environment variables, which take precedence over the file.

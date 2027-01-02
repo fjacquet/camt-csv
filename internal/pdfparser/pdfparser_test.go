@@ -146,7 +146,8 @@ func TestProperty_PDFCategorizationIntegration(t *testing.T) {
 			}()
 
 			// Parse the PDF
-			transactions, err := adapter.Parse(context.Background(), file)
+			parsed, err := adapter.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err)
 
 			// Verify that categorization was applied
@@ -842,7 +843,8 @@ Date Description Amount
 			adapter := NewAdapter(logger, mockExtractor)
 			adapter.SetCategorizer(mockCategorizer)
 
-			transactions, err := adapter.Parse(context.Background(), file)
+			parsed, err := adapter.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err)
 
 			// The detection happens internally, we verify by checking the log output
@@ -901,7 +903,8 @@ Date Description Amount
 			adapter := NewAdapter(logger, mockExtractor)
 			adapter.SetCategorizer(mockCategorizer)
 
-			transactions, err := adapter.Parse(context.Background(), file)
+			parsed, err := adapter.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err)
 			assert.NotNil(t, transactions, tt.description)
 		})
@@ -964,7 +967,8 @@ Votre paiement - Merci
 			adapter := NewAdapter(logger, mockExtractor)
 			adapter.SetCategorizer(mockCategorizer)
 
-			transactions, err := adapter.Parse(context.Background(), file)
+			parsed, err := adapter.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err)
 			assert.NotNil(t, transactions, tt.description)
 		})
@@ -1016,7 +1020,8 @@ INVALID_DATE INVALID_AMOUNT Some description`
 
 		// Parse should not error (it handles malformed data gracefully)
 		// but we can verify it processes without crashing
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		assert.NoError(t, err)
 		// May have 0 transactions if data is completely malformed
 		assert.NotNil(t, transactions)

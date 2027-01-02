@@ -26,7 +26,7 @@ CAMT-CSV is a powerful command-line tool that converts various financial stateme
 - **Directory Conversion**: Point `convert` at a directory to merge every file's transactions into one date-sorted CSV, with `--recursive` to descend into subdirectories
 - **Investment Support**: Dedicated parser for Revolut investment transactions with specialized categorization
 - **Extensible Architecture**: Standardized parser interfaces with BaseParser foundation and segregated interfaces
-- **Comprehensive Error Handling**: Custom error types with detailed context and proper error wrapping
+- **Nothing Guessed**: A row that cannot be read is named by its line and reason, and the command ends with status 1
 - **Framework-Agnostic Logging**: Structured logging abstraction with dependency injection and configurable backends
 - **Performance Optimized**: String operations optimization, lazy initialization, and pre-allocation for efficient processing
 
@@ -477,7 +477,8 @@ PDF.
 **Features**:
 
 - Every transaction carries the number of its account. Give a directory as input to get one CSV per account
-- The balance of each account before its first transaction is computed and logged (`opening_balance`): the file only gives the last one. An account without transactions is logged too
+- The balance of each account before its first transaction is computed and logged (`opening_balance`): the file only gives the last one. An account without transactions is logged too. A balance that cannot be told is not logged: no opening one for an account with a rejected row
+- A row that cannot be read, such as a credit written with a minus sign, is rejected with its line; the others are written and the command ends with status 1
 - The other party is read from the label (`Virement émis`, `Prélèvement`…). A message is never taken for a name: such a transfer is from `Virement reçu`
 
 **Example Usage**:
@@ -492,10 +493,10 @@ PDF.
 
 **Features**:
 
-- The account is worth the money available plus the capital lent, and the log says both
+- The account is worth the money available plus the capital lent. The export prints no balance, and none is computed
 - Loans made and capital paid back are left out: they do not change that value, and would read as spending and income
 - Interest is filed under `Revenus Financiers`, money paid in under `Transferts`
-- A row of an unknown kind refuses the file: left out in silence, it would make the balance wrong
+- A row of an unknown kind, or that cannot be read, is rejected with its line; the others are written and the command ends with status 1
 
 **Example Usage**:
 
@@ -505,13 +506,14 @@ PDF.
 
 ### Revolut CSV Files
 
-**Description**: Processes Revolut app CSV exports
+**Description**: Processes the CSV export of a Revolut account, in English or in French
+
 **Features**:
 
-- Transaction state handling
-- Fee processing
-- Currency conversion tracking
-- Category mapping
+- The fee is inside the amount
+- Products are written in capitals, kinds of transaction in English
+- A transfer to a pocket keeps the name of the file, such as `To CHF <pocket>`
+- Rows that are not completed are left out
 
 **Example Usage**:
 
@@ -519,21 +521,28 @@ PDF.
 ./camt-csv convert -i revolut_export.csv -o processed.csv
 ```
 
+### Revolut Crypto CSV Files
+
+**Description**: Processes the export of a Revolut crypto account, in French
+
+**Features**:
+
+- A buy is money out and a sale money in, each with its fees in `Fees`
+- A buy or a sale of no value that has a fee is written as the fee alone, money out
+- The amount of a staking reward is the number of coins
+- Coins put at stake or taken back are left out: they stay yours, and no money moves
+
 ### Revolut Investment CSV Files
 
 **Description**: Processes Revolut investment transaction CSV exports
-**Features**:
-
-- Investment transaction categorization (BUY, DIVIDEND, CASH TOP-UP)
-- Share quantity and price tracking
-- Multi-currency support with FX rate handling
-- Automatic debit/credit classification
-- Investment-specific metadata (ticker, fund information)
 
 **Supported Transaction Types**:
-- **BUY**: Stock purchases with quantity and price per share
-- **DIVIDEND**: Dividend payments from holdings
-- **CASH TOP-UP**: Cash deposits to investment account
+
+- **BUY**, **SELL**: trades, with the number of shares
+- **DIVIDEND**: dividend payments from holdings
+- **CASH TOP-UP**, **CASH WITHDRAWAL**: money paid in or out
+- **CUSTODY FEE**, **CUSTODY_FEE**, **ROBO MANAGEMENT FEE**: fees
+- A row of another kind is rejected
 
 **Example Usage**:
 
@@ -543,13 +552,15 @@ PDF.
 
 ### Selma Investment CSV
 
-**Description**: Processes Selma investment platform exports
+**Description**: Processes Selma investment platform exports, in English or in French
+
 **Features**:
 
-- Investment transaction categorization
-- Stamp duty association
-- Dividend and income tracking
-- Trade transaction processing
+- A stamp duty goes to the fees of its trade, found by the day, the security and the number of shares. The legal rate
+  (0.15 % or 0.075 % of the trade) is used only for a duty that this leaves alone. One that no trade can take is a row of
+  its own, in « Impôts »
+- A withholding tax is a row of its own, and the dividend is gross
+- Trades, dividends, fees and cash transfers
 
 **Example Usage**:
 
@@ -557,20 +568,52 @@ PDF.
 ./camt-csv convert -i selma_transactions.csv -o processed.csv
 ```
 
-### Generic Debit CSV
+### Visa Debit CSV
 
-**Description**: Processes generic CSV files with debit transactions
+**Description**: Processes the Visa Debit export, separated by semicolons, with the columns `Bénéficiaire`, `Date`,
+`Montant` and `Monnaie`
+
 **Features**:
 
-- Flexible column mapping
-- Date format detection
-- Amount standardization
+- The file must be UTF-8
+- One date format for the whole file, the one that fits the most dates, day first when several fit equally
+- One way to write amounts for the whole file
 
 **Example Usage**:
 
 ```bash
 ./camt-csv convert -i debit_transactions.csv -o processed.csv
 ```
+
+## Rows That Cannot Be Read, and Rows Left Out
+
+This applies to CAMT.053, to the CSV exports and to the XLSX workbooks above.
+
+A row that cannot be read is never guessed. The log names it by its line and reason, never by its content, the CSV holds
+the other rows, and the command ends with status 1. Check the exit status in your scripts. On a directory, the report
+lists these rows under `rejected`. When no row of a single file can be read, no CSV is written, and an older file may
+stand at the output path.
+
+| Reason | What could not be read, or was refused |
+|---|---|
+| `amount` | an amount, a fee or a rate |
+| `date` | a date |
+| `currency` | a currency, or one that is not that of the account |
+| `quantity` | a number of shares or coins |
+| `kind` | a kind of transaction that is not known |
+| `row` | a row of the wrong width, or with no valid security |
+
+A file above 10 MB or 5,000 rows is refused.
+
+Some rows are deliberately not written. The log counts them by reason:
+
+| Format | Left out |
+|---|---|
+| All | rows of amount zero |
+| Viseca | the monthly card settlement, unless `--keep-payments` |
+| Revolut | rows that are not completed |
+| Revolut Crypto | coins put at stake or taken back |
+| CAMT.053 | pending entries without any date |
 
 ## Transaction Categorization
 
@@ -679,8 +722,7 @@ sudo apt-get install poppler-utils
 - If auto-detection guesses wrong (or the format can't be told apart from another), pin it with `--from <format>` (e.g. `--from camt`, `--from pdf`)
 - Check file isn't corrupted
 - Try with a sample file first
-- Look for specific error details in the error message (enhanced error types provide detailed context)
-- Check for `ParseError`, `ValidationError`, or `InvalidFormatError` in the output
+- Look for `Row not read` in the log: it gives the line and the reason (see [Rows That Cannot Be Read](#rows-that-cannot-be-read-and-rows-left-out))
 
 #### 3. "API quota exceeded"
 
@@ -710,30 +752,9 @@ Enable detailed logging for troubleshooting by setting the log level as a CLI fl
 
 ### Understanding Error Messages
 
-CAMT-CSV provides detailed error messages with context to help troubleshoot issues:
-
-#### Parse Errors
-```
-CAMT: failed to parse amount='invalid': strconv.ParseFloat: parsing "invalid": invalid syntax
-```
-- **Parser**: Which parser encountered the error
-- **Field**: What field failed to parse
-- **Value**: The actual value that caused the issue
-
-#### Validation Errors
-```
-validation failed for /path/to/file.xml: not a valid CAMT.053 XML document
-```
-- **File Path**: The file that failed validation
-- **Reason**: Why validation failed
-
-#### Data Extraction Errors
-```
-data extraction failed in file '/path/to/file.pdf' for field 'amount': unable to parse currency. Reason: no currency symbol found
-```
-- **File Path**: The file where extraction failed
-- **Field**: Which field couldn't be extracted
-- **Reason**: Detailed explanation of the failure
+- `Row not read`, with `file`, `line` and `reason`: the other rows of the file are written
+- `error parsing file: ...`: the whole file failed and nothing is written
+- `no parser recognizes this file format`: pin the format with `--from`, or check the header of the file
 
 ### Logging Configuration
 
