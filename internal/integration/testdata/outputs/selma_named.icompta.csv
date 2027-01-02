@@ -12,3 +12,4 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 16.01.2026;XX0000000005;7.00;dividend;cleared;Revenus Financiers;7.00;0.00;0.00;;16.01.2026;CRDT;1000018;Dividend;XX0000000005;;;;*;
 20.01.2026;Selma;-200.00;cash_transfer;cleared;Revenus Financiers;-200.00;0.00;0.00;;20.01.2026;DBIT;1000024;;;;;;*;
 21.01.2026;Made Up Fund;-0.10;stamp_duty;cleared;Impôts;-0.10;0.00;0.00;;21.01.2026;DBIT;1000025;Tax;XX0000000001-Made Up Fund;;;;*;
+25.01.2026;XX0000000007;73.40;Sell XX0000000007;cleared;Investissements;73.40;0.00;0.00;;25.01.2026;CRDT;1000029;Sell;XX0000000007;0.4;;;*;
