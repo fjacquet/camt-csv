@@ -10,8 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
-  command ends with status 1. A file above 10 MB or 5,000 rows is refused. A number of shares written with thousands
-  apart (`1'000`) is read; before, it was written as zero.
+  command ends with status 1. A file above 10 MB or 5,000 rows is refused.
+- Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,
+  the shares were written as zero and the other two rows were dropped.
 - Selma: a duty that no trade can take is a row of its own, `stamp_duty`, in « Impôts »; before, one without a trade
   of its day was dropped.
 - Selma: several duties of one day for one security go each to their trade, by the number of shares; before, every
