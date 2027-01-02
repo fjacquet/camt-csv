@@ -126,22 +126,10 @@ func InitializeConfig() (*Config, error) {
 		// Config file not found or invalid is OK, we'll use defaults and env vars
 	}
 
-	// 5. Handle special case for API key (always from env, not prefixed)
-	// Bind CAMT_AI_API_KEY first (new unified key)
-	if err := v.BindEnv("ai.api_key", "CAMT_AI_API_KEY"); err != nil {
-		fmt.Printf("Warning: failed to bind CAMT_AI_API_KEY environment variable: %v\n", err)
-	}
-	// Fallback: if CAMT_AI_API_KEY is not set, try OPENROUTER_API_KEY (for OpenRouter users)
-	if v.GetString("ai.api_key") == "" {
-		if err := v.BindEnv("ai.api_key", "OPENROUTER_API_KEY"); err != nil {
-			fmt.Printf("Warning: failed to bind OPENROUTER_API_KEY environment variable: %v\n", err)
-		}
-	}
-	// Fallback: if still not set, try GEMINI_API_KEY for backward compatibility
-	if v.GetString("ai.api_key") == "" {
-		if err := v.BindEnv("ai.api_key", "GEMINI_API_KEY"); err != nil {
-			fmt.Printf("Warning: failed to bind GEMINI_API_KEY environment variable: %v\n", err)
-		}
+	// 5. API key, always from the environment. Each provider has its own variable:
+	// the key of one is never sent to the other.
+	if err := v.BindEnv("ai.api_key", "CAMT_AI_API_KEY", apiKeyVariable(v.GetString("ai.provider"))); err != nil {
+		fmt.Printf("Warning: failed to bind the API key environment variables: %v\n", err)
 	}
 
 	var config Config
@@ -155,6 +143,14 @@ func InitializeConfig() (*Config, error) {
 	}
 
 	return &config, nil
+}
+
+// apiKeyVariable names the environment variable that holds the key of a provider.
+func apiKeyVariable(provider string) string {
+	if provider == "openrouter" {
+		return "OPENROUTER_API_KEY"
+	}
+	return "GEMINI_API_KEY"
 }
 
 // setDefaults sets default configuration values
@@ -243,7 +239,8 @@ func validateConfig(config *Config) error {
 		}
 
 		if config.AI.APIKey == "" {
-			return fmt.Errorf("AI is enabled but no API key found. Set one of: CAMT_AI_API_KEY, OPENROUTER_API_KEY, or GEMINI_API_KEY")
+			return fmt.Errorf("AI is enabled but no API key found for the provider %s. Set %s or CAMT_AI_API_KEY",
+				config.AI.Provider, apiKeyVariable(config.AI.Provider))
 		}
 
 		if config.AI.RequestsPerMinute < 1 || config.AI.RequestsPerMinute > 1000 {

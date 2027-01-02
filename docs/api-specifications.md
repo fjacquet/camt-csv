@@ -213,7 +213,7 @@ type FullParser interface {
 | `csv.delimiter` | `CAMT_CSV_DELIMITER` | `--csv-delimiter` | CSV output delimiter | `,` |
 | `ai.enabled` | `CAMT_AI_ENABLED` | `--ai-enabled` | Enable/disable AI categorization | `false` |
 | `ai.model` | `CAMT_AI_MODEL` | - | Gemini model for categorization | `gemini-2.0-flash` |
-| `ai.api_key` | `GEMINI_API_KEY` | - | API key for Gemini | - |
+| `ai.api_key` | `CAMT_AI_API_KEY`, else the provider's `GEMINI_API_KEY` or `OPENROUTER_API_KEY` | - | API key of the AI provider | - |
 
 ## Error Handling Specification
 

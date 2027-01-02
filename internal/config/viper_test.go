@@ -494,6 +494,8 @@ func clearTestEnvVars(t *testing.T) {
 		"CAMT_PARSERS_REVOLUT_DATE_FORMAT_DETECTION",
 		"GEMINI_API_KEY",
 		"CAMT_AI_API_KEY",
+		"OPENROUTER_API_KEY",
+		"CAMT_AI_PROVIDER",
 	}
 
 	for _, envVar := range envVars {
@@ -514,4 +516,38 @@ func TestConfigWithRemovedSettingLoads(t *testing.T) {
 	_, err := InitializeConfig()
 
 	require.NoError(t, err)
+}
+
+// The key of one AI provider is never used for the other.
+func TestInitializeConfig_APIKeyBelongsToItsProvider(t *testing.T) {
+	const gemini, openrouter = "made-up-gemini-key", "made-up-openrouter-key"
+	for name, c := range map[string]struct {
+		provider, geminiKey, openrouterKey, camtKey string
+		want, wantErr                               string
+	}{
+		"openrouter with only the Gemini key": {provider: "openrouter", geminiKey: gemini, wantErr: "OPENROUTER_API_KEY"},
+		"gemini with only the OpenRouter key": {provider: "gemini", openrouterKey: openrouter, wantErr: "GEMINI_API_KEY"},
+		"openrouter with both":                {provider: "openrouter", geminiKey: gemini, openrouterKey: openrouter, want: openrouter},
+		"gemini with both":                    {provider: "gemini", geminiKey: gemini, openrouterKey: openrouter, want: gemini},
+		"the unified key wins":                {provider: "gemini", geminiKey: gemini, camtKey: "made-up-unified-key", want: "made-up-unified-key"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			t.Setenv("HOME", t.TempDir())
+			t.Setenv("CAMT_AI_ENABLED", "true")
+			t.Setenv("CAMT_AI_PROVIDER", c.provider)
+			t.Setenv("GEMINI_API_KEY", c.geminiKey)
+			t.Setenv("OPENROUTER_API_KEY", c.openrouterKey)
+			t.Setenv("CAMT_AI_API_KEY", c.camtKey)
+
+			config, err := InitializeConfig()
+
+			if c.wantErr != "" {
+				require.ErrorContains(t, err, c.wantErr)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, c.want, config.AI.APIKey)
+		})
+	}
 }

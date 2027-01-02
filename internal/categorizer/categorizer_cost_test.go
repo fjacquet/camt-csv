@@ -337,7 +337,7 @@ func TestStaged_TierOrderAndDirection(t *testing.T) {
 	assert.Zero(t, ai.callCount(), "staged beats the AI")
 }
 
-const noCategoriesWarning = "No categories loaded from categories.yaml; AI answers will not be validated"
+const noCategoriesWarning = "No categories loaded from categories.yaml: keyword rules are off and AI answers are not validated"
 
 func TestNewCategorizer_WarnsWhenAnswersCannotBeValidated(t *testing.T) {
 	ai := &countingAI{answers: map[string]string{}}
@@ -346,6 +346,12 @@ func TestNewCategorizer_WarnsWhenAnswersCannotBeValidated(t *testing.T) {
 	c := NewCategorizer(ai, nil, &store.MockCategoryStore{CreditorMappings: map[string]string{}, DebtorMappings: map[string]string{}}, empty, false, 0.70)
 	t.Cleanup(c.Shutdown)
 	assert.True(t, empty.HasEntry("WARN", noCategoriesWarning))
+
+	// The keyword rules are off too when the AI is.
+	noAI := logging.NewMockLogger()
+	c3 := NewCategorizer(nil, nil, &store.MockCategoryStore{CreditorMappings: map[string]string{}, DebtorMappings: map[string]string{}}, noAI, false, 0.70)
+	t.Cleanup(c3.Shutdown)
+	assert.True(t, noAI.HasEntry("WARN", noCategoriesWarning))
 
 	full := logging.NewMockLogger()
 	c2 := NewCategorizer(ai, nil, &store.MockCategoryStore{

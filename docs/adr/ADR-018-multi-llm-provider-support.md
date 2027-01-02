@@ -15,7 +15,7 @@ Implement provider-agnostic AI categorization with a split chat/embedding client
 1. **Provider selection via config**: `ai.provider` key (`gemini` or `openrouter`) determines which `AIClient` implementation handles chat-based categorization (tier 4).
 2. **OpenAI-compatible client**: `OpenRouterClient` uses the standard `/chat/completions` API format, making it compatible with any OpenAI-compatible endpoint via `ai.base_url`.
 3. **Split client wiring**: The DI container creates separate `chatClient` and `embeddingClient`. When provider is `openrouter`, embeddings fall back to Gemini (if `GEMINI_API_KEY` is set) or are skipped gracefully.
-4. **Unified API key**: `CAMT_AI_API_KEY` replaces provider-specific env vars, with `GEMINI_API_KEY` retained as backward-compatible fallback.
+4. **API key**: `CAMT_AI_API_KEY`, else the variable of the selected provider (`GEMINI_API_KEY` or `OPENROUTER_API_KEY`). Since 5.2.0 there is no fallback from one provider to the other.
 5. **Constructor injection**: `NewGeminiClient` accepts `apiKey` as a parameter instead of reading from environment, enabling multi-key scenarios.
 
 ## Rationale

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.0] - 2027-01-02
+
+### Security
+
+- The API key of one AI provider is no longer sent to the other. Before, with `ai.provider: openrouter` and only
+  `GEMINI_API_KEY` set, the Google key went to OpenRouter, and the other way round.
+- **Breaking**: with AI enabled, the command now refuses to start unless `CAMT_AI_API_KEY` or the variable of the
+  selected provider is set (`GEMINI_API_KEY` for `gemini`, `OPENROUTER_API_KEY` for `openrouter`).
+
+### Fixed
+
+- A CAMT.053 entry that is only information (`INFO`) or a future one is no longer written as `cleared`: it is left out
+  and counted in "Rows left out".
+- A warning says that no category was loaded when AI is off too: without `categories.yaml` every keyword rule is off.
+
 ## [5.1.0] - 2027-01-02
 
 ### Changed

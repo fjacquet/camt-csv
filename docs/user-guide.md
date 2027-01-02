@@ -78,7 +78,7 @@ CAMT-CSV uses a hierarchical configuration system, allowing you to manage settin
 
 1.  **CLI Flags**: Options passed directly on the command line (e.g., `--log-level debug`).
 2.  **Environment Variables**: Variables prefixed with `CAMT_` (e.g., `CAMT_LOG_LEVEL=debug`).
-3.  **Configuration File**: A `camt-csv.yaml` file located in `~/.camt-csv/` or `.camt-csv/config.yaml`.
+3.  **Configuration File**: A `config.yaml` file located in `~/.camt-csv/` or `.camt-csv/`.
 
 ### Setting Up Configuration
 
@@ -86,7 +86,7 @@ Create and edit the configuration file for persistent settings:
 
 ```bash
 mkdir -p ~/.camt-csv
-nano ~/.camt-csv/camt-csv.yaml  # or your preferred editor
+nano ~/.camt-csv/config.yaml  # or your preferred editor
 ```
 
 ### Global Configuration Options
@@ -123,7 +123,8 @@ All commands support these global flags and configuration options:
 | YAML Key | Environment Variable | CLI Flag | Default | Description |
 |----------|---------------------|----------|---------|-------------|
 | `ai.enabled` | `CAMT_AI_ENABLED` | `--ai-enabled` | `false` | Enable AI categorization |
-| `ai.api_key` | `GEMINI_API_KEY` | - | - | Gemini API key |
+| `ai.provider` | `CAMT_AI_PROVIDER` | - | `gemini` | `gemini` or `openrouter` |
+| `ai.api_key` | `CAMT_AI_API_KEY`, else the provider's `GEMINI_API_KEY` or `OPENROUTER_API_KEY` | - | - | API key of the provider; the key of one provider is never sent to the other |
 | `ai.model` | `CAMT_AI_MODEL` | - | `gemini-2.0-flash` | AI model to use |
 | `ai.requests_per_minute` | `CAMT_AI_REQUESTS_PER_MINUTE` | - | `10` | API rate limit |
 | `ai.timeout_seconds` | `CAMT_AI_TIMEOUT_SECONDS` | - | `30` | API request timeout |
@@ -192,7 +193,7 @@ All commands support these global flags and configuration options:
 
 ### Example Configuration
 
-Complete example of `~/.camt-csv/camt-csv.yaml`:
+Complete example of `~/.camt-csv/config.yaml`:
 
 ```yaml
 # Logging configuration
@@ -374,7 +375,7 @@ categories:
     export GEMINI_API_KEY=your_api_key_here
     ```
 
-3.  Enable AI categorization in `~/.camt-csv/camt-csv.yaml`:
+3.  Enable AI categorization in `~/.camt-csv/config.yaml`:
 
     ```yaml
     ai:
@@ -385,7 +386,7 @@ categories:
 
 #### Change CSV Delimiter
 
-For European Excel compatibility, set the delimiter in `~/.camt-csv/camt-csv.yaml`:
+For European Excel compatibility, set the delimiter in `~/.camt-csv/config.yaml`:
 
 ```yaml
 csv:
@@ -779,7 +780,7 @@ head -5 output/transactions.csv
 
 ### Example 2: Batch Processing with Custom Delimiter
 
-1.  **Set the delimiter in `~/.camt-csv/camt-csv.yaml`**:
+1.  **Set the delimiter in `~/.camt-csv/config.yaml`**:
 
     ```yaml
     csv:
@@ -794,7 +795,7 @@ head -5 output/transactions.csv
 
 ### Example 3: AI-Powered Categorization
 
-1.  **Configure AI categorization in `~/.camt-csv/camt-csv.yaml`**:
+1.  **Configure AI categorization in `~/.camt-csv/config.yaml`**:
 
     ```yaml
     ai:
