@@ -22,6 +22,7 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 03.08.2026;Rho Pending;-37.00;Rho Pending;pending;Uncategorized;-37.00;0.00;0.00;;04.08.2026;DBIT;SVC-021;;;;;;;
 03.08.2026;Sigma Reverted;-38.00;Sigma Reverted;reverted;Uncategorized;-38.00;0.00;0.00;;04.08.2026;DBIT;SVC-022;;;;;;;
 03.08.2026;Tau DateTime;-39.00;Tau DateTime;cleared;Uncategorized;-39.00;0.00;0.00;;03.08.2026;DBIT;SVC-023;;;;;;;
+04.08.2026;Upsilon Value Date Only;-40.00;Upsilon Value Date Only;cleared;Uncategorized;-40.00;0.00;0.00;;04.08.2026;DBIT;SVC-024;;;;;;;
 03.08.2026;Phi Booking Date Only;-41.00;Phi Booking Date Only;cleared;Uncategorized;-41.00;0.00;0.00;;03.08.2026;DBIT;SVC-025;;;;;;;
 03.08.2026;Chi Abroad;-42.00;PMT CARTE Chi Abroad;cleared;Uncategorized;-42.00;0.00;0.00;CB;04.08.2026;DBIT;SVC-026;;;;;Chi Abroad;;
 03.08.2026;Psi No Reference;-43.00;Psi No Reference;cleared;Uncategorized;-43.00;0.00;0.00;;04.08.2026;DBIT;;;;;;;;
