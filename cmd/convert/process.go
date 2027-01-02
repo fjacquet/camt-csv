@@ -84,7 +84,7 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	parser.WarnRejected(log, inputFile, parsed.Rejected)
 	message := "Some rows could not be read"
 	if len(parsed.Transactions) == 0 {
-		message = "No row could be read: no CSV was written, and an older file may stand at the output path"
+		message = "No transaction to write: no CSV was written, and an older file may stand at the output path"
 	}
 	log.Warn(message, logging.Field{Key: "rejected", Value: n})
 	root.SetExitCode(1)

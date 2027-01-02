@@ -100,7 +100,7 @@ func TestRejectedRowIsReported(t *testing.T) {
 		assert.NoFileExists(t, output)
 		assert.Equal(t, 1, root.ExitCode())
 		assert.True(t, logger.HasEntry("WARN",
-			"No row could be read: no CSV was written, and an older file may stand at the output path"))
+			"No transaction to write: no CSV was written, and an older file may stand at the output path"))
 		assert.False(t, logger.HasEntry("INFO", "Conversion completed successfully!"))
 	})
 
