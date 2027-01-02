@@ -12,7 +12,6 @@ import (
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
 	"fjacquet/camt-csv/internal/creditagricoleparser"
-	"fjacquet/camt-csv/internal/debitparser"
 	"fjacquet/camt-csv/internal/formatter"
 	"fjacquet/camt-csv/internal/icompta"
 	"fjacquet/camt-csv/internal/lendosphereparser"
@@ -193,7 +192,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[Selma] = selmaParser
 
 	// Debit parser
-	debitParser := debitparser.NewAdapter(logger)
+	debitParser := bankparser.NewDebit(logger)
 	debitParser.SetCategorizer(cat)
 	parsers[Debit] = debitParser
 

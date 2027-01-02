@@ -3,6 +3,7 @@
 package bankparser
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"fmt"
@@ -22,6 +23,9 @@ import (
 // detectionBytes is how much of a file the library needs to name its format.
 const detectionBytes = 4096
 
+// mappedBytes is the largest file that the library reads.
+const mappedBytes = 10 << 20
+
 // Converter turns one row into transactions. leftOut says why a row is
 // deliberately not written, and is "" for a row that is. An error is a fault of
 // the converter, and never quotes the row.
@@ -34,6 +38,9 @@ type Adapter struct {
 	toTransaction Converter
 	// partyName is what the categorizer is given of a transaction.
 	partyName func(models.Transaction) string
+	// mapping is set for a CSV that the library reads through a column mapping:
+	// it gives the mapping of the file, or refuses it.
+	mapping func(data []byte) (*statement.Mapping, bool)
 }
 
 // New creates the adapter of one format of the library.
@@ -49,7 +56,20 @@ func New(logger logging.Logger, format string, toTransaction Converter) *Adapter
 // Parse reads r and returns its transactions, categorized and in the order of the
 // file, and the rows that could not be read.
 func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
-	result, err := statement.Parse(ctx, a.format, r, nil)
+	var mapping *statement.Mapping
+	if a.mapping != nil {
+		// One byte past the bound of the library, so that it refuses a longer file.
+		data, err := io.ReadAll(io.LimitReader(r, mappedBytes+1))
+		if err != nil {
+			return parser.Parsed{}, err
+		}
+		var ok bool
+		if mapping, ok = a.mapping(data); !ok {
+			return parser.Parsed{}, parser.ErrFormatNotRecognized
+		}
+		r = bytes.NewReader(data)
+	}
+	result, err := statement.Parse(ctx, a.format, r, mapping)
 	if err != nil {
 		return parser.Parsed{}, err
 	}
@@ -119,5 +139,9 @@ func (a *Adapter) ValidateFormat(file string) (bool, error) {
 		return false, err
 	}
 	format, _ := statement.Detect(head)
-	return format == a.format, nil
+	if format != a.format || a.mapping == nil {
+		return format == a.format, nil
+	}
+	_, ok := a.mapping(head)
+	return ok, nil
 }

@@ -1,9 +1,15 @@
 package bankparser
 
 import (
+	"bytes"
+	"cmp"
+	"encoding/csv"
+	"slices"
 	"strings"
 	"time"
 
+	"fjacquet/camt-csv/internal/common"
+	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
 
 	"github.com/fjacquet/go-bankfiles/statement"
@@ -114,6 +120,76 @@ func Revolut(_ statement.Statement, row statement.Row) ([]models.Transaction, st
 		builder = builder.AsCredit().WithPayer(row.Bank.Name, "")
 	}
 
+	tx, err := builder.Build()
+	if err != nil {
+		return nil, "", err
+	}
+	return []models.Transaction{tx}, "", nil
+}
+
+// NewDebit creates the adapter of Visa Debit exports, a CSV that the library
+// reads through a column mapping.
+func NewDebit(logger logging.Logger) *Adapter {
+	a := New(logger, "csv", Debit)
+	a.mapping = debitMapping
+	return a
+}
+
+// debitMapping is how to read a Visa Debit export. It refuses a file whose
+// header lacks a column of that export.
+func debitMapping(data []byte) (*statement.Mapping, bool) {
+	r := csv.NewReader(bytes.NewReader(data))
+	r.Comma = ';'
+	header, err := r.Read()
+	if err != nil || common.MissingColumn(header, "Bénéficiaire", "Date", "Montant", "Monnaie") != "" {
+		return nil, false
+	}
+	for i := range header {
+		header[i] = common.NormalizeHeaderName(header[i])
+	}
+	// A column from 1, or 0 when the file has none.
+	column := func(name string) int { return slices.Index(header, name) + 1 }
+
+	// An error of Guess is one of the file, which Parse reports.
+	guess, _, _, _ := statement.Guess(data)
+	return &statement.Mapping{
+		Encoding:  cmp.Or(guess.Encoding, "utf-8"),
+		Separator: ";",
+		Header:    true,
+		Date:      column("Date"),
+		Amount:    column("Montant"),
+		Currency:  column("Monnaie"),
+		Payee:     column("Bénéficiaire"),
+		Text:      column("Bénéficiaire"),
+		Ref:       column("Referenznummer"),
+		Note:      column("Status Kontoführung"),
+		// Without a date or an amount to guess from, the rows are rejected one by one.
+		DateFormat: cmp.Or(guess.DateFormat, "02.01.2006"),
+		Decimal:    cmp.Or(guess.Decimal, "."),
+	}, true
+}
+
+// Debit converts a row of a Visa Debit export.
+func Debit(_ statement.Statement, row statement.Row) ([]models.Transaction, string, error) {
+	if row.Amount.IsZero() {
+		return nil, "amount zero", nil
+	}
+	date, err := dateOf(row)
+	if err != nil {
+		return nil, "", err
+	}
+	builder := models.NewTransactionBuilder().
+		WithDatetime(date).
+		WithValueDatetime(date).
+		WithDescription(strings.TrimPrefix(row.Text, "PMT CARTE ")).
+		WithAmount(row.Amount, row.Currency).
+		WithEntryReference(row.Ref).
+		WithStatus(row.Note)
+	if row.Amount.IsNegative() {
+		builder = builder.AsDebit()
+	} else {
+		builder = builder.AsCredit()
+	}
 	tx, err := builder.Build()
 	if err != nil {
 		return nil, "", err
