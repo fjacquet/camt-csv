@@ -86,3 +86,12 @@ func TestInvestRejectsNegativeDividend(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
 }
+
+func TestInvestRejectsTradeWithoutQuantity(t *testing.T) {
+	parsed := readInvest(t, `2031-02-07T10:00:00Z,XAAA,BUY - MARKET,,€2,€2,EUR,1
+2031-02-08T10:00:00Z,XAAA,SELL - MARKET,some,€2,€2,EUR,1
+`)
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}, {Line: 3, Reason: "quantity"}}, parsed.Rejected)
+}
