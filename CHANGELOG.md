@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [4.8.0] - 2027-01-02
-
 ### Changed
 
 #### Every CSV and CAMT.053 export
@@ -118,13 +116,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A row with more cells than the header, or with a bad quote, no longer fails the whole file.
 - `--from debit` on a file without the columns of the export is an error, where it gave no rows.
 
-#### Categories
+## [4.8.0] - 2027-01-02
 
-- Names are cleaned and filed by go-bankfiles instead of the talent module; cleaning does not change the output. The
-  category of a transaction can differ from before, through keywords only: accents no longer count (`café` is found in
-  `CAFE`), a sign reads as a space (`b&b` is found in `B B`), so that a sign at the end of a word no longer counts, and
-  the town at the end of a description is ignored, as that of a party already was. A transaction may move to another
-  category, not only gain one.
+### Changed
+
+- Names are cleaned by the library go-bankfiles instead of the talent module; the output does not change.
+- Names are filed by go-bankfiles too. The category of a transaction can differ from before, through keywords only:
+  accents no longer count (`café` is found in `CAFE`), a sign reads as a space (`b&b` is found in `B B`), so that a sign
+  at the end of a word no longer counts, and the town at the end of a description is ignored, as
+  that of a party already was. A transaction may move to another category, not only gain one.
 - Keywords: `disney+` is `disney plus`, so that `disney` stays in Loisirs; `compte epargne` leaves Transferts for
   `compte épargne` of Épargne; `prêt` is `prêt hypothécaire`, `prêt personnel` and `prêt bancaire`.
 
