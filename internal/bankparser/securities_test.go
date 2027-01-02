@@ -195,3 +195,10 @@ func TestSelmaRejectsUnreadableShares(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}}, parsed.Rejected)
 }
+
+func TestSelmaRejectsUnknownKinds(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "2031-11-02,merger,99,XX0000000009,5,CHF,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
+}
