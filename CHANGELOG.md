@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Visa Debit: a row without a date is rejected with its line; before, it was skipped in silence.
 - Visa Debit: a row whose amount is empty or cannot be read is rejected with its line; before, it was skipped.
 - Visa Debit: a row whose currency is empty or unknown is rejected with its line.
+- Visa Debit: a file has one date format and one way to write amounts. A row that differs is rejected with its line;
+  before, each row was read on its own. Dates are read as `02.01.2006`, `2006-01-02`, `02/01/2006`, `01/02/2006`,
+  `2006/01/02`, `02.01.06` or `02/01/06`; other forms (a time of day, `1.7.2026`, a month by name) are rejected. A slash
+  date is day first, as before, unless most dates of the file can only be month first.
+- Visa Debit: an amount cell that holds a currency code or sign is rejected; before, it was read without it.
 - Revolut investment exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason,
   and the command ends with status 1. A file above 10 MB or 5,000 rows is refused. A ticker is written in capitals.
 - Revolut Invest: a sale or a fee of 1,000 or more, written with its thousands apart, is written; before, the sale was

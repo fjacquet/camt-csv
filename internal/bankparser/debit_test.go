@@ -131,3 +131,39 @@ func TestDebitUnknownCurrencyIsRejected(t *testing.T) {
 	assert.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "currency"}}, parsed.Rejected)
 }
+
+func TestDebitCurrencyInAmountIsRejected(t *testing.T) {
+	parsed := readDebit(t, debitRow("14.02.2026", "-8,35"), debitRow("14.02.2026", "-1,10 CHF"))
+
+	assert.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "amount"}}, parsed.Rejected)
+}
+
+// A bank writes dates one way and amounts one way in a file.
+func TestDebitFileFormats(t *testing.T) {
+	for name, c := range map[string]struct{ first, second, amount, other string }{
+		"dotted, commas": {"03.04.2026", "25.04.2026", "-1'234,50", "-45,90"},
+		"ISO, points":    {"2026-04-03", "2026-04-25", "-1'234.50", "-45.90"},
+		"slashes":        {"03/04/2026", "25/04/2026", "-1 234,50", "-45,90"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			parsed := readDebit(t, debitRow(c.first, c.amount), debitRow(c.second, c.other))
+
+			require.Empty(t, parsed.Rejected)
+			require.Len(t, parsed.Transactions, 2)
+			first, second := parsed.Transactions[0], parsed.Transactions[1]
+			assert.Equal(t, time.Date(2026, 4, 3, 0, 0, 0, 0, time.UTC), first.Date)
+			assert.Equal(t, time.Date(2026, 4, 25, 0, 0, 0, 0, time.UTC), second.Date)
+			assert.Equal(t, "-1234.5", first.Amount.String())
+			assert.Equal(t, "-45.9", second.Amount.String())
+		})
+	}
+}
+
+// A slash date is day first, unless most dates of the file can only be month first.
+func TestDebitAmbiguousDateIsDayFirst(t *testing.T) {
+	parsed := readDebit(t, debitRow("03/04/2026", "-1,10"))
+
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, time.Date(2026, 4, 3, 0, 0, 0, 0, time.UTC), parsed.Transactions[0].Date)
+}
