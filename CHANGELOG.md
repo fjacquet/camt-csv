@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with a warning. An unreadable rate is still written as 1.
 - Revolut crypto exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason,
   and the command ends with status 1. A file above 10 MB or 5,000 rows is refused. A symbol is written in capitals.
+- Revolut Crypto: a sale is money in, with its fees in `Fees`; before, it was written as money out, without them. A
+  mapping learnt for the sale of a coin belongs in the creditors now.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,

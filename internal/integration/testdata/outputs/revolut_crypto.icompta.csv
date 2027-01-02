@@ -2,12 +2,12 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 25.01.2026;Revolut Crypto - BTC;-699.25;Achat BTC (0,01000000 BTC);cleared;Out Crypto;-699.25;0.00;0.00;Achat;25.01.2026;DBIT;;BTC;BTC;;10.45;Revolut Crypto - BTC;*;
 25.01.2026;Revolut Crypto - BTC;-699.25;Achat BTC (0,01000000 BTC);cleared;Out Crypto;-699.25;0.00;0.00;Achat;25.01.2026;DBIT;;BTC;BTC;;10.45;Revolut Crypto - BTC;*;
 05.02.2026;Revolut Crypto - ETH;-1000.00;Achat ETH (0,5 ETH);cleared;Uncategorized;-1000.00;0.00;0.00;Achat;05.02.2026;DBIT;;ETH;ETH;;;Revolut Crypto - ETH;*;
-06.03.2026;Revolut Crypto - ETH;-420.00;Vente ETH (0,2 ETH);cleared;Uncategorized;-420.00;0.00;0.00;Vente;06.03.2026;DBIT;;ETH;ETH;;;Revolut Crypto - ETH;*;
+06.03.2026;Revolut Crypto - ETH;420.00;Vente ETH (0,2 ETH);cleared;Uncategorized;420.00;0.00;0.00;Vente;06.03.2026;CRDT;;ETH;ETH;;4.20;;*;
 07.04.2026;Revolut Crypto - DOT;0.12;Récompense de staking DOT (0,12345678 DOT);cleared;In Staking;0.12;0.00;0.00;Récompense de staking;07.04.2026;CRDT;;DOT;DOT;;;;*;
 08.05.2026;Revolut Crypto - DOT;0.00;Récompense de staking DOT (0 DOT);cleared;In Staking;0.00;0.00;0.00;Récompense de staking;08.05.2026;CRDT;;DOT;DOT;;;;*;
 09.06.2026;Revolut Crypto - DOT;-50.00;Mise en staking DOT (10 DOT);cleared;Uncategorized;-50.00;0.00;0.00;Mise en staking;09.06.2026;DBIT;;DOT;DOT;;;Revolut Crypto - DOT;*;
 10.07.2026;Revolut Crypto - DOT;-51.00;Retrait du staking DOT (10 DOT);cleared;Uncategorized;-51.00;0.00;0.00;Retrait du staking;10.07.2026;DBIT;;DOT;DOT;;;Revolut Crypto - DOT;*;
-12.09.2026;Revolut Crypto - SOL;-1100.00;Vente SOL (1 SOL);cleared;Uncategorized;-1100.00;0.00;0.00;Vente;12.09.2026;DBIT;;SOL;SOL;;;Revolut Crypto - SOL;*;
+12.09.2026;Revolut Crypto - SOL;1100.00;Vente SOL (1 SOL);cleared;Uncategorized;1100.00;0.00;0.00;Vente;12.09.2026;CRDT;;SOL;SOL;;11.00;;*;
 13.10.2026;Revolut Crypto - SOL;-90.00;Achat SOL (1 SOL);cleared;Uncategorized;-90.00;0.00;0.00;Achat;13.10.2026;DBIT;;SOL;SOL;;1.00;Revolut Crypto - SOL;*;
 14.11.2026;Revolut Crypto - ADA;-33.00;Envoi ADA (100 ADA);cleared;Uncategorized;-33.00;0.00;0.00;Envoi;14.11.2026;DBIT;;ADA;ADA;;;Revolut Crypto - ADA;*;
 15.12.2026;Revolut Crypto - ADA;-33.00;Achat ADA (100 ADA);cleared;Uncategorized;-33.00;0.00;0.00;Achat;15.12.2026;DBIT;;ADA;ADA;;0.50;Revolut Crypto - ADA;*;

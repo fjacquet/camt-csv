@@ -44,3 +44,11 @@ XBBB,Achat,"1","0,00 EUR","0,00 EUR",,"5 févr. 2031, 00:00:00"
 		"02-04 00:00|Récompense de staking XBBB (0,004 XBBB)|Revolut Crypto - XBBB|Récompense de staking|XBBB|XBBB|0.004|XBBB|0|CRDT",
 	}, cryptoWritten(parsed))
 }
+
+func TestCryptoSaleIsMoneyIn(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), "XBBB,Vente,\"2\",\"3,00 EUR\",\"6,00 EUR\",\"0,20 EUR\",\"6 mars 2031, 00:00:00\"\n")
+
+	assert.Equal(t, []string{
+		"03-06 00:00|Vente XBBB (2 XBBB)|Revolut Crypto - XBBB|Vente|XBBB|XBBB|6|EUR|0.2|CRDT",
+	}, cryptoWritten(parsed))
+}

@@ -41,7 +41,8 @@ func Crypto(_ statement.Statement, row statement.Row) ([]models.Transaction, str
 	case "buy":
 		builder = builder.WithAmount(value, row.Currency).WithFees(row.Fee).AsDebit().WithPayee(party, "")
 	case "sell":
-		builder = builder.WithAmount(value, row.Currency).AsDebit().WithPayee(party, "")
+		// Money in, with the fees that were taken from it.
+		builder = builder.WithAmount(value, row.Currency).WithFees(row.Fee).AsCredit().WithPayer(party, "")
 	}
 
 	tx, err := builder.Build()
