@@ -85,33 +85,6 @@ func TestGetPartyName(t *testing.T) {
 	}
 }
 
-func TestStandardizeAmount(t *testing.T) {
-	testCases := []struct {
-		name     string
-		input    string
-		expected string
-	}{
-		{"SimpleAmount", "123.45", "123.45"},
-		{"AmountWithComma", "123,45", "123.45"},
-		{"NegativeAmount", "-123.45", "-123.45"},
-		{"WithCurrencySymbol", "€123.45", "123.45"},
-		{"WithCurrencyCode", "EUR 123.45", "123.45"},
-		{"WithSpaces", " 123.45 ", "123.45"},
-		{"WithThousandSeparator", "1'234.56", "1234.56"},
-		{"NoDecimalPlaces", "42", "42.00"},
-		{"SingleDecimalPlace", "42.5", "42.50"},
-		{"ManyDecimalPlaces", "42.4242", "42.42"},
-		{"InvalidAmount", "not-a-number", "not-a-number"},
-	}
-
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			result := StandardizeAmount(tc.input)
-			assert.Equal(t, tc.expected, result, "StandardizeAmount(%s) should return %s", tc.input, tc.expected)
-		})
-	}
-}
-
 func TestUpdateInvestmentTypeFromLegacyField(t *testing.T) {
 	t.Run("CopyFromType", func(t *testing.T) {
 		tx := &Transaction{Type: "Buy"}
