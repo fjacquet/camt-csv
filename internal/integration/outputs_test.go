@@ -177,8 +177,7 @@ func readOutput(t *testing.T, path string) string {
 }
 
 // mask replaces what changes from one run to the next: a Number, which is a
-// random id for some readers ("*" when present, empty when absent), and today's
-// date, which the debit reader writes for a date it cannot read.
+// random id for some readers ("*" when present, empty when absent).
 //
 // When accounts is given, it also appends a column that only this test has: the
 // AccountKey of each row, which names the CSV of each account in a directory
@@ -190,16 +189,10 @@ func mask(t *testing.T, output string, delimiter rune, accounts []models.Transac
 	records, err := reader.ReadAll()
 	require.NoError(t, err)
 
-	today := time.Now().Format(models.DateFormatCSV)
 	number := slices.Index(records[0], "Number")
 	require.GreaterOrEqual(t, number, 0)
 	seen := map[string]bool{}
 	for _, record := range records[1:] {
-		for col := range record {
-			if record[col] == today {
-				record[col] = "TODAY"
-			}
-		}
 		if record[number] != "" {
 			require.False(t, seen[record[number]], "two rows with Number %q", record[number])
 			seen[record[number]] = true

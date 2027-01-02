@@ -7,5 +7,4 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 05.07.2026;;-40.00;Epsilon Abroad;cleared;Uncategorized;-40.00;0.00;0.00;;05.07.2026;DBIT;;;;;;;*;
 06.07.2026;;-1234.50;Zeta Big;cleared;Uncategorized;-1234.50;0.00;0.00;;06.07.2026;DBIT;;;;;;;*;
 07.07.2026;;-1234.50;Eta Spaced;cleared;Uncategorized;-1234.50;0.00;0.00;;07.07.2026;DBIT;;;;;;;*;
-TODAY;;-6.00;Iota Unreadable Date;cleared;Uncategorized;-6.00;0.00;0.00;;TODAY;DBIT;;;;;;;*;
 10.07.2026;;-2.00;Omicron;cleared;Uncategorized;-2.00;0.00;0.00;;10.07.2026;DBIT;;;;;;;*;
