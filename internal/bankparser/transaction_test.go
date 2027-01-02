@@ -8,6 +8,7 @@ import (
 
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
+	"fjacquet/camt-csv/internal/parser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -131,4 +132,13 @@ func TestVisecaKeepsRefundsAndRowsWithoutMerchant(t *testing.T) {
 
 func TestVisecaZeroAmountIsLeftOut(t *testing.T) {
 	assert.Empty(t, readViseca(t, false, visecaRow("V-7", "CARD-1", "0.00")))
+}
+
+// Never a guess: a payment whose original amount cannot be read is not written
+// without it.
+func TestVisecaUnreadableOriginalAmountRejectsTheRow(t *testing.T) {
+	parsed, _ := read(t, Viseca(false), visecaCSV(strings.Replace(foreignRow, "21.000", "unknown", 1)))
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
 }

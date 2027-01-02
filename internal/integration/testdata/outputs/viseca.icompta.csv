@@ -8,7 +8,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 07.03.2026;Delta Hotel;-47.30;DELTA HOTEL ABROAD;cleared;Uncategorized;-47.30;0.00;0.00;;09.03.2026;DBIT;TRX-0010;;;;;Delta Hotel;;
 07.03.2026;Delta Hotel;23.65;DELTA HOTEL ABROAD;cleared;Uncategorized;23.65;0.00;0.00;;09.03.2026;CRDT;TRX-0011;;;;;;;
 08.03.2026;Epsilon Kiosk;-5.00;EPSILON KIOSK;cleared;Uncategorized;-5.00;0.00;0.00;;09.03.2026;DBIT;TRX-0012;;;;;Epsilon Kiosk;;
-08.03.2026;Epsilon Kiosk;-6.00;EPSILON KIOSK;cleared;Uncategorized;-6.00;0.00;0.00;;09.03.2026;DBIT;TRX-0013;;;;;Epsilon Kiosk;;
 10.03.2026;Zeta Cafe;-15.00;ZETA CAFE;pending;Uncategorized;-15.00;0.00;0.00;;11.03.2026;DBIT;TRX-0014;;;;;Zeta Cafe;;
 10.03.2026;Zeta Cafe;-16.00;ZETA CAFE;pending;Uncategorized;-16.00;0.00;0.00;;11.03.2026;DBIT;TRX-0015;;;;;Zeta Cafe;;
 10.03.2026;Zeta Cafe;-17.00;ZETA CAFE;cleared;Uncategorized;-17.00;0.00;0.00;;11.03.2026;DBIT;TRX-0016;;;;;Zeta Cafe;;

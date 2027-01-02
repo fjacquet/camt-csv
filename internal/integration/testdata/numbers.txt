@@ -7,7 +7,6 @@ viseca 2026-03-06 TRX-0009
 viseca 2026-03-07 TRX-0010
 viseca 2026-03-07 TRX-0011
 viseca 2026-03-08 TRX-0012
-viseca 2026-03-08 TRX-0013
 viseca 2026-03-10 TRX-0014
 viseca 2026-03-10 TRX-0015
 viseca 2026-03-10 TRX-0016
@@ -27,7 +26,6 @@ viseca_payments 2026-03-06 TRX-0009
 viseca_payments 2026-03-07 TRX-0010
 viseca_payments 2026-03-07 TRX-0011
 viseca_payments 2026-03-08 TRX-0012
-viseca_payments 2026-03-08 TRX-0013
 viseca_payments 2026-03-10 TRX-0014
 viseca_payments 2026-03-10 TRX-0015
 viseca_payments 2026-03-10 TRX-0016
