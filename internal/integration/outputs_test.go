@@ -25,7 +25,7 @@ import (
 
 // These tests hold what the readers write, through detection, Parse and the
 // formatter only, so that they outlive the readers themselves. All the data in
-// testdata is made up.
+// testdata and in workbooks_test.go is made up.
 
 // The learnt mappings of the tests, so that the expected files hold the name and
 // the direction each reader gives the categorizer. Money out is looked up in the
@@ -40,6 +40,9 @@ Gamma Rent: Out Rent
 Friend Behind Prefix: Out Friend
 PMT TWINT Friend Behind Prefix: Out Prefix Kept
 Delta Last: Out Delta
+Peages Inventes: Out Tolls
+Noe Invente: Out Noe
+Crédit Agricole: Out Bank
 mystery_kind: Out Mystery
 Revolut Investment - ALPHA: Out Invest
 Revolut Crypto - BTC: Out Crypto
@@ -49,6 +52,11 @@ To CHF Holidays: Out Holidays
 Top-Up by card: In TopUp
 Recharge: In Recharge
 Iota Employer: In Salary
+Ateliers Fictifs Sa: In Ateliers
+Invente Noe: In Noe
+Crédit Agricole: In Bank
+Lendosphere: In Lendosphere
+Versement Lendosphere: In Versement
 Beta Two: In Beta
 Delta Refund: In Refund
 mystery_kind: In Mystery
@@ -62,8 +70,10 @@ To CHF Holidays: In Holidays
 var update = flag.Bool("update", false, "rewrite testdata/outputs (never testdata/numbers.txt)")
 
 type outputCase struct {
-	name      string // of the expected files
-	fixture   string // in testdata
+	name      string     // of the expected files
+	fixture   string     // in testdata
+	rows      [][]string // of a workbook, built in place of a fixture
+	inline    bool       // its texts are written in their cells
 	parser    container.ParserType
 	configure func(t *testing.T, cfg *config.Config)
 }
@@ -84,6 +94,8 @@ func outputCases() []outputCase {
 		{name: "revolut_invest", fixture: "revolut_invest.csv", parser: container.RevolutInvestment},
 		{name: "revolut_crypto", fixture: "revolut_crypto.csv", parser: container.RevolutCrypto},
 		{name: "debit", fixture: "debit.csv", parser: container.Debit},
+		{name: "credit_agricole", rows: creditAgricoleRows, parser: container.CreditAgricole},
+		{name: "lendosphere", rows: lendosphereExport(), inline: true, parser: container.Lendosphere},
 	}
 }
 
@@ -102,9 +114,8 @@ func withSecurityNames(t *testing.T, cfg *config.Config) {
 	cfg.Parsers.Selma.ICComptaDB = path
 }
 
-// parseFixture reads a fixture as the convert command does, with AI off and the
-// mappings above.
-func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Transaction) {
+// newApp returns the application of a case, with AI off and the mappings above.
+func newApp(t *testing.T, c outputCase) *container.Container {
 	t.Helper()
 	t.Setenv("TEST_MODE", "true")
 
@@ -125,8 +136,17 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	app, err := container.NewContainer(cfg)
 	require.NoError(t, err)
 	t.Cleanup(app.Close)
+	return app
+}
 
+// parseFixture reads a fixture as the convert command does.
+func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Transaction) {
+	t.Helper()
+	app := newApp(t, c)
 	path := filepath.Join("testdata", c.fixture)
+	if c.rows != nil {
+		path = workbook(t, c.inline, c.rows)
+	}
 	p, parserType, err := app.DetectParser(path)
 	require.NoError(t, err)
 	require.Equal(t, c.parser, parserType)
