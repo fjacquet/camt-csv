@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Revolut account exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and
   the command ends with status 1. Rows of one day in a folder may come in another order.
+  French kinds and products that were left in French are written in English (`CARD_REFUND`, `DEPOSIT`), also in the name
+  of the account's CSV; a type written `Card Payment` is `CARD_PAYMENT`.
 - Viseca exports are read by go-bankfiles. A row that cannot be read is named by its line and reason, listed under
   `rejected` in the manifest of a folder, and the command ends with status 1; the CSV holds the other rows.
   A row without `ValutaDate`, dropped before, is written and dated by its operation.

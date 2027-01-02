@@ -8,5 +8,5 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 06.05.2026;Frais rendus;1.50;Frais rendus;cleared;Uncategorized;1.50;0.00;0.00;FEE_REFUND;06.05.2026;CRDT;;;;;;;*;
 07.05.2026;Beta Boutique;-12.00;Beta Boutique;cleared;Uncategorized;-12.00;0.00;0.00;CARD_PAYMENT;07.05.2026;DBIT;;;;;;Beta Boutique;*;
 08.05.2026;Distributeur Gamma;-62.00;Distributeur Gamma;cleared;Uncategorized;-62.00;0.00;0.00;ATM;08.05.2026;DBIT;;;;;;Distributeur Gamma;*;
-09.05.2026;Delta Magasin;15.00;Delta Magasin;cleared;Uncategorized;15.00;0.00;0.00;Remboursement sur carte;09.05.2026;CRDT;;;;;;;*;
+09.05.2026;Delta Magasin;15.00;Delta Magasin;cleared;Uncategorized;15.00;0.00;0.00;CARD_REFUND;09.05.2026;CRDT;;;;;;;*;
 10.05.2026;Vers dépôt;-25.00;Vers dépôt;cleared;Uncategorized;-25.00;0.00;0.00;TRANSFER;10.05.2026;DBIT;;;;;;Vers dépôt;*;
