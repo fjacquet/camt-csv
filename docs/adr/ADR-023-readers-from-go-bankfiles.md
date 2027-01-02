@@ -83,7 +83,7 @@ here.
 | Crédit Agricole | the opening balance of an account logged, whatever was read | not logged for an account with a rejected row |
 | Lendosphere | a balance computed from the rows and logged | not logged |
 
-The [change log](../../CHANGELOG.md) says each of them in full.
+The [change log](https://github.com/fjacquet/camt-csv/blob/main/CHANGELOG.md) says each of them in full.
 
 ## Consequences
 
