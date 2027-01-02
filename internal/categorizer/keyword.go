@@ -9,7 +9,7 @@ import (
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
 
-	"github.com/fjacquet/talent/statement"
+	"github.com/fjacquet/go-bankfiles/payee"
 )
 
 // KeywordStrategy implements categorization using keyword pattern matching
@@ -44,7 +44,7 @@ func (s *KeywordStrategy) Categorize(ctx context.Context, tx Transaction) (model
 	// Performance optimization: Use helper function with strings.Builder to minimize allocations
 	// during case conversion in the categorization hot path
 	// Without its town: Zurich is an insurance too.
-	partyName := strings.ToUpper(statement.WithoutTown(strings.TrimSpace(tx.PartyName)))
+	partyName := strings.ToUpper(payee.WithoutTown(strings.TrimSpace(tx.PartyName)))
 	description := strings.ToUpper(tx.Info)
 
 	// Try to match against category keywords

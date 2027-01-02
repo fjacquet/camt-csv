@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Names are cleaned by the library go-bankfiles instead of the talent module; the output does not change.
+
 ## [4.7.1] - 2027-01-02
 
 ### Fixed
