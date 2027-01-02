@@ -12,6 +12,7 @@ import (
 	"fjacquet/camt-csv/internal/models"
 	"fjacquet/camt-csv/internal/parser"
 
+	"github.com/fjacquet/go-bankfiles/statement"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -166,4 +167,13 @@ func TestDebitAmbiguousDateIsDayFirst(t *testing.T) {
 
 	require.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, time.Date(2026, 4, 3, 0, 0, 0, 0, time.UTC), parsed.Transactions[0].Date)
+}
+
+func TestDebitTooManyRowsIsRefused(t *testing.T) {
+	file := debitHeader + "\n" + strings.Repeat(debitRow("14.02.2026", "-8,35")+"\n", 5001)
+
+	parsed, err := NewDebit(logging.NewMockLogger()).Parse(context.Background(), strings.NewReader(file))
+
+	require.ErrorIs(t, err, statement.ErrTooLarge)
+	assert.Empty(t, parsed.Transactions)
 }

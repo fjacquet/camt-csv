@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `2006/01/02`, `02.01.06` or `02/01/06`; other forms (a time of day, `1.7.2026`, a month by name) are rejected. A slash
   date is day first, as before, unless most dates of the file can only be month first.
 - Visa Debit: an amount cell that holds a currency code or sign is rejected; before, it was read without it.
+- Visa Debit: a file above 10 MB or 5,000 rows is refused.
 - Revolut investment exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason,
   and the command ends with status 1. A file above 10 MB or 5,000 rows is refused. A ticker is written in capitals.
 - Revolut Invest: a sale or a fee of 1,000 or more, written with its thousands apart, is written; before, the sale was
