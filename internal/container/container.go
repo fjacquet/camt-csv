@@ -11,10 +11,8 @@ import (
 	"fjacquet/camt-csv/internal/bankparser"
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
-	"fjacquet/camt-csv/internal/creditagricoleparser"
 	"fjacquet/camt-csv/internal/formatter"
 	"fjacquet/camt-csv/internal/icompta"
-	"fjacquet/camt-csv/internal/lendosphereparser"
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/pdfparser"
@@ -202,11 +200,11 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[Viseca] = visecaParser
 
 	// XLSX parsers
-	creditAgricoleParser := creditagricoleparser.NewAdapter(logger)
+	creditAgricoleParser := bankparser.NewCreditAgricole(logger)
 	creditAgricoleParser.SetCategorizer(cat)
 	parsers[CreditAgricole] = creditAgricoleParser
 
-	lendosphereParser := lendosphereparser.NewAdapter(logger)
+	lendosphereParser := bankparser.NewLendosphere(logger)
 	lendosphereParser.SetCategorizer(cat)
 	parsers[Lendosphere] = lendosphereParser
 

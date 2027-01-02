@@ -1,12 +1,14 @@
 package container
 
 import (
+	"archive/zip"
+	"bytes"
+	"encoding/xml"
 	"os"
 	"path/filepath"
 	"testing"
 
 	"fjacquet/camt-csv/internal/config"
-	"fjacquet/camt-csv/internal/xlsx/xlsxtest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -68,13 +70,43 @@ BTC,Achat,0.001,50000.00,50.00,0.50,15 mars 2026 10:00:00`
 TRX2026031500001,000000XXXXXXXXXX,2026-03-15 15:12:22,2026-03-16 00:00:00,29.000,CHF,29.000,CHF,Coop,Montreux,CHE,BOOKED,Coop Montreux,merchant,1.000000`
 )
 
+// workbook is an XLSX file of one sheet of texts.
+func workbook(t *testing.T, rows ...[]string) string {
+	t.Helper()
+	var out bytes.Buffer
+	z := zip.NewWriter(&out)
+	w, err := z.Create("xl/worksheets/sheet1.xml")
+	require.NoError(t, err)
+	type cell struct {
+		Type string `xml:"t,attr"`
+		Text string `xml:"is>t"`
+	}
+	type row struct {
+		Cells []cell `xml:"c"`
+	}
+	var sheet struct {
+		XMLName xml.Name `xml:"worksheet"`
+		Rows    []row    `xml:"sheetData>row"`
+	}
+	for _, texts := range rows {
+		var r row
+		for _, text := range texts {
+			r.Cells = append(r.Cells, cell{"inlineStr", text})
+		}
+		sheet.Rows = append(sheet.Rows, r)
+	}
+	require.NoError(t, xml.NewEncoder(w).Encode(sheet))
+	require.NoError(t, z.Close())
+	return out.String()
+}
+
 func creditAgricoleXLSX(t *testing.T) string {
-	return string(xlsxtest.Workbook(t, false, []string{"Téléchargement du 30/12/2026"}, []string{"Compte de Dépôt n° 70000001111"},
-		[]string{"Date d'opération", "Libellé", "Débit euros", "Crédit euros"}))
+	return workbook(t, []string{"Téléchargement du 30/12/2026"}, []string{"Compte de Dépôt n° 70000001111"},
+		[]string{"Date d'opération", "Libellé", "Débit euros", "Crédit euros"})
 }
 
 func lendosphereXLSX(t *testing.T) string {
-	return string(xlsxtest.Workbook(t, true, []string{"Lendosphere - Mes transactions"}, []string{"Date transaction", "Détail", "Montant (€)"}))
+	return workbook(t, []string{"Lendosphere - Mes transactions"}, []string{"Date transaction", "Détail", "Montant (€)"})
 }
 
 // Every supported format must be recognized as itself. This is the contract the

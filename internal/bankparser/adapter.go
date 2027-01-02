@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"cmp"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"maps"
@@ -41,6 +42,11 @@ type Adapter struct {
 	// mapping is set for a CSV that the library reads through a column mapping:
 	// it gives the mapping of the file, or refuses it.
 	mapping func(data []byte) (*statement.Mapping, bool)
+	// workbook is set for an XLSX: the library names them all "xlsx", and only
+	// the whole file says which bank it is of.
+	workbook bool
+	// account, when set, is told of each account of the file.
+	account func(statement.Statement)
 }
 
 // New creates the adapter of one format of the library.
@@ -69,7 +75,15 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 		}
 		r = bytes.NewReader(data)
 	}
-	result, err := statement.Parse(ctx, a.format, r, mapping)
+	format := a.format
+	if a.workbook {
+		format = "xlsx"
+	}
+	result, err := statement.Parse(ctx, format, r, mapping)
+	// A workbook of another bank, or a file that is no workbook of a bank.
+	if a.workbook && (errors.Is(err, statement.ErrUnknownDocument) || err == nil && result.Format != a.format) {
+		return parser.Parsed{}, parser.ErrFormatNotRecognized
+	}
 	if err != nil {
 		return parser.Parsed{}, err
 	}
@@ -81,6 +95,9 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	var rows []converted
 	leftOut := map[string]int{}
 	for _, s := range result.Statements {
+		if a.account != nil {
+			a.account(s)
+		}
 		for _, joined := range s.Rows {
 			for _, row := range apart(joined) {
 				txs, why, err := a.toTransaction(s, row)
@@ -120,8 +137,8 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	return parsed, nil
 }
 
-// ValidateFormat reports whether the first bytes of the file are of the
-// adapter's format.
+// ValidateFormat reports whether the file is of the adapter's format: its first
+// bytes say it, but for a workbook, which is read whole.
 func (a *Adapter) ValidateFormat(file string) (bool, error) {
 	f, err := os.Open(file) // #nosec G304 -- CLI tool requires user-provided file paths
 	if err != nil {
@@ -139,6 +156,14 @@ func (a *Adapter) ValidateFormat(file string) (bool, error) {
 		return false, err
 	}
 	format, _ := statement.Detect(head)
+	if a.workbook {
+		if format != "xlsx" {
+			return false, nil
+		}
+		// An error is a workbook that Parse would refuse too.
+		result, err := statement.Parse(context.Background(), format, io.MultiReader(bytes.NewReader(head), f), nil)
+		return err == nil && result.Format == a.format, nil
+	}
 	if format != a.format || a.mapping == nil {
 		return format == a.format, nil
 	}

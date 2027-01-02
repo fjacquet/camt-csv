@@ -4,25 +4,50 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"encoding/xml"
 	"os"
 	"path/filepath"
 	"testing"
 
 	"fjacquet/camt-csv/internal/container"
-	"fjacquet/camt-csv/internal/xlsx/xlsxtest"
+	"fjacquet/camt-csv/internal/parser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 // The workbooks of Crédit Agricole and Lendosphere, built from the rows below so
-// that they can be read in review. This file alone knows how one is built. All
-// the data is made up.
+// that they can be read in review. All the data is made up.
 
-// workbook writes rows as an XLSX file and returns its path.
-func workbook(t *testing.T, inline bool, rows [][]string) string {
+// workbook writes rows as an XLSX file of one sheet of texts and returns its
+// path. An empty text is an empty cell.
+func workbook(t *testing.T, rows [][]string) string {
 	t.Helper()
-	return writeFile(t, xlsxtest.Workbook(t, inline, rows...))
+	type cell struct {
+		Type string `xml:"t,attr"`
+		Text string `xml:"is>t"`
+	}
+	type row struct {
+		Cells []cell `xml:"c"`
+	}
+	var sheet struct {
+		XMLName xml.Name `xml:"worksheet"`
+		Rows    []row    `xml:"sheetData>row"`
+	}
+	for _, texts := range rows {
+		var r row
+		for _, text := range texts {
+			r.Cells = append(r.Cells, cell{"inlineStr", text})
+		}
+		sheet.Rows = append(sheet.Rows, r)
+	}
+	var out bytes.Buffer
+	z := zip.NewWriter(&out)
+	w, err := z.Create("xl/worksheets/sheet1.xml")
+	require.NoError(t, err)
+	require.NoError(t, xml.NewEncoder(w).Encode(sheet))
+	require.NoError(t, z.Close())
+	return writeFile(t, out.Bytes())
 }
 
 func writeFile(t *testing.T, data []byte) string {
@@ -60,7 +85,7 @@ var creditAgricoleRows = [][]string{
 	{"18/12/2026", "Frais - Cotisation carte 000000XXXXX0000 - Fourniture d'une carte", "2.5"},
 	{"17/12/2026", "Cotisation - Offre Compte Service", "12,48\u202f€"},
 	{"16/12/2026", "Intérêts créditeurs - PS FICTIF", "", "0.37"},
-	// A credit written with a minus sign comes out positive today.
+	// A credit written with a minus sign says two opposite things: rejected.
 	{"15/12/2026", "Intérêts débiteurs", "", "-0.11"},
 	// A kind alone, a label on two lines, a message written twice.
 	{"15/12/2026", "Remise de chèque", "", "80.0"},
@@ -105,7 +130,18 @@ func lendosphereExport() [][]string {
 	)
 }
 
-// TestWorkbooksRefused holds which workbooks give an error and no transaction.
+// parseWorkbook reads a workbook as --from does.
+func parseWorkbook(t *testing.T, app *container.Container, parserType container.ParserType, path string) (parser.Parsed, error) {
+	t.Helper()
+	p, err := app.GetParser(parserType)
+	require.NoError(t, err)
+	f, err := os.Open(path) // #nosec G304 -- test file
+	require.NoError(t, err)
+	defer func() { require.NoError(t, f.Close()) }()
+	return p.Parse(context.Background(), f)
+}
+
+// TestWorkbooksRefused holds which files give an error and no transaction.
 func TestWorkbooksRefused(t *testing.T) {
 	var docx bytes.Buffer
 	z := zip.NewWriter(&docx)
@@ -113,44 +149,70 @@ func TestWorkbooksRefused(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, z.Close())
 
-	creditAgricole := func(row ...string) string {
-		return workbook(t, false, [][]string{
-			creditAgricoleRows[0], creditAgricoleRows[2], creditAgricoleHeader,
-			{"02/12/2026", "Cotisation", "1.0"}, row,
-		})
-	}
-	lendosphere := func(row ...string) string {
-		return workbook(t, true, lendosphereRows(
-			[]string{"02/12/2026", "Crédit par carte bancaire", "10.0"}, row))
-	}
-	other := workbook(t, false, [][]string{{"Liste de courses"}, {"01/12/2026", "Pain", "1.0"}})
+	other := workbook(t, [][]string{{"Liste de courses"}, {"01/12/2026", "Pain", "1.0"}})
 	notASheet := writeFile(t, docx.Bytes())
+	notAZip := writeFile(t, []byte("Date;Montant\n"))
+	creditAgricole := workbook(t, creditAgricoleRows)
+	lendosphere := workbook(t, lendosphereExport())
 
 	app := newApp(t, outputCase{})
 	for name, c := range map[string]struct {
 		parser container.ParserType
 		path   string
 	}{
-		"debit and credit":         {container.CreditAgricole, creditAgricole("01/12/2026", "Cotisation", "1.0", "1.0")},
-		"unreadable amount, CA":    {container.CreditAgricole, creditAgricole("01/12/2026", "Cotisation", "douze")},
-		"unknown kind":             {container.Lendosphere, lendosphere("01/12/2026", "Frais de dossier", "-5.0")},
-		"unreadable amount, Lendo": {container.Lendosphere, lendosphere("01/12/2026", "Crédit par carte bancaire", "douze")},
-		"sums do not add up":       {container.Lendosphere, lendosphere("01/12/2026", repayment("Toiture Fictive", "10,00", "1,00"), "12.0")},
-		"another workbook, CA":     {container.CreditAgricole, other},
-		"another workbook, Lendo":  {container.Lendosphere, other},
-		"a text document, CA":      {container.CreditAgricole, notASheet},
-		"a text document, Lendo":   {container.Lendosphere, notASheet},
+		"another workbook, CA":    {container.CreditAgricole, other},
+		"another workbook, Lendo": {container.Lendosphere, other},
+		"the other bank, CA":      {container.CreditAgricole, lendosphere},
+		"the other bank, Lendo":   {container.Lendosphere, creditAgricole},
+		"a text document, CA":     {container.CreditAgricole, notASheet},
+		"a text document, Lendo":  {container.Lendosphere, notASheet},
+		"no workbook, CA":         {container.CreditAgricole, notAZip},
+		"no workbook, Lendo":      {container.Lendosphere, notAZip},
 	} {
 		t.Run(name, func(t *testing.T) {
-			p, err := app.GetParser(c.parser)
-			require.NoError(t, err)
-			f, err := os.Open(c.path)
-			require.NoError(t, err)
-			defer func() { require.NoError(t, f.Close()) }()
-
-			parsed, err := p.Parse(context.Background(), f)
-			assert.Error(t, err)
+			parsed, err := parseWorkbook(t, app, c.parser, c.path)
+			assert.ErrorIs(t, err, container.ErrFormatNotRecognized)
 			assert.Empty(t, parsed.Transactions)
+		})
+	}
+}
+
+// A row that cannot be read is named by its line, and the others are written.
+func TestWorkbookRowRejected(t *testing.T) {
+	creditAgricole := func(row ...string) string {
+		return workbook(t, [][]string{
+			creditAgricoleRows[0], creditAgricoleRows[2], creditAgricoleHeader,
+			{"02/12/2026", "Cotisation", "1.0"}, row,
+		})
+	}
+	lendosphere := func(row ...string) string {
+		return workbook(t, lendosphereRows(
+			[]string{"02/12/2026", "Crédit par carte bancaire", "10.0"}, row))
+	}
+
+	app := newApp(t, outputCase{})
+	for name, c := range map[string]struct {
+		parser container.ParserType
+		path   string
+		line   int
+		reason string
+	}{
+		"debit and credit": {container.CreditAgricole, creditAgricole("01/12/2026", "Cotisation", "1.0", "1.0"), 5, "amount"},
+		"unreadable amount, CA": {container.CreditAgricole,
+			creditAgricole("01/12/2026", "Cotisation", "douze"), 5, "amount"},
+		"negative credit": {container.CreditAgricole,
+			creditAgricole("01/12/2026", "Cotisation", "", "-1.0"), 5, "amount"},
+		"unknown kind": {container.Lendosphere, lendosphere("01/12/2026", "Frais de dossier", "-5.0"), 4, "kind"},
+		"unreadable amount, Lendo": {container.Lendosphere,
+			lendosphere("01/12/2026", "Crédit par carte bancaire", "douze"), 4, "amount"},
+		"sums do not add up": {container.Lendosphere,
+			lendosphere("01/12/2026", repayment("Toiture Fictive", "10,00", "1,00"), "12.0"), 4, "amount"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			parsed, err := parseWorkbook(t, app, c.parser, c.path)
+			require.NoError(t, err)
+			assert.Len(t, parsed.Transactions, 1)
+			assert.Equal(t, []parser.Rejection{{Line: c.line, Reason: c.reason}}, parsed.Rejected)
 		})
 	}
 }

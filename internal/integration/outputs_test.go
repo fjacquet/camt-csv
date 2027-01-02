@@ -73,7 +73,6 @@ type outputCase struct {
 	name      string     // of the expected files
 	fixture   string     // in testdata
 	rows      [][]string // of a workbook, built in place of a fixture
-	inline    bool       // its texts are written in their cells
 	parser    container.ParserType
 	configure func(t *testing.T, cfg *config.Config)
 }
@@ -95,7 +94,7 @@ func outputCases() []outputCase {
 		{name: "revolut_crypto", fixture: "revolut_crypto.csv", parser: container.RevolutCrypto},
 		{name: "debit", fixture: "debit.csv", parser: container.Debit},
 		{name: "credit_agricole", rows: creditAgricoleRows, parser: container.CreditAgricole},
-		{name: "lendosphere", rows: lendosphereExport(), inline: true, parser: container.Lendosphere},
+		{name: "lendosphere", rows: lendosphereExport(), parser: container.Lendosphere},
 	}
 }
 
@@ -145,7 +144,7 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	app := newApp(t, c)
 	path := filepath.Join("testdata", c.fixture)
 	if c.rows != nil {
-		path = workbook(t, c.inline, c.rows)
+		path = workbook(t, c.rows)
 	}
 	p, parserType, err := app.DetectParser(path)
 	require.NoError(t, err)

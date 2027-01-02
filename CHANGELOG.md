@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file above 10 MB or 5,000 rows is refused.
 - Rows that are deliberately not written are counted in the log, by reason.
 
+#### Crédit Agricole and Lendosphere
+
+- The two XLSX files are read by go-bankfiles too, with the same limits: 10 MB and 5,000 rows.
+- **Breaking**: a row that cannot be read or is of an unknown kind is rejected with its line, the others are written and
+  the command ends with status 1. Before, the whole file was refused, or the row skipped without a word.
+- The opening balance of a Crédit Agricole account with a rejected row is no longer logged: it could only be wrong.
+- The balance that was computed and logged for a Lendosphere export is no longer: the export prints none.
+
 #### Crédit Agricole
 
 - An operation whose credit is written with a minus sign is rejected, and the others are written; before, it was
