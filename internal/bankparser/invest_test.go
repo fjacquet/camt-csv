@@ -53,3 +53,13 @@ func TestInvestKinds(t *testing.T) {
 		"01-12 10:00|CASH WITHDRAWAL transaction for |Revolut Investment|CASH WITHDRAWAL|CASH WITHDRAWAL||-5|0|0|0|1|EUR|DBIT",
 	}, got)
 }
+
+func TestInvestReadsThousands(t *testing.T) {
+	parsed := readInvest(t, `2031-02-01T10:00:00Z,XAAA,SELL - MARKET,1,"€1,750.00","€1,750.00",EUR,1
+2031-02-02T10:00:00Z,,CUSTODY_FEE,,,"€1,050.00",EUR,1
+`)
+
+	require.Len(t, parsed.Transactions, 2)
+	assert.Equal(t, "1750", parsed.Transactions[0].Amount.String())
+	assert.Equal(t, "-1050", parsed.Transactions[1].Amount.String())
+}

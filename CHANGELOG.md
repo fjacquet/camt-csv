@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Revolut investment exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason,
   and the command ends with status 1. A file above 10 MB or 5,000 rows is refused. A ticker is written in capitals.
+- Revolut Invest: a sale or a fee of 1,000 or more, written with its thousands apart, is written; before, the sale was
+  dropped and the fee read as zero.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,
