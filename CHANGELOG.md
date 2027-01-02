@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   shares, or dropped with a warning.
 - Revolut Invest: an amount in another currency than that of its row is rejected; before, it was written in the
   currency of the row.
+- Revolut Invest: a price that cannot be read, or is in another currency, is left empty; before, the row was dropped
+  with a warning. An unreadable rate is still written as 1.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,

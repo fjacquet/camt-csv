@@ -12,3 +12,4 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 09.06.2026;Revolut Investment;-100.00;CASH WITHDRAWAL transaction for ;cleared;Uncategorized;-100.00;0.00;0.00;CASH WITHDRAWAL;09.06.2026;DBIT;;;;;;Revolut Investment;*;
 15.06.2026;Revolut Investment - EPSILON;-10.00;Buy 2 shares of EPSILON;cleared;Uncategorized;-10.00;5.00;0.00;BUY - MARKET;15.06.2026;DBIT;;EPSILON;EPSILON;2;;Revolut Investment - EPSILON;*;
 16.06.2026;Revolut Investment - EPSILON;0.75;Dividend from EPSILON;cleared;Uncategorized;0.75;0.00;0.00;DIVIDEND;16.06.2026;CRDT;;EPSILON;EPSILON;;;;*;
+17.06.2026;Revolut Investment - EPSILON;-10.00;Buy 2 shares of EPSILON;cleared;Uncategorized;-10.00;0.00;0.00;BUY - MARKET;17.06.2026;DBIT;;EPSILON;EPSILON;2;;Revolut Investment - EPSILON;*;

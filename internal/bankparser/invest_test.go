@@ -102,3 +102,12 @@ func TestInvestRejectsAnotherCurrency(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "currency"}}, parsed.Rejected)
 }
+
+func TestInvestKeepsARowWithAnUnreadablePrice(t *testing.T) {
+	parsed := readInvest(t, "2031-02-10T10:00:00Z,XAAA,BUY - MARKET,2,some,€4,EUR,some\n")
+
+	assert.Empty(t, parsed.Rejected)
+	require.Len(t, parsed.Transactions, 1)
+	assert.True(t, parsed.Transactions[0].AmountExclTax.IsZero())
+	assert.Equal(t, "1", parsed.Transactions[0].ExchangeRate.String())
+}
