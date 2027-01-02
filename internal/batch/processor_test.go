@@ -1542,3 +1542,14 @@ func TestProcessDirectory_AccountKeySplitsWhenThereIsNoIBAN(t *testing.T) {
 func TestErrNoParserIsTheSharedSentinel(t *testing.T) {
 	assert.ErrorIs(t, ErrNoParser, parser.ErrFormatNotRecognized)
 }
+
+// A run that converted nothing has failed, whatever it says of its rows.
+func TestExitCodeOfNothingConvertedWinsOverARejectedRow(t *testing.T) {
+	manifest := &BatchManifest{
+		TotalFiles:   1,
+		SuccessCount: 1,
+		Results:      []BatchResult{{Success: true, Rejected: []parser.Rejection{{Line: 2, Reason: "amount"}}}},
+	}
+
+	assert.Equal(t, 2, manifest.ExitCode())
+}

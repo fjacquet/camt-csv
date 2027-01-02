@@ -151,3 +151,14 @@ func TestValidateFormat(t *testing.T) {
 	_, err := adapter.ValidateFormat(filepath.Join(t.TempDir(), "absent.csv"))
 	assert.Error(t, err)
 }
+
+func TestCancelledContextGivesNoTransactions(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	parsed, err := New(logging.NewMockLogger(), "viseca", byRef).
+		Parse(ctx, strings.NewReader(visecaCSV(visecaRow("A", "CARD-1", "1.00"))))
+
+	require.ErrorIs(t, err, context.Canceled)
+	assert.Empty(t, parsed.Transactions)
+}
