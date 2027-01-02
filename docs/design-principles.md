@@ -293,10 +293,6 @@ type OutputFormatter interface {
 
 - **Custom Error Types**: Comprehensive error types in `internal/parsererror/`
   - `ParseError`: General parsing failures with parser, field, and value context
-  - `ValidationError`: Format validation failures with file path and reason
-  - `CategorizationError`: Transaction categorization failures with strategy context
-  - `InvalidFormatError`: Files not matching expected format with content snippets
-  - `DataExtractionError`: Field extraction failures with raw data context
 - **Error Wrapping**: Proper error context using `fmt.Errorf` with `%w` verb
 - **Error Inspection**: Use of `errors.Is` and `errors.As` for error type checking
 - **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
@@ -306,7 +302,7 @@ type OutputFormatter interface {
 ```go
 if err != nil {
     return nil, &parsererror.ParseError{
-        Parser: "CAMT",
+        Parser: "PDF",
         Field:  "amount",
         Value:  rawValue,
         Err:    err,

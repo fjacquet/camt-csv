@@ -21,10 +21,6 @@
   * Use `fmt.Errorf` with `%w` for wrapping errors where appropriate (`errors.Is`, `errors.As`).
   * **Custom Error Types**: Use standardized error types from `internal/parsererror/`:
     - `ParseError`: General parsing failures with parser, field, and value context
-    - `ValidationError`: Format validation failures with file path and reason
-    - `CategorizationError`: Transaction categorization failures with strategy context
-    - `InvalidFormatError`: Files not matching expected format with content snippets
-    - `DataExtractionError`: Field extraction failures with raw data context
   * **Error Context**: Provide detailed context in error messages to aid troubleshooting
   * **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
   * Return errors as the last return value.

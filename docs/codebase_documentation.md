@@ -43,7 +43,7 @@ camt-csv/
 
 The `camt-csv` project, particularly its `internal` packages, demonstrates a strong adherence to functional programming principles, as outlined in the `GEMINI.md` guidelines:
 
-* **Pure Functions:** Many functions, especially within `internal/models`, `internal/currencyutils`, and `internal/dateutils`, are pure. For example, `models.FormatDate` and `currencyutils.StandardizeAmount` take inputs and return outputs without side effects, always producing the same output for the same input.
+* **Pure Functions:** Many functions, especially within `internal/models`, `internal/currencyutils`, and `internal/dateutils`, are pure. For example, `models.ParseAmount` takes a string and returns a value without side effects, always the same for the same input.
 * **Immutability:** Data structures like `models.Transaction` are designed to be passed by value or explicitly copied when modifications are needed, although Go's struct behavior means they are not strictly immutable by default. The `Update...` methods on `Transaction` modify the receiver, which is a common Go idiom, but the overall design encourages treating `Transaction` objects as value types.
 * **Function Composition:** The `parser.DefaultParser` and `common.GeneralizedConvertToCSV` exemplify composition. `GeneralizedConvertToCSV` takes `parseFunc` and `validateFunc` as arguments, composing them to create a complete conversion pipeline.
 * **Strict Separation of Core Logic and Side Effects:
@@ -73,7 +73,7 @@ The `camt-csv` project, particularly its `internal` packages, demonstrates a str
   * **`logging/`**: Framework-agnostic logging abstraction layer with `Logger` interface and `LogrusAdapter` implementation. Provides structured logging with `Field` struct for key-value pairs, enabling dependency injection and easier testing with mock loggers.
   * **`models/`**: Defines the core data structures with decomposed transaction types (`TransactionCore`, `TransactionWithParties`, `CategorizedTransaction`, `Transaction`). Includes `TransactionBuilder` for fluent construction with validation, `Money` and `Party` value objects, and comprehensive constants in `constants.go` to eliminate magic strings and numbers throughout the codebase.
   * **`parser/`**: Defines segregated parser interfaces following Interface Segregation Principle (`Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable`, `FullParser`) and provides the `BaseParser` foundation that all parsers embed for the logger and the categorizer.
-  * **`parsererror/`**: Defines comprehensive custom error types for parsing operations, including `ParseError`, `ValidationError`, `CategorizationError`, `InvalidFormatError`, and `DataExtractionError` with proper error wrapping and context.
+  * **`parsererror/`**: `ParseError`, used by the PDF parser.
   * **`pdfparser/`**: Parses PDF bank statements with dependency injection for PDF extraction. Embeds `BaseParser` and implements the `parser.Parser` interface. Includes specialized logic for Viseca credit card statements.
   * **`creditagricoleparser/`**, **`lendosphereparser/`**: Parse the XLSX workbooks of Crédit Agricole and Lendosphere.
   * **`store/`**: Manages loading and saving categorization data (categories, creditors, debtors) from YAML files.

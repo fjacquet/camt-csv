@@ -237,13 +237,6 @@ type FilePermissionError struct {
     Operation string
 }
 
-// Format validation errors
-type InvalidFormatError struct {
-    Path     string
-    Expected string
-    Actual   string
-}
-
 // Parsing errors
 type ParseError struct {
     Path   string
@@ -274,18 +267,6 @@ type ExternalServiceError struct {
 ```go
 if err != nil {
     return fmt.Errorf("failed to parse CAMT file %s: %w", filePath, err)
-}
-```
-
-**Custom Error Creation**:
-
-```go
-if !isValidFormat {
-    return InvalidFormatError{
-        Path:     filePath,
-        Expected: "CAMT.053 XML",
-        Actual:   detectedFormat,
-    }
 }
 ```
 

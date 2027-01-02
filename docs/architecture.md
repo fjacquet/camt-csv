@@ -380,7 +380,8 @@ func (t *Transaction) GetAmountAsFloat() float64 {
 
 ### Custom Error Types
 
-**Comprehensive Error Hierarchy:**
+`internal/parsererror` holds one type, used by the PDF parser. The other formats report a row that cannot be read as a
+`parser.Rejection` (line and reason).
 ```go
 // Base parsing error with context
 type ParseError struct {
@@ -398,69 +399,15 @@ func (e *ParseError) Error() string {
 func (e *ParseError) Unwrap() error {
     return e.Err
 }
-
-// Format validation failures
-type ValidationError struct {
-    FilePath string
-    Field    string
-    Reason   string
-}
-
-func (e *ValidationError) Error() string {
-    if e.Field != "" {
-        return fmt.Sprintf("validation failed for %s field %s: %s", e.FilePath, e.Field, e.Reason)
-    }
-    return fmt.Sprintf("validation failed for %s: %s", e.FilePath, e.Reason)
-}
-
-// Invalid format detection
-type InvalidFormatError struct {
-    FilePath     string
-    ExpectedType string
-    Reason       string
-}
-
-func (e *InvalidFormatError) Error() string {
-    return fmt.Sprintf("invalid %s format in %s: %s", e.ExpectedType, e.FilePath, e.Reason)
-}
-
-// Data extraction failures
-type DataExtractionError struct {
-    FilePath string
-    Field    string
-    RawData  string
-    Reason   string
-}
-
-func (e *DataExtractionError) Error() string {
-    return fmt.Sprintf("failed to extract %s from %s: %s (raw data: %s)", 
-        e.Field, e.FilePath, e.Reason, e.RawData)
-}
-
-// Categorization failures
-type CategorizationError struct {
-    Transaction string
-    Strategy    string
-    Err         error
-}
-
-func (e *CategorizationError) Error() string {
-    return fmt.Sprintf("categorization failed for %s using %s: %v",
-        e.Transaction, e.Strategy, e.Err)
-}
-
-func (e *CategorizationError) Unwrap() error {
-    return e.Err
-}
 ```
 
 ### Error Handling Patterns
 
 **Pattern 1: Unrecoverable Errors (Return)**
 ```go
-if err := xml.Unmarshal(data, &document); err != nil {
+if err := json.Unmarshal(data, &document); err != nil {
     return nil, &parsererror.ParseError{
-        Parser: "CAMT",
+        Parser: "Example",
         Field:  "document",
         Err:    err,
     }
