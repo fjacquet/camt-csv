@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Revolut account exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and
-  the command ends with status 1. Rows of one day in a folder may come in another order.
+  the command ends with status 1; a row with an unreadable fee, written with no fee before, is one. Rows of one day in a folder may come in another order.
   French kinds and products that were left in French are written in English (`CARD_REFUND`, `DEPOSIT`), also in the name
   of the account's CSV; a type written `Card Payment` is `CARD_PAYMENT`.
 - Viseca exports are read by go-bankfiles. A row that cannot be read is named by its line and reason, listed under

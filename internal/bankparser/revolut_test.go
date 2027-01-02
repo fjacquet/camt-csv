@@ -8,6 +8,7 @@ import (
 
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
+	"fjacquet/camt-csv/internal/parser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -65,6 +66,16 @@ func TestRevolutFeeIsInTheAmount(t *testing.T) {
 		assert.Equal(t, want, txs[i].Amount.String())
 		assert.True(t, txs[i].Fees.IsZero(), "reporting the fee twice double-counts it")
 	}
+}
+
+// Never a guess: a row is not written without the fee that cannot be read.
+func TestRevolutUnreadableFeeRejectsTheRow(t *testing.T) {
+	parsed, err := New(logging.NewMockLogger(), "revolut", Revolut).Parse(context.Background(),
+		strings.NewReader(revolutHeader+revolutRow("CARD_PAYMENT", "Current", "a", "-3.00", "?")))
+	require.NoError(t, err)
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
 }
 
 func TestRevolutRowsLeftOut(t *testing.T) {
