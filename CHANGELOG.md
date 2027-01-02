@@ -134,6 +134,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A row with more cells than the header, or with a bad quote, no longer fails the whole file.
 - `--from debit` on a file without the columns of the export is an error, where it gave no rows.
 
+#### PDF
+
+- A Viseca row whose exchange rate, fee or original amount cannot be read is rejected; before, it was written without it.
+
 ## [4.8.0] - 2027-01-02
 
 ### Changed

@@ -94,3 +94,14 @@ func TestZeroPDFRowIsLeftOut(t *testing.T) {
 	require.NoError(t, err)
 	assert.Len(t, parsed.Transactions, 1)
 }
+
+func TestUnreadableRateOrOriginalAmountRejectsTheRow(t *testing.T) {
+	parsed, err := parsePDFText(t, visecaPage+
+		"04.03.26 05.03.26 SHOP IE                  EUR    100,00                    101.85\n"+
+		"04.03.26 05.03.26 SHOP IE                  EUR     90.00                     91.65\n"+
+		"                  Taux de conversion inconnu\n")
+
+	require.NoError(t, err)
+	assert.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "amount"}, {Line: 4, Reason: "amount"}}, parsed.Rejected)
+}
