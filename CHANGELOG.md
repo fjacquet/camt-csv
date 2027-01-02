@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A file above 10 MB or 5,000 rows is refused.
 - Rows that are deliberately not written are counted in the log, by reason.
 
+#### Crédit Agricole
+
+- An operation whose credit is written with a minus sign is rejected, and the others are written; before, it was
+  written as money in, without its sign.
+
 #### CAMT.053
 
 - An entry is rejected when its amount, currency, direction or a date of it cannot be read: an amount that is not

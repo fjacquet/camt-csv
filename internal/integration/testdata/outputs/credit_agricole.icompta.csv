@@ -12,7 +12,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 18.12.2026;Crédit Agricole;-2.50;Frais - Cotisation carte 000000XXXXX0000 - Fourniture d'une carte;cleared;Out Bank;-2.50;0.00;0.00;;18.12.2026;DBIT;;;;;;Crédit Agricole;;
 17.12.2026;Crédit Agricole;-12.48;Cotisation - Offre Compte Service;cleared;Out Bank;-12.48;0.00;0.00;;17.12.2026;DBIT;;;;;;Crédit Agricole;;
 16.12.2026;Crédit Agricole;0.37;Intérêts créditeurs - PS FICTIF;cleared;In Bank;0.37;0.00;0.00;;16.12.2026;CRDT;;;;;;;;
-15.12.2026;Crédit Agricole;0.11;Intérêts débiteurs;cleared;In Bank;0.11;0.00;0.00;;15.12.2026;CRDT;;;;;;;;
 15.12.2026;Remise de chèque;80.00;Remise de chèque;cleared;Uncategorized;80.00;0.00;0.00;;15.12.2026;CRDT;;;;;;;;
 14.12.2026;Retrait mur d'argent;-60.00;Retrait mur d'argent - VILLEFICTIVE 000000;cleared;Uncategorized;-60.00;0.00;0.00;;14.12.2026;DBIT;;;;;;Retrait mur d'argent;;
 13.12.2026;Assurances Chimeriques;-99.90;Prélèvement - ASSURANCES CHIMERIQUES - cotisation auto;cleared;Uncategorized;-99.90;0.00;0.00;;13.12.2026;DBIT;;;;;;Assurances Chimeriques;;

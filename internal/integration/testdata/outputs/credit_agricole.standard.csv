@@ -12,7 +12,6 @@ BOOK,19.12.2026,19.12.2026,Eaux Imaginaires,Eaux Imaginaires,,Prélèvement - EA
 BOOK,18.12.2026,18.12.2026,Crédit Agricole,Crédit Agricole,,Frais - Cotisation carte 000000XXXXX0000 - Fourniture d'une carte,,-2.50,DBIT,EUR,,0.00,0.00,,,Out Bank,,,0,0.00,90000001234,,,,,,0.00,0.00,
 BOOK,17.12.2026,17.12.2026,Crédit Agricole,Crédit Agricole,,Cotisation - Offre Compte Service,,-12.48,DBIT,EUR,,0.00,0.00,,,Out Bank,,,0,0.00,90000001234,,,,,,0.00,0.00,
 BOOK,16.12.2026,16.12.2026,Crédit Agricole,Crédit Agricole,,Intérêts créditeurs - PS FICTIF,,0.37,CRDT,EUR,,0.00,0.00,,,In Bank,,,0,0.00,90000001234,,,,,,0.00,0.00,
-BOOK,15.12.2026,15.12.2026,Crédit Agricole,Crédit Agricole,,Intérêts débiteurs,,0.11,CRDT,EUR,,0.00,0.00,,,In Bank,,,0,0.00,90000001234,,,,,,0.00,0.00,
 BOOK,15.12.2026,15.12.2026,Remise de chèque,Remise de chèque,,Remise de chèque,,80.00,CRDT,EUR,,0.00,0.00,,,Uncategorized,,,0,0.00,90000001234,,,,,,0.00,0.00,
 BOOK,14.12.2026,14.12.2026,Retrait mur d'argent,Retrait mur d'argent,,Retrait mur d'argent - VILLEFICTIVE 000000,,-60.00,DBIT,EUR,,0.00,0.00,,,Uncategorized,,,0,0.00,90000001234,,,,,,0.00,0.00,
 BOOK,13.12.2026,13.12.2026,Assurances Chimeriques,Assurances Chimeriques,,Prélèvement - ASSURANCES CHIMERIQUES - cotisation auto,,-99.90,DBIT,EUR,,0.00,0.00,,,Uncategorized,,,0,0.00,90000001234,,,,,,0.00,0.00,

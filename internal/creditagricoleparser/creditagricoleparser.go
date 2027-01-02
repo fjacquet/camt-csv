@@ -62,18 +62,22 @@ type account struct {
 // Parse reads the workbook and returns the categorized transactions of all its
 // accounts. The balance that each account had before them is logged: the file
 // gives the last one only, and whoever opens the account elsewhere needs it.
-func Parse(ctx context.Context, r io.Reader, logger logging.Logger, categorizer models.TransactionCategorizer) ([]models.Transaction, error) {
+//
+// A credit written with a minus sign says two opposite things: its row is
+// rejected.
+func Parse(ctx context.Context, r io.Reader, logger logging.Logger, categorizer models.TransactionCategorizer) (parser.Parsed, error) {
 	rows, err := xlsx.Rows(r)
 	if err != nil {
-		return nil, err
+		return parser.Parsed{}, err
 	}
 	if !recognized(rows) {
-		return nil, parser.ErrFormatNotRecognized
+		return parser.Parsed{}, parser.ErrFormatNotRecognized
 	}
 
 	var transactions []models.Transaction
+	var rejected []parser.Rejection
 	var accounts []*account
-	for _, row := range rows {
+	for i, row := range rows {
 		row = append(slices.Clone(row), make([]string, len(header))...)
 		first := oneLine(row[0])
 		if m := accountNumber.FindStringSubmatch(first); m != nil {
@@ -87,12 +91,14 @@ func Parse(ctx context.Context, r io.Reader, logger logging.Logger, categorizer 
 		switch {
 		case strings.HasPrefix(oneLine(row[1]), "Solde au "):
 			if current.balance, err = euros(row[2]); err != nil {
-				return nil, err
+				return parser.Parsed{}, err
 			}
+		case day.MatchString(first) && row[2] == "" && negative(row[3]):
+			rejected = append(rejected, parser.Rejection{Line: i + 1, Reason: "amount"})
 		case day.MatchString(first):
 			tx, err := operation(current.number, first, row)
 			if err != nil {
-				return nil, err
+				return parser.Parsed{}, err
 			}
 			current.moved = current.moved.Add(tx.Amount)
 			current.count++
@@ -106,7 +112,11 @@ func Parse(ctx context.Context, r io.Reader, logger logging.Logger, categorizer 
 			logging.Field{Key: "opening_balance", Value: a.balance.Sub(a.moved).StringFixed(2)},
 			logging.Field{Key: "closing_balance", Value: a.balance.StringFixed(2)})
 	}
-	return common.ProcessTransactionsWithCategorizationStats(ctx, transactions, logger, categorizer, bank)
+	transactions, err = common.ProcessTransactionsWithCategorizationStats(ctx, transactions, logger, categorizer, bank)
+	if err != nil {
+		return parser.Parsed{}, err
+	}
+	return parser.Parsed{Transactions: transactions, Rejected: rejected}, nil
 }
 
 func operation(number, date string, row []string) (models.Transaction, error) {
@@ -135,6 +145,11 @@ func operation(number, date string, row []string) (models.Transaction, error) {
 		return b.WithAmount(amount.Abs().Neg(), currency).AsDebit().WithPayee(party, "").Build()
 	}
 	return b.WithAmount(amount, currency).AsCredit().WithPayer(party, "").Build()
+}
+
+func negative(text string) bool {
+	amount, err := euros(text)
+	return err == nil && amount.IsNegative()
 }
 
 // euros reads "1 234,56 €" as well as the plain "1234.56" of a number.

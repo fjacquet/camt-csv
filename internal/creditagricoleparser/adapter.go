@@ -22,7 +22,7 @@ func NewAdapter(logger logging.Logger) *Adapter {
 
 // Parse reads the workbook and returns its transactions.
 func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
-	return parser.Transactions(Parse(ctx, r, a.GetLogger(), a.GetCategorizer()))
+	return Parse(ctx, r, a.GetLogger(), a.GetCategorizer())
 }
 
 // ValidateFormat checks if a file is an XLSX export of Crédit Agricole.

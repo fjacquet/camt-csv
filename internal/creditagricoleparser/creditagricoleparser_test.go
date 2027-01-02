@@ -34,9 +34,10 @@ var download = [][]string{
 func TestParse(t *testing.T) {
 	logger := logging.NewMockLogger()
 
-	got, err := Parse(context.Background(), bytes.NewReader(xlsxtest.Workbook(t, false, download...)), logger, nil)
+	parsed, err := Parse(context.Background(), bytes.NewReader(xlsxtest.Workbook(t, false, download...)), logger, nil)
 
 	require.NoError(t, err)
+	got := parsed.Transactions
 	require.Len(t, got, 3)
 	assert.Equal(t, "33.00", got[0].Amount.StringFixed(2))
 	assert.Equal(t, "Virement reçu", got[0].PartyName)
