@@ -95,3 +95,10 @@ func TestInvestRejectsTradeWithoutQuantity(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}, {Line: 3, Reason: "quantity"}}, parsed.Rejected)
 }
+
+func TestInvestRejectsAnotherCurrency(t *testing.T) {
+	parsed := readInvest(t, "2031-02-09T10:00:00Z,XAAA,DIVIDEND,,,$2,EUR,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "currency"}}, parsed.Rejected)
+}

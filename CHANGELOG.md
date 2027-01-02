@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Revolut Invest: a negative trade, dividend or top-up is rejected; before, it was written the other way round.
 - Revolut Invest: a trade without a quantity, or with an unreadable one, is rejected; before, it was written without
   shares, or dropped with a warning.
+- Revolut Invest: an amount in another currency than that of its row is rejected; before, it was written in the
+  currency of the row.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,

@@ -9,7 +9,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 07.06.2026;Revolut Investment;-0.50;CUSTODY FEE transaction for ;cleared;Uncategorized;-0.50;0.00;0.00;CUSTODY FEE;07.06.2026;DBIT;;;;;;Revolut Investment;*;
 07.06.2026;Revolut Investment;-0.60;Custody fee for ;cleared;Uncategorized;-0.60;0.00;0.00;CUSTODY_FEE;07.06.2026;DBIT;;;;;0.60;Revolut Investment;*;
 08.06.2026;Revolut Investment - GAMMA;-30.00;Buy 3 shares of GAMMA;cleared;Uncategorized;-30.00;10.00;0.00;BUY - MARKET;08.06.2026;DBIT;;GAMMA;GAMMA;3;;Revolut Investment - GAMMA;*;
-08.06.2026;Revolut Investment - GAMMA;5.00;Dividend from GAMMA;cleared;Uncategorized;5.00;0.00;0.00;DIVIDEND;08.06.2026;CRDT;;GAMMA;GAMMA;;;;*;
 09.06.2026;Revolut Investment;-100.00;CASH WITHDRAWAL transaction for ;cleared;Uncategorized;-100.00;0.00;0.00;CASH WITHDRAWAL;09.06.2026;DBIT;;;;;;Revolut Investment;*;
 15.06.2026;Revolut Investment - EPSILON;-10.00;Buy 2 shares of EPSILON;cleared;Uncategorized;-10.00;5.00;0.00;BUY - MARKET;15.06.2026;DBIT;;EPSILON;EPSILON;2;;Revolut Investment - EPSILON;*;
 16.06.2026;Revolut Investment - EPSILON;0.75;Dividend from EPSILON;cleared;Uncategorized;0.75;0.00;0.00;DIVIDEND;16.06.2026;CRDT;;EPSILON;EPSILON;;;;*;
