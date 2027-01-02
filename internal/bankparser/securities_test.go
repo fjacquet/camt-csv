@@ -188,3 +188,10 @@ func TestSelmaDutiesGoEachToTheirTrade(t *testing.T) {
 	assert.Equal(t, "-0.06", parsed.Transactions[0].Fees.String())
 	assert.Equal(t, "-0.11", parsed.Transactions[1].Fees.String())
 }
+
+func TestSelmaRejectsUnreadableShares(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "2031-11-01,trade,98,XX0000000009,-5,CHF,several\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}}, parsed.Rejected)
+}
