@@ -47,7 +47,7 @@ What stays here: the categorizer, the formatters, iCompta, the AI and the batch.
 | PDF | no total checked | unproven, or a total that disagrees: warned, in the manifest, status 1 |
 | Reka | a balance that does not follow: file refused | rows written, gap reported |
 | Viseca PDF | recognised by a card name | by the heading of its table |
-| PDF of another bank | amount taken from the date | last number with two decimals after the date |
+| PDF of another bank | amount taken from the date | the only amount after the date; rejected when it is not clear which number it is |
 | PDF of another bank | payee and description with date and amount; money in has no name | without them; named |
 | PDF of another bank | the second of two equal payments dropped; rows sorted by date | both kept, in the order of the document |
 | PDF of another bank | always CHF; direction from words | the currency printed; a minus sign means money out |

@@ -146,10 +146,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   above 10 MB, 50 pages or 5,000 rows are refused with what to do.
 - A Reka balance that does not follow no longer refuses the file: the rows are written and the gap is reported.
 - A Viseca statement is recognised by the heading of its table, no longer by a card name alone.
-- Statements of other banks, whose reading changes in most rows: the amount is the last number with two decimals after
-  the date, no longer taken from the date; payee and description hold no date or amount; money in is named after who
-  paid; an amount is never guessed: a row where it is not clear which number is the amount is rejected; two equal payments on one day are both kept; rows keep the order of the document; the currency is the one
-  printed, not always CHF; a minus sign means money out; a row with no amount or an impossible date is rejected; a document with no payment is an error. A learnt mapping may now match, or no longer match.
+- Statements of other banks, whose reading changes in most rows:
+  - The amount is no longer taken from the date, and is never guessed: a row where it is not clear which number is the
+    amount is rejected, and so is a row with no amount or an impossible date.
+  - Payee and description hold no date or amount; money in is named after who paid. A learnt mapping may now match, or no
+    longer match.
+  - Two equal payments on one day are both kept, and rows keep the order of the document.
+  - The currency is the one printed, not always CHF; a minus sign means money out.
+  - A document with no payment is an error.
 - A Viseca row whose exchange rate, fee or original amount cannot be read is rejected; before, it was written without it.
 - A Viseca statement is in the currency that it prints; before, always CHF. One that prints none has its rows rejected.
 - The direction of every Reka row, the first one included, is that of its column; before, it came from the balance, and
