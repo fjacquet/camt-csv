@@ -182,6 +182,23 @@ func TestKeywordStrategy_Categorize(t *testing.T) {
 			expectedError:    false,
 		},
 		{
+			name: "a sign in a keyword reads as a space",
+			transaction: Transaction{
+				PartyName: "B B Modele",
+				IsDebtor:  true,
+				Info:      "Dinner",
+			},
+			categories: []models.CategoryConfig{
+				{
+					Name:     "Restaurants",
+					Keywords: []string{"b&b"},
+				},
+			},
+			expectedCategory: "Restaurants",
+			expectedFound:    true,
+			expectedError:    false,
+		},
+		{
 			name: "no match with empty categories",
 			transaction: Transaction{
 				PartyName: "Random Store",

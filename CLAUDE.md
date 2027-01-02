@@ -31,8 +31,8 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 The readers of bank files and the cleaning and filing of payees move to [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
 in `/Users/fjacquet/Projects/go-bankfiles`, shared with talent in `/Users/fjacquet/Projects/talent`; its design is in `docs/superpowers/specs/` there.
 PDF text will come from go-pdf, in `/Users/fjacquet/Projects/go-pdf`. What has moved is no longer changed here.
-The cleaning and the filing of payees have moved: the categorizer uses its package `payee` for families and words, and so does
-the reader of Crédit Agricole for names. A fault there is fixed in go-bankfiles, with a test.
+The filing of payees has moved: the categorizer uses its package `payee` for families and words. The cleaning of names has
+moved for the categorizer and the reader of Crédit Agricole only. A fault there is fixed in go-bankfiles, with a test.
 The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here.
 The readers have not moved yet. Until then, a fault fixed in a reader here is looked for in talent too, and the other way round.
 iCompta, output formats, AI and batch stay here.
