@@ -209,3 +209,17 @@ func TestSelmaRejectsNoISIN(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "row"}}, parsed.Rejected)
 }
+
+func TestSelmaRejectsUnreadableDate(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "01.11.2031,trade,101,XX0000000009,-5,CHF,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "date"}}, parsed.Rejected)
+}
+
+func TestSelmaRejectsUnreadableAmount(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "2031-11-04,trade,102,XX0000000009,some,CHF,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
+}
