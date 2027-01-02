@@ -10,13 +10,13 @@ This document provides formal specifications for all APIs, interfaces, and contr
 
 ```go
 type Parser interface {
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
+    Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 }
 ```
 
 #### Parse Method Specification
 
-**Signature**: `Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)`
+**Signature**: `Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)`
 
 **Purpose**: Extract financial transactions from a source reader
 
@@ -28,20 +28,16 @@ type Parser interface {
 
 **Postconditions**:
 
-- Returns slice of valid `Transaction` objects on success
-- Returns empty slice (not nil) if no transactions found
-- Returns error if data format is invalid or I/O error occurs
+- `Transactions` holds valid `Transaction` objects on success
+- `Rejected` holds the line and reason of each row that could not be read
+- Returns an error, and no transaction, if the file cannot be read
 - All returned transactions MUST have valid `Date`, `Amount`, and `Currency` fields
 
 **Error Conditions**:
 
-```go
-// Invalid format
-InvalidFormatError{Reason: string}
-
-// Parse error with context
-ParseError{Line: int, Reason: string}
-```
+- An error means that the whole file failed
+- `parser.ErrFormatNotRecognized` when the file is not of a format that is read
+- A row that cannot be read is not an error: it is in `Rejected`
 
 **Implementation Requirements**:
 
@@ -158,16 +154,18 @@ type OutputFormatter interface {
 ### Parser Interfaces
 
 ```go
+// Parsed is what a file holds: its transactions, and the rows that could not be read.
+type Parsed struct {
+    Transactions []models.Transaction
+    Rejected     []Rejection // Line and Reason, never the content of the row
+}
+
 type Parser interface {
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
+    Parse(ctx context.Context, r io.Reader) (Parsed, error) // an error never comes with transactions
 }
 
 type Validator interface {
     ValidateFormat(filePath string) (bool, error)
-}
-
-type CSVConverter interface {
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
 }
 
 type LoggerConfigurable interface {
@@ -178,17 +176,11 @@ type CategorizerConfigurable interface {
     SetCategorizer(categorizer models.TransactionCategorizer)
 }
 
-type BatchConverter interface {
-    BatchConvert(ctx context.Context, inputDir, outputDir string) (int, error)
-}
-
 type FullParser interface {
     Parser
     Validator
-    CSVConverter
     LoggerConfigurable
     CategorizerConfigurable
-    BatchConverter
 }
 ```
 

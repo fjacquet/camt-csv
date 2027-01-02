@@ -77,9 +77,9 @@ func NewContainer(cfg *config.Config) (*Container, error) {
     }
 
     parsers := make(map[parser.ParserType]parser.FullParser)
-    parsers[parser.CAMT] = camtparser.NewParser(logger)
-    parsers[parser.PDF] = pdfparser.NewParser(logger)
-    // ... other parsers
+    parsers[CAMT] = bankparser.NewCAMT(logger)
+    parsers[PDF] = pdfparser.NewAdapter(logger, nil)
+    // ... other parsers, each given the categorizer with SetCategorizer
     
     return &Container{
         Logger:      logger,
@@ -104,16 +104,18 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 Parsers implement segregated interfaces based on their capabilities:
 
 ```go
+// Parsed is what a file holds: its transactions, and the rows that could not be read.
+type Parsed struct {
+    Transactions []models.Transaction
+    Rejected     []Rejection // Line and Reason, never the content of the row
+}
+
 type Parser interface {
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
+    Parse(ctx context.Context, r io.Reader) (Parsed, error) // an error never comes with transactions
 }
 
 type Validator interface {
     ValidateFormat(filePath string) (bool, error)
-}
-
-type CSVConverter interface {
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
 }
 
 type LoggerConfigurable interface {
@@ -124,17 +126,11 @@ type CategorizerConfigurable interface {
     SetCategorizer(categorizer models.TransactionCategorizer)
 }
 
-type BatchConverter interface {
-    BatchConvert(ctx context.Context, inputDir, outputDir string) (int, error)
-}
-
 type FullParser interface {
     Parser
     Validator
-    CSVConverter
     LoggerConfigurable
     CategorizerConfigurable
-    BatchConverter
 }
 ```
 
@@ -150,7 +146,8 @@ All parsers embed `BaseParser` to eliminate code duplication:
 
 ```go
 type BaseParser struct {
-    logger logging.Logger
+    logger      logging.Logger
+    categorizer models.TransactionCategorizer
 }
 
 func (b *BaseParser) SetLogger(logger logging.Logger) {
@@ -160,7 +157,7 @@ func (b *BaseParser) SetLogger(logger logging.Logger) {
 
 **Benefits:**
 - Consistent behavior across parsers
-- Shared functionality (logging)
+- Shared functionality (logger and categorizer)
 - Reduced code duplication
 - Easier maintenance
 
@@ -168,39 +165,43 @@ func (b *BaseParser) SetLogger(logger logging.Logger) {
 
 ### Parser Layer
 
+CSV and CAMT.053 files are read by the library [go-bankfiles](https://github.com/fjacquet/go-bankfiles), package
+`statement`. camt-csv only chooses what to write
+([ADR-023](adr/ADR-023-readers-from-go-bankfiles.md)).
+
 **Structure:**
 ```
 internal/
 ├── parser/
-│   ├── parser.go          # Interface definitions
-│   └── base.go           # BaseParser implementation
-├── camtparser/           # CAMT.053 XML parser
-├── pdfparser/           # PDF statement parser
-├── revolutparser/       # Revolut CSV parser (English + French locales)
-├── revolutcryptoparser/ # Revolut Crypto account parser (French locale)
-├── revolutinvestmentparser/ # Revolut investment parser
-├── selmaparser/         # Selma investment parser
-└── debitparser/         # Generic debit CSV parser
+│   ├── parser.go          # Interfaces, Parsed, Rejection
+│   └── base.go            # BaseParser: logger and categorizer
+├── bankparser/            # Formats read by go-bankfiles
+│   ├── adapter.go         # Adapter and Converter
+│   ├── transaction.go     # Viseca, Revolut, Visa Debit
+│   ├── camt.go            # CAMT.053
+│   ├── securities.go      # Selma
+│   ├── invest.go          # Revolut Invest
+│   └── crypto.go          # Revolut Crypto
+├── pdfparser/             # PDF statements
+├── creditagricoleparser/  # Crédit Agricole XLSX
+└── lendosphereparser/     # Lendosphere XLSX
 ```
 
-**Parser Implementation Pattern:**
-```go
-type MyParser struct {
-    parser.BaseParser
-    // parser-specific fields
-}
+**The way of a file:**
 
-func NewMyParser(logger logging.Logger) *MyParser {
-    return &MyParser{
-        BaseParser: parser.NewBaseParser(logger),
-    }
-}
-
-func (p *MyParser) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
-    p.GetLogger().Info("Starting parse operation")
-    // implementation
-}
+```mermaid
+flowchart LR
+    file[bank file] --> lib[statement.Parse]
+    lib -->|rows| conv[Converter]
+    conv -->|transactions| cat[categorizer]
+    cat --> parsed[parser.Parsed]
+    lib -->|rejected rows| parsed
 ```
+
+`Adapter.Parse` gives each row to the `Converter` of its format, puts the transactions back in the order of the file,
+categorizes them, and passes on the rejected rows with their line and reason. A converter that leaves a row out says
+why, and the log counts these rows. PDF, Crédit Agricole and Lendosphere are still read here, and reject no row one by
+one.
 
 ### Categorization Layer
 
@@ -760,12 +761,8 @@ csvFile.SetDelimiter(formatter.Delimiter())
 
 ### Adding New Parsers
 
-1. Create package: `internal/<format>parser/`
-2. Embed BaseParser: `parser.BaseParser`
-3. Implement interfaces: `parser.Parser` (minimum) with `context.Context` parameter
-4. Use dependency injection: Accept logger in constructor
-5. Follow error handling patterns: Use custom error types
-6. Add comprehensive tests: Mock dependencies
+A reader belongs to go-bankfiles; camt-csv adds a `Converter` for it. See
+[Adding New Parsers](developer-guide.md#adding-new-parsers).
 
 ### Adding New Categorization Strategies
 

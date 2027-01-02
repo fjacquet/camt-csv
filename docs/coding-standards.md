@@ -88,15 +88,13 @@
   * `cmd` package should handle flag parsing and command execution.
   * Core logic should reside in `internal` or `pkg` packages.
 * **Parser Architecture**: Follow the standardized parser architecture:
-  - **Segregated Interfaces**: Use `Parser`, `Validator`, `CSVConverter`, `LoggerConfigurable` interfaces
+  - **Segregated Interfaces**: Use `Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable` interfaces
   - **BaseParser Embedding**: All parsers should embed `parser.BaseParser` for common functionality
   - **Constructor Pattern**: Accept logger through constructor: `NewMyParser(logger logging.Logger)`
   - **Interface Implementation**: Implement only the interfaces your parser needs
   - **Context Convention**: All parser methods MUST take `context.Context` as first parameter for cancellation support
     ```go
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
-    BatchConvert(ctx context.Context, inputDir, outputDir string) (int, error)
+    Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
     ```
 * **Constants Usage**: Use constants from `internal/models/constants.go` instead of magic strings:
   ```go

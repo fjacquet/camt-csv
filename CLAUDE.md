@@ -31,23 +31,23 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 The readers of bank files and the cleaning and filing of payees move to [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
 in `/Users/fjacquet/Projects/go-bankfiles`, shared with talent in `/Users/fjacquet/Projects/talent`; its design is in `docs/superpowers/specs/` there.
 PDF text will come from go-pdf, in `/Users/fjacquet/Projects/go-pdf`. What has moved is no longer changed here.
+The readers of CAMT.053 and of the CSV exports have moved (ADR-023): `internal/bankparser` only chooses what to write, and
+a fault of reading is fixed in go-bankfiles, with a test.
 The filing of payees has moved: the categorizer uses its package `payee` for families and words. The cleaning of names has
-moved for the categorizer and the reader of Crédit Agricole only. A fault there is fixed in go-bankfiles, with a test.
-The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here.
-The readers have not moved yet. Until then, a fault fixed in a reader here is looked for in talent too, and the other way round.
-iCompta, output formats, AI and batch stay here.
+moved for the categorizer and the reader of Crédit Agricole only. The PDF reader still cleans names here until it moves.
+The readers of PDF, Crédit Agricole and Lendosphere have not moved yet: a fault there is fixed here, and looked for in
+talent too. iCompta, output formats, AI and batch stay here.
 
 ## Architecture Overview
 
-This is a Go CLI tool that converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Selma CSV, Crédit Agricole and Lendosphere XLSX) into standardized CSV with AI-powered categorization.
+This is a Go CLI tool that converts financial statement formats (CAMT.053 XML, PDF, Revolut, Selma, Viseca and Visa Debit CSV, Crédit Agricole and Lendosphere XLSX) into standardized CSV with AI-powered categorization.
 
 ### CAMT File Format (ISO 20022)
 
-The camt parser handles **CAMT.053** (Bank to Customer Statement) files:
+go-bankfiles reads **CAMT.053** (Bank to Customer Statement) files:
 
-- Namespace: `urn:iso:std:iso:20022:tech:xsd:camt.053.001.02`
-- Standard: ISO 20022
-- Structure defined in: `internal/models/iso20022.go`
+- Standard: ISO 20022, versions 001.02 to 001.08, matched by local names
+- Structure defined in: `statement/camt.go` of go-bankfiles
 
 **Supported CAMT Types:**
 
@@ -55,7 +55,7 @@ The camt parser handles **CAMT.053** (Bank to Customer Statement) files:
 graph TD
     A["<b>CAMT Types</b>"]
     B["<b>CAMT.052</b><br/>Bank to Customer Account Report<br/>❌ No"]
-    C["<b>CAMT.053</b><br/>Bank to Customer Statement<br/>✓ Yes v001.02"]
+    C["<b>CAMT.053</b><br/>Bank to Customer Statement<br/>✓ Yes v001.02 to 001.08"]
     D["<b>CAMT.054</b><br/>Bank to Customer Debit/Credit Notification<br/>❌ No"]
     A --> B
     A --> C
@@ -64,25 +64,26 @@ graph TD
 
 **Known Limitations:**
 
-- Only version 001.02 tested (newer versions may have additional fields)
-- No strict namespace validation (will attempt to parse any XML with matching structure)
 - Swiss bank-specific extensions may not be fully supported
+- A file with a document type declaration, above 10 MB or 5,000 entries is refused
 
 ### Key Design Patterns
 
 **Segregated Parser Interfaces** (`internal/parser/parser.go`):
 
 ```go
+// Parsed is what a file holds: its transactions, and the rows that could not be read.
+type Parsed struct {
+    Transactions []models.Transaction
+    Rejected     []Rejection // Line and Reason, never the content of the row
+}
+
 type Parser interface {
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
+    Parse(ctx context.Context, r io.Reader) (Parsed, error) // an error never comes with transactions
 }
 
 type Validator interface {
     ValidateFormat(filePath string) (bool, error)
-}
-
-type CSVConverter interface {
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
 }
 
 type LoggerConfigurable interface {
@@ -93,17 +94,13 @@ type CategorizerConfigurable interface {
     SetCategorizer(categorizer models.TransactionCategorizer)
 }
 
-// FullParser combines all capabilities
 type FullParser interface {
     Parser
     Validator
-    CSVConverter
     LoggerConfigurable
     CategorizerConfigurable
 }
 ```
-
-The CAMT.053 XML shape is described in two places on purpose: `internal/models/iso20022.go` models only what format *validation* needs (root element, statement count), while `internal/camtparser/camt053_schema.go` models what *extraction* needs. Keep them separate — merging them would let a validation tweak change parsing output.
 
 Directory processing is **not** a parser concern: `batch.BatchProcessor` (`internal/batch/processor.go`) composes a `FullParser` with an `OutputFormatter`, groups every file's transactions by account, and writes one date-sorted CSV per account plus a single run report (`batch.AccountOutputPathFor` names the CSVs, e.g. `releves.csv` → `releves_54293249.csv`; `batch.ManifestPathFor` names the report, `releves.manifest.json`). Accounts come from the statement itself where the format carries one — CAMT.053's `<Stmt><Acct>`, landing on `Transaction.IBAN` — from Revolut's Product and Currency columns (`Transaction.AccountKey`: `revolut-chf`, `revolut-eur`, `revolut-chf-savings`), and from the file name (`common.AccountKeyFromFilename`) only for formats that carry neither (PDF, Selma). Content wins over the name: a renamed or hand-edited file must not send rows to the wrong account. Both normalize to the same key, the trailing digit run (`CH1700767000K54293249` → `54293249`, `common.AccountKeyFromIBAN`), so one account never splits across two CSVs because of how a file was named. Attribution is per transaction, so one document covering several statements splits correctly. Rows with neither source go to `releves_unknown.csv`, and a merge of several such files is warned about. `cmd/convert.convertDirectory` is the single CLI entry point to it.
 
@@ -139,9 +136,10 @@ CLI usage: `camt-csv convert -i <input> -o <output> --format standard|icompta|ju
 
 - `cmd/` - Cobra CLI commands (`convert` — detects the format, or pin one with `--from`; `categorize`)
 - `internal/` - Core application logic:
-  - `*parser/` packages - Format-specific parsers with `adapter.go` implementing the interface
+  - `bankparser/` - The formats read by go-bankfiles: one `Adapter`, one `Converter` per format
+  - `pdfparser/`, `creditagricoleparser/`, `lendosphereparser/` - Readers that have not moved yet
   - `categorizer/` - Transaction categorization with AI integration
-  - `models/` - Core data structures (`Transaction`, `Category`, `Parser` interface)
+  - `models/` - Core data structures (`Transaction`, `Category`)
   - `config/` - Viper-based hierarchical configuration
   - `store/` - YAML category database management
   - `common/` - Shared CSV utilities
@@ -178,15 +176,17 @@ Note: The `.env` file is auto-loaded from the current directory.
 - Use `t.TempDir()` for file system tests
 - Set `TEST_MODE=true` to disable real AI API calls
 - Use `SetTestCategoryStore()` to inject mock stores in categorizer tests
-- Each parser has `_test.go` with table-driven tests
+- Each converter and parser has `_test.go` tests, on made-up data
 
 ### Adding a New Parser
 
-1. Create package in `internal/{name}parser/`
-2. Implement core parsing in `{name}parser.go`
-3. Create adapter implementing `parser.FullParser` in `adapter.go`
-4. Register in `internal/container/container.go`
-5. Add the parser type to `detectionOrder` in `internal/container/detect.go` — this is what makes it reachable, both by auto-detection and as a `--from` value; there is no per-format CLI command to add or wire
+1. Add the reader to go-bankfiles (its `docs/architecture.md`, « Adding a format ») and update the dependency
+2. Write a `Converter` in `internal/bankparser/`
+3. Register `bankparser.New(logger, "<name>", <Converter>)` in `internal/container/container.go`
+4. Add the parser type to `detectionOrder` in `internal/container/detect.go` — this is what makes it reachable, both by auto-detection and as a `--from` value; there is no per-format CLI command to add or wire
+5. Add a made-up file to `internal/integration/testdata`
+
+See `docs/developer-guide.md`.
 
 ## Coding Principles
 

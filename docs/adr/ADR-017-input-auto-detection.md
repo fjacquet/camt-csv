@@ -61,3 +61,9 @@ camt-csv camt ./statements/ --output ./out/
 
 - Recursive folder scanning if use case emerges
 - Glob pattern support for selective folder processing (`./statements/*.xml`)
+
+## Note of 2 January 2027
+
+For the formats that go-bankfiles reads, `ValidateFormat` asks the library to name the format from the first 4 KiB of
+the file ([ADR-023](ADR-023-readers-from-go-bankfiles.md)). For Visa Debit, the four columns of the export must also be
+there.

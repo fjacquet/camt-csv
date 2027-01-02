@@ -1,0 +1,85 @@
+# ADR-023: The Readers of CSV and XML Come from go-bankfiles
+
+## Status
+
+Accepted — 2027-01-02. Extends ADR-001 (Parser Interface Standardization), supersedes the package of ADR-005.
+
+## Context
+
+camt-csv and [talent](https://github.com/fjacquet/talent) read the same bank files, each with readers of its own. A
+fault found by one program stayed in the other, and the two did not apply the same rules. The readers of camt-csv also
+skipped rows, or wrote a guessed value, without a word.
+
+## Decision
+
+[go-bankfiles](https://github.com/fjacquet/go-bankfiles) reads the files and camt-csv chooses what to write. Its
+package `statement` replaces the seven readers of CAMT.053, Viseca, Revolut, Selma, Revolut Invest, Revolut Crypto and
+Visa Debit.
+
+- `internal/bankparser` holds one `Adapter`, which implements `parser.FullParser`, and one `Converter` per format, which
+  turns a row of the library into transactions. Visa Debit is a CSV read through a column mapping.
+- `Parse` returns `parser.Parsed`: the transactions, and the rows that could not be read.
+- A rejected row is named by its line and reason, never by its content. The CSV holds the other rows and the command
+  ends with status 1. A folder lists them under `rejected` in its manifest; with no transaction at all it ends with
+  status 2.
+- A row that is deliberately not written is counted in the log, by reason: `card settlement` (Viseca), `not completed`
+  (Revolut), `staking` (crypto), `no date` (CAMT.053) and `amount zero`.
+- A fault of reading, naming or filing is fixed in the library, with a test.
+
+What stays here, for now: the readers of PDF, Crédit Agricole and Lendosphere. The categorizer, the formatters,
+iCompta, the AI and the batch stay here.
+
+## Accepted differences of output
+
+| Format | Before | Now |
+|---|---|---|
+| Every format | a row that cannot be read is skipped, guessed, or fails the file | rejected with its line and reason, status 1 |
+| Every format | any size | a file above 10 MB or 5,000 rows is refused |
+| CAMT.053 | money out with no payment method names the debtor | names the creditor |
+| CAMT.053 | `PartyIBAN` may be the customer's own | that of the other party, or empty |
+| CAMT.053 | an entry without status has none (`cleared` in iCompta) | `PDNG` (`pending`) |
+| CAMT.053 | status and party of version 001.08 not read | read |
+| CAMT.053 | a date with a time or zone, or a value date only: entry skipped | written |
+| CAMT.053 | a grouped entry takes the name, IBAN, message and reference of its last payment | only what all share |
+| CAMT.053 | only the last line of a message | the whole message |
+| CAMT.053 | unreadable amount, direction, date, original amount or rate, or another currency than the account | rejected |
+| CAMT.053 | a document type, or any other encoding | refused; UTF-8, ISO-8859-1 and -15, Windows-1252 and US-ASCII are read |
+| Viseca | a row without `ValutaDate` dropped | written, dated by its operation |
+| Viseca | an unreadable rate or original amount: written without it | rejected |
+| Viseca | an empty `Details`: empty description | the merchant |
+| Revolut | a pocket transfer renamed | named as in the file |
+| Revolut | products as written, some French kinds left in French | products in capitals, kinds in English |
+| Revolut | an unreadable fee: no fee; an empty description: row dropped | rejected; written |
+| Revolut | an exchange of an English export has no original amount | it has one |
+| Invest | a sale of 1,000 or more dropped, a fee read as zero | written |
+| Invest | unknown kind, negative amount, missing quantity, other currency: guessed or dropped | rejected |
+| Invest | an unreadable price: row dropped | written without price |
+| Invest | a negative custody fee: negative `Fees` | positive `Fees` |
+| Invest, Crypto | a file with a header only: error | no rows, no error |
+| Crypto | a sale is money out, without its fees | money in, with `Fees` |
+| Crypto | staking is money out | left out |
+| Crypto | unknown kind, unreadable cell, fee in another currency, reward of no coins: guessed or dropped | rejected |
+| Crypto | an amount with a no-break space: row dropped | read |
+| Selma | a duty without its trade dropped | a row of its own |
+| Selma | of several duties of a day, the last one on every trade | each with its trade, by legal rate first |
+| Selma | unknown kind, no valid ISIN, unreadable or negative shares, ragged row: guessed or dropped | rejected |
+| Selma | thousands apart or a date with a time: zero shares or row dropped | read |
+| Visa Debit | an unreadable date: date of the day | rejected |
+| Visa Debit | each row read on its own | one date format and amount writing per file |
+| Visa Debit | currency code inside the amount accepted, any encoding of a cell | rejected; the file must be UTF-8 |
+
+The [change log](../../CHANGELOG.md) says each of them in full.
+
+## Consequences
+
+- Good: a fault is fixed once, and both programs apply the same rules.
+- Good: nothing is skipped or guessed in silence.
+- Good for iCompta: `BookkeepingNumber`, by which it recognises a line, never changes.
+  `internal/integration/testdata/numbers.txt` holds those of every fixture, and `testdata/outputs` what is written.
+- Less good: a new column or a new cell format needs a release of the library, then an update here.
+- Less good: a script that expects status 0 now gets 1 for a file with a row that cannot be read.
+
+## Alternatives Considered
+
+- **Keeping the readers here**: two readers of one format drift apart.
+- **The library returns camt-csv's `Transaction`**: brings the needs of iCompta into talent.

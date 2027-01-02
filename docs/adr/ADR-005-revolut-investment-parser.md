@@ -84,3 +84,8 @@ We considered implementing automatic format detection, but decided against it be
 ## Notes
 
 This decision aligns with the project's design principles of interface-driven design, single responsibility principle, and maintainability.
+
+## Note of 2 January 2027
+
+The package `internal/revolutinvestmentparser` is gone. go-bankfiles reads the file, and `bankparser.Invest` converts
+its rows ([ADR-023](ADR-023-readers-from-go-bankfiles.md)). The `--from revolut-investment` value is unchanged.

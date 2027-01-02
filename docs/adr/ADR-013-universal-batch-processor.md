@@ -52,3 +52,9 @@ The `batch` subcommand and `--batch` flags are removed in v1.4. Folder detection
 
 ~~Recursive directory scanning (not needed for current flat-directory use case)~~
 Superseded by v1.4 folder-detection approach.
+
+## Note of 2 January 2027
+
+A file can now be read in part: its result is a success that lists its unread rows under `rejected` in the manifest
+(line and reason). The run then ends with status 1, or 2 when it produced no transaction
+([ADR-023](ADR-023-readers-from-go-bankfiles.md)).

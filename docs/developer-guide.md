@@ -52,14 +52,14 @@ camt-csv/
 │   ├── root/              # Root cobra command
 │   ├── convert/           # convert — detects the format, or pins one with --from
 │   ├── categorize/        # categorize — categorizes a single party name
-│   └── common/            # Shared flag registration and conversion helpers
 ├── internal/              # Private application code
 │   ├── models/            # Core data structures
 │   ├── parser/            # Parser interfaces and base
 │   ├── categorizer/       # Transaction categorization
 │   ├── logging/           # Logging abstraction
 │   ├── container/         # Dependency injection
-│   └── ...                # Format-specific parsers
+│   ├── bankparser/        # Formats read by go-bankfiles
+│   └── ...                # PDF and XLSX parsers, formatters, batch
 ├── database/              # Configuration YAML files
 ├── docs/                  # Documentation
 ├── samples/               # Sample input files
@@ -107,7 +107,7 @@ go tool cover -html=coverage.out
 go build -gcflags="all=-N -l" -o camt-csv-debug
 
 # Run specific tests
-go test -run TestParserName ./internal/camtparser/
+go test -run TestCAMTEntry ./internal/bankparser/
 go test -v ./internal/categorizer/ -run TestCategorizer
 
 # Benchmark tests
@@ -131,8 +131,8 @@ type Container struct {
 }
 
 // All components receive dependencies through constructors
-func NewMyParser(logger logging.Logger) *MyParser {
-    return &MyParser{
+func NewAdapter(logger logging.Logger) *Adapter {
+    return &Adapter{
         BaseParser: parser.NewBaseParser(logger),
     }
 }
@@ -159,25 +159,12 @@ func main() {
     }
     
     // Process files
-    transactions, err := parser.Parse(ctx, inputReader)
+    parsed, err := parser.Parse(ctx, inputReader)
     if err != nil {
         container.GetLogger().Error("Parse failed", logging.Field{Key: "error", Value: err})
         return
     }
-
-    // Categorize transactions
-    cat := container.GetCategorizer()
-    for i, tx := range transactions {
-        category, err := cat.Categorize(ctx, tx.GetCounterparty(), tx.IsDebit(),
-            tx.Amount.String(), tx.Date.String(), tx.Description)
-        if err != nil {
-            container.GetLogger().Warn("Categorization failed",
-                logging.Field{Key: "transaction", Value: tx.Number},
-                logging.Field{Key: "error", Value: err})
-            continue
-        }
-        transactions[i].Category = category.Name
-    }
+    // The transactions are already categorized; parsed.Rejected holds the rows that could not be read.
 }
 ```
 
@@ -186,29 +173,33 @@ func main() {
 Parsers implement only the interfaces they need:
 
 ```go
+// Parsed is what a file holds: its transactions, and the rows that could not be read.
+type Parsed struct {
+    Transactions []models.Transaction
+    Rejected     []Rejection // Line and Reason, never the content of the row
+}
+
 type Parser interface {
-    Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error)
+    Parse(ctx context.Context, r io.Reader) (Parsed, error) // an error never comes with transactions
 }
 
 type Validator interface {
     ValidateFormat(filePath string) (bool, error)
 }
 
-type CSVConverter interface {
-    ConvertToCSV(ctx context.Context, inputFile, outputFile string) error
+type LoggerConfigurable interface {
+    SetLogger(logger logging.Logger)
 }
 
-type BatchConverter interface {
-    BatchConvert(ctx context.Context, inputDir, outputDir string) (int, error)
+type CategorizerConfigurable interface {
+    SetCategorizer(categorizer models.TransactionCategorizer)
 }
 
 type FullParser interface {
     Parser
     Validator
-    CSVConverter
     LoggerConfigurable
     CategorizerConfigurable
-    BatchConverter
 }
 ```
 
@@ -218,7 +209,7 @@ All parsers embed `BaseParser` for common functionality:
 
 ```go
 type MyParser struct {
-    parser.BaseParser  // Provides logging and CSV writing
+    parser.BaseParser  // Provides the logger and the categorizer
     // parser-specific fields
 }
 ```
@@ -330,298 +321,63 @@ tx.FromCategorizedTransaction(categorized)
 
 ## Adding New Parsers
 
-### Step-by-Step Guide
+A bank file is read by [go-bankfiles](https://github.com/fjacquet/go-bankfiles), not here
+([ADR-023](adr/ADR-023-readers-from-go-bankfiles.md)). A fault of reading is fixed there too, with a test.
 
-#### 1. Create Parser Package
+### 1. Read the format in go-bankfiles
 
-```bash
-mkdir internal/myformatparser
-```
-
-#### 2. Define Parser Structure
-
-**File: `internal/myformatparser/myformatparser.go`**
-```go
-package myformatparser
-
-import (
-    "io"
-    "github.com/fjacquet/camt-csv/internal/logging"
-    "github.com/fjacquet/camt-csv/internal/models"
-    "github.com/fjacquet/camt-csv/internal/parser"
-    "github.com/fjacquet/camt-csv/internal/parsererror"
-)
-
-// MyFormatParser handles parsing of MyFormat files
-type MyFormatParser struct {
-    parser.BaseParser
-    // Add parser-specific fields here
-}
-
-// NewMyFormatParser creates a new MyFormat parser with dependency injection
-func NewMyFormatParser(logger logging.Logger) *MyFormatParser {
-    return &MyFormatParser{
-        BaseParser: parser.NewBaseParser(logger),
-    }
-}
-
-// Parse implements the parser.Parser interface
-func (p *MyFormatParser) Parse(r io.Reader) ([]models.Transaction, error) {
-    p.GetLogger().Info("Starting MyFormat parsing")
-    
-    // Read and validate input
-    data, err := io.ReadAll(r)
-    if err != nil {
-        return nil, &parsererror.ParseError{
-            Parser: "MyFormat",
-            Field:  "input",
-            Err:    err,
-        }
-    }
-    
-    // Parse the data
-    transactions, err := p.parseData(data)
-    if err != nil {
-        return nil, err
-    }
-    
-    p.GetLogger().Info("MyFormat parsing completed",
-        logging.Field{Key: "count", Value: len(transactions)})
-    
-    return transactions, nil
-}
-
-// ValidateFormat implements the parser.Validator interface (optional)
-func (p *MyFormatParser) ValidateFormat(filePath string) (bool, error) {
-    // Implement format validation logic
-    return true, nil
-}
-
-// parseData contains the core parsing logic
-func (p *MyFormatParser) parseData(data []byte) ([]models.Transaction, error) {
-    var transactions []models.Transaction
-    
-    // Implement parsing logic here
-    // Use TransactionBuilder for creating transactions:
-    
-    tx, err := models.NewTransactionBuilder().
-        WithDate("2025-01-15").
-        WithAmount(decimal.NewFromFloat(100.50), "CHF").
-        WithPayer("John Doe", "CH1234567890").
-        WithPayee("Acme Corp", "CH0987654321").
-        AsDebit().
-        Build()
-    
-    if err != nil {
-        return nil, &parsererror.ParseError{
-            Parser: "MyFormat",
-            Field:  "transaction",
-            Err:    err,
-        }
-    }
-    
-    transactions = append(transactions, tx)
-    
-    return transactions, nil
-}
-```
-
-#### 3. Create Adapter
-
-**File: `internal/myformatparser/adapter.go`**
-```go
-package myformatparser
-
-import (
-    "github.com/fjacquet/camt-csv/internal/logging"
-    "github.com/fjacquet/camt-csv/internal/parser"
-)
-
-// Adapter implements the parser interfaces for MyFormat files
-type Adapter struct {
-    parser.BaseParser
-}
-
-// NewAdapter creates a new adapter for MyFormat parser
-func NewAdapter(logger logging.Logger) *Adapter {
-    return &Adapter{
-        BaseParser: parser.NewBaseParser(logger),
-    }
-}
-
-// Parse delegates to the MyFormatParser
-func (a *Adapter) Parse(r io.Reader) ([]models.Transaction, error) {
-    parser := NewMyFormatParser(a.GetLogger())
-    return parser.Parse(r)
-}
-```
-
-#### 4. Add Comprehensive Tests
-
-**File: `internal/myformatparser/myformatparser_test.go`**
-```go
-package myformatparser
-
-import (
-    "strings"
-    "testing"
-    
-    "github.com/stretchr/testify/assert"
-    "github.com/fjacquet/camt-csv/internal/logging"
-)
-
-func TestMyFormatParser_Parse(t *testing.T) {
-    tests := []struct {
-        name        string
-        input       string
-        expected    int
-        expectError bool
-    }{
-        {
-            name:        "valid input",
-            input:       "sample,data,here",
-            expected:    1,
-            expectError: false,
-        },
-        {
-            name:        "invalid input",
-            input:       "invalid",
-            expected:    0,
-            expectError: true,
-        },
-    }
-    
-    for _, tt := range tests {
-        t.Run(tt.name, func(t *testing.T) {
-            // Create mock logger
-            logger := &MockLogger{}
-            parser := NewMyFormatParser(logger)
-            
-            // Execute
-            reader := strings.NewReader(tt.input)
-            transactions, err := parser.Parse(reader)
-            
-            // Assert
-            if tt.expectError {
-                assert.Error(t, err)
-            } else {
-                assert.NoError(t, err)
-                assert.Len(t, transactions, tt.expected)
-            }
-        })
-    }
-}
-
-// MockLogger for testing
-type MockLogger struct {
-    messages []string
-}
-
-func (m *MockLogger) Info(msg string, fields ...logging.Field) {
-    m.messages = append(m.messages, msg)
-}
-
-// Implement other Logger interface methods...
-```
-
-#### 5. Register the Parser
-
-There is no per-format CLI command to write. The CLI has exactly two
-commands, `convert` and `categorize`; `convert` reaches every parser through
-the DI container and the detection order.
-
-**File: `internal/container/container.go`** — parsers are wired inline in
-`NewContainer`, not through a registry function. Add the parser alongside
-the existing ones, following the same shape — construct the adapter, wire
-the shared categorizer into it with `SetCategorizer`, then add it to the
-`parsers` map:
-```go
-func NewContainer(cfg *config.Config) (*Container, error) {
-    // ...
-    parsers := make(map[ParserType]parser.FullParser)
-
-    // CAMT parser
-    camtParser := camtparser.NewAdapter(logger)
-    camtParser.SetCategorizer(cat)
-    parsers[CAMT] = camtParser
-
-    // ... existing parsers ...
-
-    // MyFormat parser
-    myFormatParser := myformatparser.NewAdapter(logger)
-    myFormatParser.SetCategorizer(cat)
-    parsers[MyFormat] = myFormatParser
-
-    // ...
-}
-```
-
-**File: `internal/container/detect.go`** — add it to `detectionOrder`:
-```go
-func detectionOrder() []ParserType {
-    return []ParserType{
-        // ... existing types
-        MyFormat,
-    }
-}
-```
-
-`detectionOrder` does double duty: it is both the sequence `convert` tries
-each parser's `ValidateFormat` in during auto-detection, and the source of
-the valid `--from <format>` values. A parser missing from it is unreachable
-by either route. Its `ValidateFormat` must be specific enough to reject other
-formats — `TestDetectParser_ValidatorsDoNotOverlap` checks every sample
-against every validator to catch overlap.
-
-#### 6. Add Sample Files
+Add the reader to its package `statement`, following « Adding a format » in its `docs/architecture.md`, and release it.
+Here, update the dependency:
 
 ```bash
-mkdir samples/myformat
-# Add sample input files for testing
+go get github.com/fjacquet/go-bankfiles@latest
 ```
 
-#### 7. Update Documentation
+A CSV that a column mapping can describe needs no new reader: see `NewDebit` in `internal/bankparser/transaction.go`.
 
-Update `README.md` and `docs/user-guide.md` to include the new parser.
+### 2. Write the converter
 
-### Parser Best Practices
-
-#### Error Handling
+In `internal/bankparser`, one function turns a row into transactions. It holds only what camt-csv chooses:
 
 ```go
-// Use custom error types with context
-if err != nil {
-    return nil, &parsererror.ParseError{
-        Parser: "MyFormat",
-        Field:  "amount",
-        Value:  rawValue,
-        Err:    err,
-    }
-}
-
-// Log warnings for recoverable issues
-if amount.IsZero() {
-    p.GetLogger().Warn("Zero amount detected, continuing",
-        logging.Field{Key: "line", Value: lineNumber})
-}
+// Converter turns one row into transactions. leftOut says why a row is
+// deliberately not written, and is "" for a row that is. An error is a fault of
+// the converter, and never quotes the row.
+type Converter func(statement.Statement, statement.Row) (txs []models.Transaction, leftOut string, err error)
 ```
 
-#### Constants Usage
+The `Adapter` does the rest: order of the file, categorization, rejected rows, count of the rows left out.
+
+### 3. Register the format
+
+There is no per-format CLI command: the CLI has `convert` and `categorize`.
+
+In `internal/container/container.go`, add a `ParserType` constant and the adapter, where `MyFormat` is the converter
+and `"myformat"` the name the library gives the format:
 
 ```go
-// Use constants instead of magic strings
-transaction.CreditDebit = models.TransactionTypeDebit
-transaction.Category = models.CategoryUncategorized
+myFormatParser := bankparser.New(logger, "myformat", bankparser.MyFormat)
+myFormatParser.SetCategorizer(cat)
+parsers[MyFormat] = myFormatParser
 ```
 
-#### Structured Logging
+In `internal/container/detect.go`, add it to `detectionOrder`. That list is both the order in which `convert` offers a
+file to each `ValidateFormat` and the source of the `--from` values: a parser missing from it is unreachable.
 
-```go
-p.GetLogger().Info("Processing transaction",
-    logging.Field{Key: "file", Value: filename},
-    logging.Field{Key: "line", Value: lineNumber},
-    logging.Field{Key: "amount", Value: amount.String()})
-```
+### 4. Test it
+
+- Unit tests of the converter in `internal/bankparser`, on made-up files.
+- A made-up file in `internal/integration/testdata` and its case in `outputs_test.go`.
+  `go test ./internal/integration/ -run TestOutputs -update` writes the expected CSV: read it before committing.
+- `testdata/numbers.txt` holds the `BookkeepingNumber` of every fixture. iCompta keeps them, so a line there never
+  changes; a new fixture adds lines by hand.
+
+### 5. Update the documentation
+
+`README.md`, `docs/user-guide.md` and `CHANGELOG.md`.
+
+PDF and XLSX are still read here (`pdfparser`, `creditagricoleparser`, `lendosphereparser`) until they move to the
+library. Their adapters embed `parser.BaseParser` and return `parser.Parsed`.
 
 ## Adding Categorization Strategies
 
@@ -779,37 +535,8 @@ func (m *MockLogger) Info(msg string, fields ...logging.Field) {
 
 ### Integration Testing
 
-```go
-func TestEndToEndConversion(t *testing.T) {
-    // Create temporary directories
-    tempDir := t.TempDir()
-    inputFile := filepath.Join(tempDir, "input.xml")
-    outputFile := filepath.Join(tempDir, "output.csv")
-    
-    // Create test input
-    testData := `<xml>test data</xml>`
-    err := os.WriteFile(inputFile, []byte(testData), 0644)
-    require.NoError(t, err)
-    
-    // Execute conversion
-    container, err := container.NewContainer(config.GetGlobalConfig())
-    require.NoError(t, err)
-    
-    parser, err := container.GetParser(factory.CAMT)
-    require.NoError(t, err)
-    
-    err = parser.ConvertToCSV(inputFile, outputFile)
-    require.NoError(t, err)
-    
-    // Verify output
-    assert.FileExists(t, outputFile)
-    
-    // Verify content
-    content, err := os.ReadFile(outputFile)
-    require.NoError(t, err)
-    assert.Contains(t, string(content), "expected,content")
-}
-```
+`internal/integration` converts made-up files of each format and compares the CSV with `testdata/outputs`.
+`TestBookkeepingNumbersNeverChange` holds the numbers iCompta knows the lines by.
 
 ### Test Coverage
 
@@ -950,11 +677,7 @@ logger.Debug("Processing entry",
 
 **Error**: `unknown parser type: myformat`
 
-**Solution**: Ensure parser is registered in factory:
-```go
-case MyFormat:
-    return myformatparser.NewAdapter(logger), nil
-```
+**Solution**: Ensure the parser is added to the `parsers` map in `internal/container/container.go`.
 
 #### 2. Dependency Injection Issues
 

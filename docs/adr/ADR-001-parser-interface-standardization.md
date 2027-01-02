@@ -112,6 +112,12 @@ func NewMyParser(logger logging.Logger) *MyParser {
 - ADR-002: Hybrid categorization approach
 - ADR-003: Functional programming adoption
 
+## Note of 2 January 2027
+
+`Parse(ctx, r)` now returns `parser.Parsed`, the transactions and the rows that could not be read; an error never comes
+with transactions. The readers of CSV and XML are one adapter over go-bankfiles
+([ADR-023](ADR-023-readers-from-go-bankfiles.md)). `CSVConverter` and `BatchConverter` above no longer exist.
+
 ## Date
 
 2024-12-19
