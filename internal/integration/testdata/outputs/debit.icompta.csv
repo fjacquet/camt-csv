@@ -1,0 +1,11 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+01.07.2026;;-12.50;Alpha Bakery;cleared;Uncategorized;-12.50;0.00;0.00;;01.07.2026;DBIT;;;;;;;*;
+01.07.2026;;-12.50;Alpha Bakery;cleared;Uncategorized;-12.50;0.00;0.00;;01.07.2026;DBIT;;;;;;;*;
+02.07.2026;;-7.00;PMT CARTEBeta Shop;cleared;Uncategorized;-7.00;0.00;0.00;;02.07.2026;DBIT;;;;;;;*;
+03.07.2026;;-3.00;PMT TWINT Gamma;cleared;Uncategorized;-3.00;0.00;0.00;;03.07.2026;DBIT;;;;;;;*;
+04.07.2026;;25.00;Delta Refund;cleared;Uncategorized;25.00;0.00;0.00;;04.07.2026;CRDT;;;;;;;*;
+05.07.2026;;-40.00;Epsilon Abroad;cleared;Uncategorized;-40.00;0.00;0.00;;05.07.2026;DBIT;;;;;;;*;
+06.07.2026;;-1234.50;Zeta Big;cleared;Uncategorized;-1234.50;0.00;0.00;;06.07.2026;DBIT;;;;;;;*;
+07.07.2026;;-1234.50;Eta Spaced;cleared;Uncategorized;-1234.50;0.00;0.00;;07.07.2026;DBIT;;;;;;;*;
+TODAY;;-6.00;Iota Unreadable Date;cleared;Uncategorized;-6.00;0.00;0.00;;TODAY;DBIT;;;;;;;*;
+10.07.2026;;-2.00;Omicron;cleared;Uncategorized;-2.00;0.00;0.00;;10.07.2026;DBIT;;;;;;;*;

@@ -1,0 +1,16 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate
+COMPLETED,05.01.2026,05.01.2026,,Selma,,cash_transfer,,5000.00,CRDT,CHF,,0.00,0.00,Income,*,Revenus Financiers,,,0,0.00,,,,,,,0.00,0.00
+COMPLETED,06.01.2026,06.01.2026,,XX0000000001,,Buy XX0000000001,,-1000.50,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000001,10,-0.75,,,,,,,0.00,0.00
+COMPLETED,07.01.2026,07.01.2026,,XX0000000002,,Buy XX0000000002,,-500.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000002,2.5,-0.45,,,,,,,0.00,0.00
+COMPLETED,07.01.2026,07.01.2026,,XX0000000002,,Buy XX0000000002,,-500.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000002,2.5,-0.45,,,,,,,0.00,0.00
+COMPLETED,09.01.2026,09.01.2026,,XX0000000003,,Sell XX0000000003,,250.00,CRDT,CHF,,0.00,0.00,Sell,*,Investissements,,XX0000000003,-1.25,0.00,,,,,,,0.00,0.00
+COMPLETED,10.01.2026,10.01.2026,,,,Buy ,,-10.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,,1,0.00,,,,,,,0.00,0.00
+COMPLETED,11.01.2026,11.01.2026,,XX0000000001,,dividend,,12.34,CRDT,CHF,,0.00,0.00,Dividend,*,Revenus Financiers,,XX0000000001,10,0.00,,,,,,,0.00,0.00
+COMPLETED,11.01.2026,11.01.2026,,XX0000000001,,withholding_tax,,-4.32,DBIT,CHF,,0.00,0.00,Tax,*,Impôts,,XX0000000001,0,0.00,,,,,,,0.00,0.00
+COMPLETED,12.01.2026,12.01.2026,,Selma,,selma_fee,,-8.90,DBIT,CHF,,0.00,0.00,Expense,*,Frais Bancaires,,,0,0.00,,,,,,,0.00,0.00
+COMPLETED,13.01.2026,13.01.2026,,NOT-AN-ISIN,,Buy NOT-AN-ISIN,,-100.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,NOT-AN-ISIN,1,0.00,,,,,,,0.00,0.00
+COMPLETED,14.01.2026,14.01.2026,,XX0000000004,,Buy XX0000000004,,-100.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000004,0,0.00,,,,,,,0.00,0.00
+COMPLETED,15.01.2026,15.01.2026,,,,mystery_kind,,-3.00,DBIT,CHF,,0.00,0.00,,*,Uncategorized,,XX0000000004,0,0.00,,,,,,,0.00,0.00
+COMPLETED,15.01.2026,15.01.2026,,,,mystery_kind,,3.00,CRDT,CHF,,0.00,0.00,,*,Uncategorized,,,0,0.00,,,,,,,0.00,0.00
+COMPLETED,16.01.2026,16.01.2026,,XX0000000005,,dividend,,7.00,CRDT,USD,,0.00,0.00,Dividend,*,Revenus Financiers,,XX0000000005,0,0.00,,,,,,,0.00,0.00
+COMPLETED,20.01.2026,20.01.2026,,Selma,,cash_transfer,,-200.00,DBIT,CHF,,0.00,0.00,Income,*,Revenus Financiers,,,0,0.00,,,,,,,0.00,0.00

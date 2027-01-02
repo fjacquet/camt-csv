@@ -1,0 +1,4 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate
+BOOK,03.08.2026,04.08.2026,Part two,,XX0000000000000000001,Part two,Part two,-30.00,DBIT,CHF,,0.00,0.00,,,Uncategorized,,,0,0.00,XX0000000000000000092,,MSG-A,GRP-001,,,0.00,0.00
+BOOK,03.08.2026,04.08.2026,Beta Two,Beta Two,XX0000000000000000002,Collected payments,Only text,50.00,CRDT,CHF,,0.00,0.00,,,Uncategorized,,,0,0.00,XX0000000000000000092,,TX-A,GRP-002,,,0.00,0.00
+BOOK,03.08.2026,04.08.2026,Delta Last,Delta Last,,ORDRE LSV +,Last order,-70.00,DBIT,CHF,,0.00,0.00,Virement,,Uncategorized,Virement,,0,0.00,XX0000000000000000092,,,GRP-003,,,0.00,0.00

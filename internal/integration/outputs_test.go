@@ -1,0 +1,183 @@
+package integration
+
+import (
+	"context"
+	"database/sql"
+	"encoding/csv"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	"fjacquet/camt-csv/internal/common"
+	"fjacquet/camt-csv/internal/config"
+	"fjacquet/camt-csv/internal/container"
+	"fjacquet/camt-csv/internal/models"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	_ "modernc.org/sqlite"
+)
+
+// These tests hold what the readers write, through detection, Parse and the
+// formatter only, so that they outlive the readers themselves. All the data in
+// testdata is made up.
+
+var update = flag.Bool("update", false, "rewrite testdata/outputs (never testdata/numbers.txt)")
+
+type outputCase struct {
+	name      string // of the expected files
+	fixture   string // in testdata
+	parser    container.ParserType
+	configure func(t *testing.T, cfg *config.Config)
+}
+
+func outputCases() []outputCase {
+	return []outputCase{
+		{name: "viseca", fixture: "viseca.csv", parser: container.Viseca},
+		{name: "viseca_payments", fixture: "viseca.csv", parser: container.Viseca,
+			configure: func(_ *testing.T, cfg *config.Config) { cfg.Parsers.Viseca.KeepPayments = true }},
+		{name: "revolut_en", fixture: "revolut_en.csv", parser: container.Revolut},
+		{name: "revolut_fr", fixture: "revolut_fr.csv", parser: container.Revolut},
+		{name: "camt053", fixture: "camt053.xml", parser: container.CAMT},
+		{name: "camt053_grouped", fixture: "camt053_grouped.xml", parser: container.CAMT},
+		{name: "selma", fixture: "selma.csv", parser: container.Selma},
+		{name: "selma_named", fixture: "selma.csv", parser: container.Selma, configure: withSecurityNames},
+		{name: "selma_fr", fixture: "selma_fr.csv", parser: container.Selma},
+		{name: "revolut_invest", fixture: "revolut_invest.csv", parser: container.RevolutInvestment},
+		{name: "revolut_crypto", fixture: "revolut_crypto.csv", parser: container.RevolutCrypto},
+		{name: "debit", fixture: "debit.csv", parser: container.Debit},
+	}
+}
+
+// withSecurityNames gives Selma an iCompta database that knows one security.
+func withSecurityNames(t *testing.T, cfg *config.Config) {
+	path := filepath.Join(t.TempDir(), "securities.cdb")
+	db, err := sql.Open("sqlite", path)
+	require.NoError(t, err)
+	defer func() { require.NoError(t, db.Close()) }()
+	_, err = db.Exec(`CREATE TABLE ICSecurity (name TEXT);
+		CREATE TABLE ICCategory (ID, name);
+		CREATE TABLE ICTransaction (ID, lastModificationDate, date, name, comment, amount, payee, investmentTransactionInfo);
+		CREATE TABLE ICTransactionSplit (ID, lastModificationDate, "transaction", amount, category, linkedSplit);
+		INSERT INTO ICSecurity VALUES ('XX0000000001-Made Up Fund')`)
+	require.NoError(t, err)
+	cfg.Parsers.Selma.ICComptaDB = path
+}
+
+// parseFixture reads a fixture as the convert command does, with AI off and no
+// learnt mappings.
+func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Transaction) {
+	t.Helper()
+	t.Setenv("TEST_MODE", "true")
+
+	// Absolute paths to files that do not exist: a relative one would be looked
+	// up in the repository's database directory and in the home directory.
+	empty := t.TempDir()
+	cfg := &config.Config{}
+	cfg.Log.Level = "error"
+	cfg.Categories.File = filepath.Join(empty, "categories.yaml")
+	cfg.Categories.CreditorsFile = filepath.Join(empty, "creditors.yaml")
+	cfg.Categories.DebtorsFile = filepath.Join(empty, "debtors.yaml")
+	if c.configure != nil {
+		c.configure(t, cfg)
+	}
+
+	app, err := container.NewContainer(cfg)
+	require.NoError(t, err)
+	t.Cleanup(app.Close)
+
+	path := filepath.Join("testdata", c.fixture)
+	p, parserType, err := app.DetectParser(path)
+	require.NoError(t, err)
+	require.Equal(t, c.parser, parserType)
+
+	f, err := os.Open(path) // #nosec G304 -- test fixture
+	require.NoError(t, err)
+	defer func() { require.NoError(t, f.Close()) }()
+
+	transactions, err := p.Parse(context.Background(), f)
+	require.NoError(t, err)
+	return app, transactions
+}
+
+func TestOutputs(t *testing.T) {
+	for _, c := range outputCases() {
+		t.Run(c.name, func(t *testing.T) {
+			app, transactions := parseFixture(t, c)
+			for _, format := range []string{"standard", "icompta"} {
+				f, err := app.GetFormatterRegistry().Get(format)
+				require.NoError(t, err)
+
+				path := filepath.Join(t.TempDir(), "out.csv")
+				require.NoError(t, common.WriteTransactionsToCSVWithFormatter(
+					transactions, path, app.GetLogger(), f, f.Delimiter()))
+				got := mask(t, readOutput(t, path), f.Delimiter())
+
+				expected := filepath.Join("testdata", "outputs", c.name+"."+format+".csv")
+				if *update {
+					require.NoError(t, os.MkdirAll(filepath.Dir(expected), 0o750))
+					require.NoError(t, os.WriteFile(expected, []byte(got), 0o600))
+				}
+				assert.Equal(t, readOutput(t, expected), got, "%s %s", c.name, format)
+			}
+		})
+	}
+}
+
+func readOutput(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path) // #nosec G304 -- test file
+	require.NoError(t, err)
+	return string(data)
+}
+
+// mask replaces what changes from one run to the next: a Number, which is a
+// random id for some readers ("*" when present, empty when absent), and today's
+// date, which the debit reader writes for a date it cannot read.
+func mask(t *testing.T, output string, delimiter rune) string {
+	t.Helper()
+	reader := csv.NewReader(strings.NewReader(output))
+	reader.Comma = delimiter
+	records, err := reader.ReadAll()
+	require.NoError(t, err)
+
+	today := time.Now().Format(models.DateFormatCSV)
+	number := slices.Index(records[0], "Number")
+	require.GreaterOrEqual(t, number, 0)
+	for _, record := range records[1:] {
+		for col := range record {
+			if record[col] == today {
+				record[col] = "TODAY"
+			}
+		}
+		if record[number] != "" {
+			record[number] = "*"
+		}
+	}
+
+	var masked strings.Builder
+	writer := csv.NewWriter(&masked)
+	writer.Comma = delimiter
+	require.NoError(t, writer.WriteAll(records))
+	return masked.String()
+}
+
+// TestBookkeepingNumbersNeverChange holds the number of each row. iCompta
+// recognises a line it has already imported by this number: if one changes, the
+// same payment is imported twice. This is why no flag or code here writes
+// testdata/numbers.txt, and why it is never updated to make this test pass.
+func TestBookkeepingNumbersNeverChange(t *testing.T) {
+	var got strings.Builder
+	for _, c := range outputCases() {
+		_, transactions := parseFixture(t, c)
+		for row, tx := range transactions {
+			fmt.Fprintf(&got, "%s %s %d %q\n", c.name, c.fixture, row+1, tx.BookkeepingNumber)
+		}
+	}
+	assert.Equal(t, readOutput(t, filepath.Join("testdata", "numbers.txt")), got.String())
+}
