@@ -202,3 +202,10 @@ func TestSelmaRejectsUnknownKinds(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
 }
+
+func TestSelmaRejectsNoISIN(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), "2031-11-03,trade,100,NOT-AN-ISIN,-5,CHF,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "row"}}, parsed.Rejected)
+}
