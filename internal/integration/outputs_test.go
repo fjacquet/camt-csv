@@ -116,7 +116,11 @@ func TestOutputs(t *testing.T) {
 				path := filepath.Join(t.TempDir(), "out.csv")
 				require.NoError(t, common.WriteTransactionsToCSVWithFormatter(
 					transactions, path, app.GetLogger(), f, f.Delimiter()))
-				got := mask(t, readOutput(t, path), f.Delimiter())
+				var accounts []models.Transaction
+				if format == "standard" {
+					accounts = transactions
+				}
+				got := mask(t, readOutput(t, path), f.Delimiter(), accounts)
 
 				expected := filepath.Join("testdata", "outputs", c.name+"."+format+".csv")
 				if *update {
@@ -139,7 +143,11 @@ func readOutput(t *testing.T, path string) string {
 // mask replaces what changes from one run to the next: a Number, which is a
 // random id for some readers ("*" when present, empty when absent), and today's
 // date, which the debit reader writes for a date it cannot read.
-func mask(t *testing.T, output string, delimiter rune) string {
+//
+// When accounts is given, it also appends a column that only this test has: the
+// AccountKey of each row, which names the CSV of each account in a directory
+// conversion and is in no output format.
+func mask(t *testing.T, output string, delimiter rune, accounts []models.Transaction) string {
 	t.Helper()
 	reader := csv.NewReader(strings.NewReader(output))
 	reader.Comma = delimiter
@@ -160,6 +168,14 @@ func mask(t *testing.T, output string, delimiter rune) string {
 		}
 	}
 
+	if accounts != nil {
+		require.Len(t, records, len(accounts)+1)
+		records[0] = append(records[0], "(AccountKey)")
+		for i, tx := range accounts {
+			records[i+1] = append(records[i+1], tx.AccountKey)
+		}
+	}
+
 	var masked strings.Builder
 	writer := csv.NewWriter(&masked)
 	writer.Comma = delimiter
@@ -167,16 +183,20 @@ func mask(t *testing.T, output string, delimiter rune) string {
 	return masked.String()
 }
 
-// TestBookkeepingNumbersNeverChange holds the number of each row. iCompta
-// recognises a line it has already imported by this number: if one changes, the
-// same payment is imported twice. This is why no flag or code here writes
-// testdata/numbers.txt, and why it is never updated to make this test pass.
+// TestBookkeepingNumbersNeverChange holds the number of each row that has one.
+// iCompta recognises a line it has already imported by this number: if one
+// changes, the same payment is imported twice. No flag or code here writes
+// testdata/numbers.txt. The rule: a line may be added or removed in the commit
+// of an accepted difference that adds or removes a row; an existing line never
+// changes.
 func TestBookkeepingNumbersNeverChange(t *testing.T) {
 	var got strings.Builder
 	for _, c := range outputCases() {
 		_, transactions := parseFixture(t, c)
-		for row, tx := range transactions {
-			fmt.Fprintf(&got, "%s %s %d %q\n", c.name, c.fixture, row+1, tx.BookkeepingNumber)
+		for _, tx := range transactions {
+			if tx.BookkeepingNumber != "" {
+				fmt.Fprintf(&got, "%s %s %s\n", c.name, tx.Date.Format(time.DateOnly), tx.BookkeepingNumber)
+			}
 		}
 	}
 	assert.Equal(t, readOutput(t, filepath.Join("testdata", "numbers.txt")), got.String())

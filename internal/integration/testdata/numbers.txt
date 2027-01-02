@@ -1,163 +1,98 @@
-viseca viseca.csv 1 "TRX-0001"
-viseca viseca.csv 2 "TRX-0002"
-viseca viseca.csv 3 "TRX-0003"
-viseca viseca.csv 4 "TRX-0007"
-viseca viseca.csv 5 "TRX-0008"
-viseca viseca.csv 6 "TRX-0009"
-viseca viseca.csv 7 "TRX-0010"
-viseca viseca.csv 8 "TRX-0011"
-viseca viseca.csv 9 "TRX-0012"
-viseca viseca.csv 10 "TRX-0013"
-viseca viseca.csv 11 "TRX-0014"
-viseca viseca.csv 12 "TRX-0015"
-viseca viseca.csv 13 "TRX-0016"
-viseca viseca.csv 14 "TRX-0017"
-viseca viseca.csv 15 "TRX-0025"
-viseca_payments viseca.csv 1 "TRX-0001"
-viseca_payments viseca.csv 2 "TRX-0002"
-viseca_payments viseca.csv 3 "TRX-0003"
-viseca_payments viseca.csv 4 "TRX-0004"
-viseca_payments viseca.csv 5 "TRX-0005"
-viseca_payments viseca.csv 6 "TRX-0006"
-viseca_payments viseca.csv 7 "TRX-0007"
-viseca_payments viseca.csv 8 "TRX-0008"
-viseca_payments viseca.csv 9 "TRX-0009"
-viseca_payments viseca.csv 10 "TRX-0010"
-viseca_payments viseca.csv 11 "TRX-0011"
-viseca_payments viseca.csv 12 "TRX-0012"
-viseca_payments viseca.csv 13 "TRX-0013"
-viseca_payments viseca.csv 14 "TRX-0014"
-viseca_payments viseca.csv 15 "TRX-0015"
-viseca_payments viseca.csv 16 "TRX-0016"
-viseca_payments viseca.csv 17 "TRX-0017"
-viseca_payments viseca.csv 18 "TRX-0025"
-revolut_en revolut_en.csv 1 ""
-revolut_en revolut_en.csv 2 ""
-revolut_en revolut_en.csv 3 ""
-revolut_en revolut_en.csv 4 ""
-revolut_en revolut_en.csv 5 ""
-revolut_en revolut_en.csv 6 ""
-revolut_en revolut_en.csv 7 ""
-revolut_en revolut_en.csv 8 ""
-revolut_en revolut_en.csv 9 ""
-revolut_en revolut_en.csv 10 ""
-revolut_en revolut_en.csv 11 ""
-revolut_en revolut_en.csv 12 ""
-revolut_en revolut_en.csv 13 ""
-revolut_en revolut_en.csv 14 ""
-revolut_en revolut_en.csv 15 ""
-revolut_en revolut_en.csv 16 ""
-revolut_en revolut_en.csv 17 ""
-revolut_en revolut_en.csv 18 ""
-revolut_fr revolut_fr.csv 1 ""
-revolut_fr revolut_fr.csv 2 ""
-revolut_fr revolut_fr.csv 3 ""
-revolut_fr revolut_fr.csv 4 ""
-revolut_fr revolut_fr.csv 5 ""
-revolut_fr revolut_fr.csv 6 ""
-revolut_fr revolut_fr.csv 7 ""
-revolut_fr revolut_fr.csv 8 ""
-revolut_fr revolut_fr.csv 9 ""
-revolut_fr revolut_fr.csv 10 ""
-revolut_fr revolut_fr.csv 11 ""
-camt053 camt053.xml 1 "SVC-001"
-camt053 camt053.xml 2 "SVC-002"
-camt053 camt053.xml 3 "SVC-003"
-camt053 camt053.xml 4 "SVC-004"
-camt053 camt053.xml 5 "SVC-005"
-camt053 camt053.xml 6 "SVC-006"
-camt053 camt053.xml 7 "SVC-007"
-camt053 camt053.xml 8 "SVC-008"
-camt053 camt053.xml 9 "SVC-009"
-camt053 camt053.xml 10 "SVC-010"
-camt053 camt053.xml 11 "SVC-011"
-camt053 camt053.xml 12 "SVC-012"
-camt053 camt053.xml 13 "SVC-013"
-camt053 camt053.xml 14 "SVC-014"
-camt053 camt053.xml 15 "SVC-015"
-camt053 camt053.xml 16 "SVC-016"
-camt053 camt053.xml 17 "SVC-017"
-camt053 camt053.xml 18 "SVC-018"
-camt053 camt053.xml 19 "SVC-019"
-camt053 camt053.xml 20 "SVC-020"
-camt053 camt053.xml 21 "SVC-021"
-camt053 camt053.xml 22 "SVC-022"
-camt053 camt053.xml 23 "SVC-025"
-camt053 camt053.xml 24 "SVC-026"
-camt053 camt053.xml 25 ""
-camt053 camt053.xml 26 "SVC-030"
-camt053 camt053.xml 27 "SVC-031"
-camt053 camt053.xml 28 "SVC-101"
-camt053 camt053.xml 29 "SVC-102"
-camt053_grouped camt053_grouped.xml 1 "GRP-001"
-camt053_grouped camt053_grouped.xml 2 "GRP-002"
-camt053_grouped camt053_grouped.xml 3 "GRP-003"
-selma selma.csv 1 "1000001"
-selma selma.csv 2 "1000002"
-selma selma.csv 3 "1000004"
-selma selma.csv 4 "1000007"
-selma selma.csv 5 "1000009"
-selma selma.csv 6 "1000010"
-selma selma.csv 7 "1000011"
-selma selma.csv 8 "1000012"
-selma selma.csv 9 "1000013"
-selma selma.csv 10 "1000014"
-selma selma.csv 11 "1000015"
-selma selma.csv 12 "1000016"
-selma selma.csv 13 "1000017"
-selma selma.csv 14 "1000018"
-selma selma.csv 15 "1000024"
-selma_named selma.csv 1 "1000001"
-selma_named selma.csv 2 "1000002"
-selma_named selma.csv 3 "1000004"
-selma_named selma.csv 4 "1000007"
-selma_named selma.csv 5 "1000009"
-selma_named selma.csv 6 "1000010"
-selma_named selma.csv 7 "1000011"
-selma_named selma.csv 8 "1000012"
-selma_named selma.csv 9 "1000013"
-selma_named selma.csv 10 "1000014"
-selma_named selma.csv 11 "1000015"
-selma_named selma.csv 12 "1000016"
-selma_named selma.csv 13 "1000017"
-selma_named selma.csv 14 "1000018"
-selma_named selma.csv 15 "1000024"
-selma_fr selma_fr.csv 1 "2000001"
-selma_fr selma_fr.csv 2 "2000002"
-selma_fr selma_fr.csv 3 "2000004"
-selma_fr selma_fr.csv 4 "2000005"
-revolut_invest revolut_invest.csv 1 ""
-revolut_invest revolut_invest.csv 2 ""
-revolut_invest revolut_invest.csv 3 ""
-revolut_invest revolut_invest.csv 4 ""
-revolut_invest revolut_invest.csv 5 ""
-revolut_invest revolut_invest.csv 6 ""
-revolut_invest revolut_invest.csv 7 ""
-revolut_invest revolut_invest.csv 8 ""
-revolut_invest revolut_invest.csv 9 ""
-revolut_invest revolut_invest.csv 10 ""
-revolut_invest revolut_invest.csv 11 ""
-revolut_invest revolut_invest.csv 12 ""
-revolut_invest revolut_invest.csv 13 ""
-revolut_crypto revolut_crypto.csv 1 ""
-revolut_crypto revolut_crypto.csv 2 ""
-revolut_crypto revolut_crypto.csv 3 ""
-revolut_crypto revolut_crypto.csv 4 ""
-revolut_crypto revolut_crypto.csv 5 ""
-revolut_crypto revolut_crypto.csv 6 ""
-revolut_crypto revolut_crypto.csv 7 ""
-revolut_crypto revolut_crypto.csv 8 ""
-revolut_crypto revolut_crypto.csv 9 ""
-revolut_crypto revolut_crypto.csv 10 ""
-revolut_crypto revolut_crypto.csv 11 ""
-revolut_crypto revolut_crypto.csv 12 ""
-debit debit.csv 1 ""
-debit debit.csv 2 ""
-debit debit.csv 3 ""
-debit debit.csv 4 ""
-debit debit.csv 5 ""
-debit debit.csv 6 ""
-debit debit.csv 7 ""
-debit debit.csv 8 ""
-debit debit.csv 9 ""
-debit debit.csv 10 ""
+viseca 2026-03-02 TRX-0001
+viseca 2026-03-02 TRX-0002
+viseca 2026-03-04 TRX-0003
+viseca 2026-03-06 TRX-0007
+viseca 2026-03-06 TRX-0008
+viseca 2026-03-06 TRX-0009
+viseca 2026-03-07 TRX-0010
+viseca 2026-03-07 TRX-0011
+viseca 2026-03-08 TRX-0012
+viseca 2026-03-08 TRX-0013
+viseca 2026-03-10 TRX-0014
+viseca 2026-03-10 TRX-0015
+viseca 2026-03-10 TRX-0016
+viseca 2026-03-12 TRX-0017
+viseca 2026-03-14 TRX-0025
+viseca_payments 2026-03-02 TRX-0001
+viseca_payments 2026-03-02 TRX-0002
+viseca_payments 2026-03-04 TRX-0003
+viseca_payments 2026-03-05 TRX-0004
+viseca_payments 2026-03-05 TRX-0005
+viseca_payments 2026-03-05 TRX-0006
+viseca_payments 2026-03-06 TRX-0007
+viseca_payments 2026-03-06 TRX-0008
+viseca_payments 2026-03-06 TRX-0009
+viseca_payments 2026-03-07 TRX-0010
+viseca_payments 2026-03-07 TRX-0011
+viseca_payments 2026-03-08 TRX-0012
+viseca_payments 2026-03-08 TRX-0013
+viseca_payments 2026-03-10 TRX-0014
+viseca_payments 2026-03-10 TRX-0015
+viseca_payments 2026-03-10 TRX-0016
+viseca_payments 2026-03-12 TRX-0017
+viseca_payments 2026-03-14 TRX-0025
+camt053 2026-08-03 SVC-001
+camt053 2026-08-03 SVC-002
+camt053 2026-08-03 SVC-003
+camt053 2026-08-03 SVC-004
+camt053 2026-08-03 SVC-005
+camt053 2026-08-03 SVC-006
+camt053 2026-08-03 SVC-007
+camt053 2026-08-03 SVC-008
+camt053 2026-08-03 SVC-009
+camt053 2026-08-03 SVC-010
+camt053 2026-08-03 SVC-011
+camt053 2026-08-03 SVC-012
+camt053 2026-08-03 SVC-013
+camt053 2026-08-03 SVC-014
+camt053 2026-08-03 SVC-015
+camt053 2026-08-03 SVC-016
+camt053 2026-08-03 SVC-017
+camt053 2026-08-03 SVC-018
+camt053 2026-08-03 SVC-019
+camt053 2026-08-03 SVC-020
+camt053 2026-08-03 SVC-021
+camt053 2026-08-03 SVC-022
+camt053 2026-08-03 SVC-025
+camt053 2026-08-03 SVC-026
+camt053 2026-08-03 SVC-030
+camt053 2026-08-03 SVC-031
+camt053 2026-08-03 SVC-101
+camt053 2026-08-03 SVC-102
+camt053_grouped 2026-08-03 GRP-001
+camt053_grouped 2026-08-03 GRP-002
+camt053_grouped 2026-08-03 GRP-003
+selma 2026-01-05 1000001
+selma 2026-01-06 1000002
+selma 2026-01-07 1000004
+selma 2026-01-07 1000007
+selma 2026-01-09 1000009
+selma 2026-01-10 1000010
+selma 2026-01-11 1000011
+selma 2026-01-11 1000012
+selma 2026-01-12 1000013
+selma 2026-01-13 1000014
+selma 2026-01-14 1000015
+selma 2026-01-15 1000016
+selma 2026-01-15 1000017
+selma 2026-01-16 1000018
+selma 2026-01-20 1000024
+selma_named 2026-01-05 1000001
+selma_named 2026-01-06 1000002
+selma_named 2026-01-07 1000004
+selma_named 2026-01-07 1000007
+selma_named 2026-01-09 1000009
+selma_named 2026-01-10 1000010
+selma_named 2026-01-11 1000011
+selma_named 2026-01-11 1000012
+selma_named 2026-01-12 1000013
+selma_named 2026-01-13 1000014
+selma_named 2026-01-14 1000015
+selma_named 2026-01-15 1000016
+selma_named 2026-01-15 1000017
+selma_named 2026-01-16 1000018
+selma_named 2026-01-20 1000024
+selma_fr 2026-02-05 2000001
+selma_fr 2026-02-06 2000002
+selma_fr 2026-02-07 2000004
+selma_fr 2026-02-08 2000005
