@@ -101,7 +101,7 @@ func ManifestPathFor(outputFile string) string {
 }
 
 // AccountOutputPathFor names the CSV holding one account's rows, by suffixing
-// the base output name: releves.csv + 54293249 -> releves_54293249.csv.
+// the base output name: releves.csv + 87654321 -> releves_87654321.csv.
 //
 // Every account gets a suffix, including a lone one: a run's outputs are then
 // recognizable as a set, and no file's name silently means "everything that
@@ -286,7 +286,7 @@ func (bp *BatchProcessor) ProcessDirectory(ctx context.Context, inputDir, output
 		if group.account == unknownAccount && len(group.files) > 1 {
 			bp.logger.Warn("Several files could not be attributed to an account from their "+
 				"name and were merged into one CSV; rename them to carry the account "+
-				"number (e.g. CAMT.053_54293249_...) to split them",
+				"number (e.g. CAMT.053_87654321_...) to split them",
 				logging.Field{Key: "files", Value: strings.Join(group.files, ", ")},
 				logging.Field{Key: "output", Value: AccountOutputPathFor(outputFile, unknownAccount)})
 		}

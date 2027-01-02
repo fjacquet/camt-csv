@@ -49,7 +49,7 @@ guesses wrong.
 When the input is a directory, every file in it is read and their
 transactions are grouped by the account named in each file name, then
 written date-sorted to one CSV per account: -o releves.csv produces
-releves_54293249.csv, releves_53153547.csv, and so on. Files whose names
+releves_87654321.csv, releves_12345678.csv, and so on. Files whose names
 carry no account number are written together to releves_unknown.csv. A
 single releves.manifest.json run report names every CSV written.`,
 		strings.Join(parserTypeNames(), ", "))
@@ -109,7 +109,7 @@ func runConvert(cmd *cobra.Command, _ []string) {
 // convertDirectory reads every file under inputDir and writes one CSV per
 // account it finds, named after the CSV at outputPath (generating that name
 // inside it when outputPath is an existing directory): out.csv becomes
-// out_54293249.csv, out_unknown.csv, and so on, plus one run report beside
+// out_87654321.csv, out_unknown.csv, and so on, plus one run report beside
 // them naming each.
 func convertDirectory(ctx context.Context, appContainer *container.Container, resolve batch.ParserResolver,
 	inputPath, outputPath string, logger logging.Logger, format string, recursive bool) {

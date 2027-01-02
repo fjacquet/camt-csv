@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2027-01-02
+
 ### Changed
 
 - Use go-bankfiles v1.0.0; the output does not change.
+- Account numbers in the docs and tests are made-up examples.
 
 ## [5.0.0] - 2027-01-02
 
@@ -358,8 +361,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking**: write one CSV per account on a directory conversion instead of
   a single merged one, and carry the account as a suffix on every output:
-  `-o releves.csv` produces `releves_54293249.csv`, `releves_53153547.csv`,
-  and so on. Accounts are read from file names (`CAMT.053_54293249_...`, or a
+  `-o releves.csv` produces `releves_87654321.csv`, `releves_12345678.csv`,
+  and so on. Accounts are read from file names (`CAMT.053_87654321_...`, or a
   leading account number); files carrying none are written together to
   `releves_unknown.csv`. A folder downloaded from a bank routinely covers
   several accounts, and one merged CSV mixed rows an accounting import must
