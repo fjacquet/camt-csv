@@ -12,6 +12,7 @@ import (
 	"fjacquet/camt-csv/internal/container"
 	"fjacquet/camt-csv/internal/parser"
 
+	"github.com/fjacquet/go-bankfiles/statement"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -215,4 +216,39 @@ func TestWorkbookRowRejected(t *testing.T) {
 			assert.Equal(t, []parser.Rejection{{Line: c.line, Reason: c.reason}}, parsed.Rejected)
 		})
 	}
+}
+
+// A row of amount zero is left out, and the others are written.
+func TestWorkbookZeroAmount(t *testing.T) {
+	path := workbook(t, [][]string{
+		creditAgricoleRows[0], creditAgricoleRows[2], creditAgricoleHeader,
+		{"02/12/2026", "Cotisation", "1.0"}, {"01/12/2026", "Cotisation", "0.0"}, {"01/12/2026", "Cotisation", "", "0.0"},
+	})
+
+	parsed, err := parseWorkbook(t, newApp(t, outputCase{}), container.CreditAgricole, path)
+
+	require.NoError(t, err)
+	assert.Len(t, parsed.Transactions, 1)
+	assert.Empty(t, parsed.Rejected)
+}
+
+// A workbook over the limits says so to --validate and to a folder with --from;
+// automatic detection only does not recognise it.
+func TestWorkbookTooLarge(t *testing.T) {
+	rows := [][]string{creditAgricoleRows[0], creditAgricoleRows[2], creditAgricoleHeader}
+	for range 5001 {
+		rows = append(rows, []string{"02/12/2026", "Cotisation", "1.0"})
+	}
+	path := workbook(t, rows)
+	app := newApp(t, outputCase{})
+
+	for _, parserType := range []container.ParserType{container.CreditAgricole, container.Lendosphere} {
+		p, err := app.GetParser(parserType)
+		require.NoError(t, err)
+		valid, err := p.ValidateFormat(path)
+		assert.ErrorIs(t, err, statement.ErrTooLarge)
+		assert.False(t, valid)
+	}
+	_, _, err := app.DetectParser(path)
+	assert.ErrorIs(t, err, container.ErrFormatNotRecognized)
 }

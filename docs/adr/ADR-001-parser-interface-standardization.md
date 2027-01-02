@@ -115,7 +115,7 @@ func NewMyParser(logger logging.Logger) *MyParser {
 ## Note of 2 January 2027
 
 `Parse(ctx, r)` now returns `parser.Parsed`, the transactions and the rows that could not be read; an error never comes
-with transactions. The readers of CSV and XML are one adapter over go-bankfiles
+with transactions. The readers of CSV, XML and XLSX are one adapter over go-bankfiles
 ([ADR-023](ADR-023-readers-from-go-bankfiles.md)). `CSVConverter` and `BatchConverter` above no longer exist.
 
 ## Date

@@ -66,4 +66,5 @@ camt-csv camt ./statements/ --output ./out/
 
 For the formats that go-bankfiles reads, `ValidateFormat` asks the library to name the format from the first 4 KiB of
 the file ([ADR-023](ADR-023-readers-from-go-bankfiles.md)). For Visa Debit, the four columns of the export must also be
-there.
+there. The XLSX of Crédit Agricole and Lendosphere are read whole to be
+recognised: their first bytes do not say the bank.

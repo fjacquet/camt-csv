@@ -160,8 +160,11 @@ func (a *Adapter) ValidateFormat(file string) (bool, error) {
 		if format != "xlsx" {
 			return false, nil
 		}
-		// An error is a workbook that Parse would refuse too.
 		result, err := statement.Parse(context.Background(), format, io.MultiReader(bytes.NewReader(head), f), nil)
+		// Said to who asked for this format; any other error is a file of another kind.
+		if errors.Is(err, statement.ErrTooLarge) {
+			return false, err
+		}
 		return err == nil && result.Format == a.format, nil
 	}
 	if format != a.format || a.mapping == nil {

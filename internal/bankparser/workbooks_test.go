@@ -59,18 +59,28 @@ func TestLendosphereRow(t *testing.T) {
 	}
 }
 
+func TestCreditAgricoleLeavesOutZero(t *testing.T) {
+	txs, why, err := CreditAgricole(statement.Statement{}, statement.Row{BookedOn: "2026-03-04", Currency: "EUR"})
+
+	require.NoError(t, err)
+	assert.Empty(t, txs)
+	assert.Equal(t, "amount zero", why)
+}
+
 // A balance that the file does not give is not logged as zero.
 func TestCreditAgricoleLogsTheBalancesItHas(t *testing.T) {
 	logger := logging.NewMockLogger()
 	balance := decimal.RequireFromString("12.5")
 
-	NewCreditAgricole(logger).account(statement.Statement{Account: "60000004321", Closing: &balance})
+	// The row of amount zero is not written, and not counted.
+	NewCreditAgricole(logger).account(statement.Statement{Account: "60000004321", Closing: &balance,
+		Rows: []statement.Row{{Amount: balance}, {}}})
 
 	entries := logger.GetEntriesByLevel("INFO")
 	require.Len(t, entries, 1)
 	assert.Equal(t, []logging.Field{
 		{Key: "account", Value: "60000004321"},
-		{Key: "transactions", Value: 0},
+		{Key: "transactions", Value: 1},
 		{Key: "closing_balance", Value: "12.50"},
 	}, entries[0].Fields)
 }

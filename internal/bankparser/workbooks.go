@@ -16,9 +16,15 @@ func NewCreditAgricole(logger logging.Logger) *Adapter {
 	a := New(logger, "credit-agricole", CreditAgricole)
 	a.workbook = true
 	a.account = func(s statement.Statement) {
+		written := 0
+		for _, row := range s.Rows {
+			if !row.Amount.IsZero() {
+				written++
+			}
+		}
 		fields := []logging.Field{
 			{Key: "account", Value: s.Account},
-			{Key: "transactions", Value: len(s.Rows)},
+			{Key: "transactions", Value: written},
 		}
 		// A balance that the library does not give is not a zero.
 		if s.Opening != nil {
@@ -41,6 +47,9 @@ func NewLendosphere(logger logging.Logger) *Adapter {
 
 // CreditAgricole converts a row of the download of Crédit Agricole.
 func CreditAgricole(s statement.Statement, row statement.Row) ([]models.Transaction, string, error) {
+	if row.Amount.IsZero() {
+		return nil, "amount zero", nil
+	}
 	date, err := time.Parse(time.DateOnly, row.BookedOn)
 	if err != nil {
 		return nil, "", err

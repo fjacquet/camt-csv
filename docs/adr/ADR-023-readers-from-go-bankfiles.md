@@ -78,6 +78,7 @@ here.
 | Visa Debit | a row with more cells or a bad quote fails the file | the other rows are written |
 | Visa Debit | `--from debit` on another file: no rows | error |
 | Crédit Agricole | a credit written with a minus sign: written as money in | rejected |
+| Crédit Agricole | an operation of amount zero: the file refused | left out, counted |
 | Crédit Agricole, Lendosphere | an unreadable or unknown row: the file refused, or the row skipped | rejected, the others written |
 | Crédit Agricole | the opening balance of an account logged, whatever was read | not logged for an account with a rejected row |
 | Lendosphere | a balance computed from the rows and logged | not logged |
