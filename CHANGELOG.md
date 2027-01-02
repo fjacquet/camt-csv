@@ -138,6 +138,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A Viseca row whose exchange rate, fee or original amount cannot be read is rejected; before, it was written without it.
 - A Viseca statement is in the currency that it prints; before, always CHF. One that prints none has its rows rejected.
+- The direction of every Reka row, the first one included, is that of its column; before, it came from the balance, and
+  was guessed from the words for the first row.
 
 ## [4.8.0] - 2027-01-02
 

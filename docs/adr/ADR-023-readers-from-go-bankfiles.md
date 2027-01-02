@@ -84,6 +84,7 @@ here.
 | Lendosphere | a balance computed from the rows and logged | not logged |
 | Viseca PDF | an unreadable rate, fee or original amount: written without it | rejected |
 | Viseca PDF | always CHF | the currency that is printed; none printed: rows rejected |
+| Reka | direction from the balance, guessed from words for the first row | from the column, Débit or Crédit |
 
 The [change log](https://github.com/fjacquet/camt-csv/blob/main/CHANGELOG.md) says each of them in full.
 

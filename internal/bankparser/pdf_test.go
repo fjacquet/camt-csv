@@ -113,3 +113,13 @@ func TestVisecaPDFCurrencyAsPrinted(t *testing.T) {
 	require.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, "EUR", parsed.Transactions[0].Currency)
 }
+
+// The first row has no balance before it: its column says which way its money went.
+func TestRekaFirstRowByItsColumn(t *testing.T) {
+	parsed, err := parsePDFText(t, strings.Replace(rekaPage,
+		"Reka Berne                                       100.00", "Reka Berne                              100.00       ", 1))
+
+	require.NoError(t, err)
+	require.NotEmpty(t, parsed.Transactions)
+	assert.Equal(t, "-100", parsed.Transactions[0].Amount.String())
+}
