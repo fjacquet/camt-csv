@@ -17,6 +17,7 @@ import (
 	"fjacquet/camt-csv/internal/config"
 	"fjacquet/camt-csv/internal/container"
 	"fjacquet/camt-csv/internal/models"
+	"fjacquet/camt-csv/internal/pdfparser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -47,6 +48,8 @@ mystery_kind: Out Mystery
 Revolut Investment - ALPHA: Out Invest
 Revolut Crypto - BTC: Out Crypto
 To CHF Holidays: Out Holidays
+EXAMPLE SOFTWARE, BERN CH: Out Software
+Bahn Exemple: Out Train
 `
 	creditors = `
 Top-Up by card: In TopUp
@@ -64,6 +67,8 @@ Beta Shop: In Beta Shop
 Revolut Investment: In Invest Cash
 Revolut Crypto - DOT: In Staking
 To CHF Holidays: In Holidays
+EXAMPLE APPS, WWW.EXAMPLE IE: In Apps
+Reka: In Reka
 `
 )
 
@@ -95,6 +100,10 @@ func outputCases() []outputCase {
 		{name: "debit", fixture: "debit.csv", parser: container.Debit},
 		{name: "credit_agricole", rows: creditAgricoleRows, parser: container.CreditAgricole},
 		{name: "lendosphere", rows: lendosphereExport(), parser: container.Lendosphere},
+		// The PDF fixtures are the text of the document: see parsePDFText.
+		{name: "pdf_viseca", fixture: "pdf/viseca.txt", parser: container.PDF},
+		{name: "pdf_reka", fixture: "pdf/reka.txt", parser: container.PDF},
+		{name: "pdf_other_bank", fixture: "pdf/other_bank.txt", parser: container.PDF},
 	}
 }
 
@@ -143,6 +152,9 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	t.Helper()
 	app := newApp(t, c)
 	path := filepath.Join("testdata", c.fixture)
+	if c.parser == container.PDF {
+		return app, parsePDFText(t, app, path)
+	}
 	if c.rows != nil {
 		path = workbook(t, c.rows)
 	}
@@ -158,6 +170,17 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	transactions := parsed.Transactions
 	require.NoError(t, err)
 	return app, transactions
+}
+
+// parsePDFText gives the PDF reader the text of a fixture in place of what
+// pdftotext would extract. A form feed starts a page.
+func parsePDFText(t *testing.T, app *container.Container, path string) []models.Transaction {
+	t.Helper()
+	p := pdfparser.NewAdapter(app.GetLogger(), pdfparser.NewMockPDFExtractor(readOutput(t, path), nil))
+	p.SetCategorizer(app.GetCategorizer())
+	parsed, err := p.Parse(context.Background(), strings.NewReader("%PDF-"))
+	require.NoError(t, err)
+	return parsed.Transactions
 }
 
 func TestOutputs(t *testing.T) {

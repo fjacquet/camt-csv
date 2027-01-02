@@ -1,0 +1,6 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+05.01.2026;05.01.26 06.01.26 Boulangerie Alpha CHF 12.50;-5.01;05.01.26 06.01.26 Boulangerie Alpha CHF 12.50;cleared;Uncategorized;-5.01;0.00;0.00;;06.01.2026;DBIT;;;;;;05.01.26 06.01.26 Boulangerie Alpha CHF 12.50;*;
+07.01.2026;07.01.26 07.01.26 Kiosque Beta CHF 4.20;-7.01;07.01.26 07.01.26 Kiosque Beta CHF 4.20;cleared;Uncategorized;-7.01;0.00;0.00;;07.01.2026;DBIT;;;;;;07.01.26 07.01.26 Kiosque Beta CHF 4.20;*;
+08.01.2026;;8.01;08.01.26 08.01.26 Incoming credit Iota Employer CHF 2'500.00;cleared;Uncategorized;8.01;0.00;0.00;;08.01.2026;CRDT;;;;;;08.01.26 08.01.26 Incoming Iota Employer CHF 2'500.00;*;
+09.01.2026;09.01.26 09.01.26 Gamma Rent;-9.01;09.01.26 09.01.26 Gamma Rent;cleared;Uncategorized;-9.01;0.00;0.00;;09.01.2026;DBIT;;;;;;09.01.26 09.01.26 Gamma Rent;*;
+10.01.2026;Delta Shop Exemple;-10.01;10.01.26 10.01.26 Card purchase at Delta Shop Exemple CHF 33.00;cleared;Uncategorized;-10.01;0.00;0.00;;10.01.2026;DBIT;;;;;;Delta Shop Exemple;*;
