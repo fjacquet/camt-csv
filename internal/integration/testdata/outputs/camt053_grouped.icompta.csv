@@ -1,4 +1,4 @@
 Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
 03.08.2026;Part two;-30.00;Part two;cleared;Uncategorized;-30.00;0.00;0.00;;04.08.2026;DBIT;GRP-001;;;;;;;
-03.08.2026;Beta Two;50.00;Collected payments;cleared;Uncategorized;50.00;0.00;0.00;;04.08.2026;CRDT;GRP-002;;;;;;;
-03.08.2026;Delta Last;-70.00;ORDRE LSV +;cleared;Uncategorized;-70.00;0.00;0.00;Virement;04.08.2026;DBIT;GRP-003;;;;;Delta Last;;
+03.08.2026;Beta Two;50.00;Collected payments;cleared;In Beta;50.00;0.00;0.00;;04.08.2026;CRDT;GRP-002;;;;;;;
+03.08.2026;Delta Last;-70.00;ORDRE LSV +;cleared;Out Delta;-70.00;0.00;0.00;Virement;04.08.2026;DBIT;GRP-003;;;;;Delta Last;;

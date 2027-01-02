@@ -1,4 +1,4 @@
-Date,Description,Bookkeeping No.,Fund,Amount,Currency,Number of Shares
+﻿Date,Description,Bookkeeping No.,Fund,Amount,Currency,Number of Shares
 2026-01-05,cash_transfer,1000001,,5000.00,CHF,
 2026-01-06,trade,1000002,XX0000000001,-1000.50,CHF,10
 2026-01-06,stamp_duty,1000003,XX0000000001,-0.75,CHF,
@@ -25,3 +25,5 @@ Date,Description,Bookkeeping No.,Fund,Amount,Currency,Number of Shares
 2026-01-20,cash_transfer,1000024,,-200.00,CHF,
 2026-01-21,stamp_duty,1000025,XX0000000001,-0.10,CHF,
 2026-01-22,selma_fee,1000026
+2026-01-23,trade,1000027,XX0000000006,-50.00,CHF,1,extra
+2026-01-24,selma_fee,1000028,,-2.00,CHF

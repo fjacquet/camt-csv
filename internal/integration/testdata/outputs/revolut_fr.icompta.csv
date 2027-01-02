@@ -1,10 +1,10 @@
 Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
-02.05.2026;Boulangerie Alpha;-4.20;Boulangerie Alpha;cleared;Uncategorized;-4.20;0.00;0.00;CARD_PAYMENT;01.05.2026;DBIT;;;;;;Boulangerie Alpha;*;
-02.05.2026;Boulangerie Alpha;-4.20;Boulangerie Alpha;cleared;Uncategorized;-4.20;0.00;0.00;CARD_PAYMENT;01.05.2026;DBIT;;;;;;Boulangerie Alpha;*;
+02.05.2026;Boulangerie Alpha;-4.20;Boulangerie Alpha;cleared;Out Boulangerie;-4.20;0.00;0.00;CARD_PAYMENT;01.05.2026;DBIT;;;;;;Boulangerie Alpha;*;
+02.05.2026;Boulangerie Alpha;-4.20;Boulangerie Alpha;cleared;Out Boulangerie;-4.20;0.00;0.00;CARD_PAYMENT;01.05.2026;DBIT;;;;;;Boulangerie Alpha;*;
 03.05.2026;Transfert to CHF Vacances;-100.00;Transfert to CHF Vacances;cleared;Uncategorized;-100.00;0.00;0.00;TRANSFER;03.05.2026;DBIT;;;;;;Transfert to CHF Vacances;*;
 03.05.2026;Transferred To CHF Vacances;100.00;Transferred To CHF Vacances;cleared;Uncategorized;100.00;0.00;0.00;TRANSFER;03.05.2026;CRDT;;;;;;;*;
 04.05.2026;Conversion en EUR;-50.50;Conversion en EUR;cleared;Uncategorized;-50.50;0.00;0.00;EXCHANGE;04.05.2026;DBIT;;;;;;Conversion en EUR;*;
-05.05.2026;Recharge;200.00;Recharge;cleared;Uncategorized;200.00;0.00;0.00;TOPUP;05.05.2026;CRDT;;;;;;;*;
+05.05.2026;Recharge;200.00;Recharge;cleared;In Recharge;200.00;0.00;0.00;TOPUP;05.05.2026;CRDT;;;;;;;*;
 06.05.2026;Frais rendus;1.50;Frais rendus;cleared;Uncategorized;1.50;0.00;0.00;FEE_REFUND;06.05.2026;CRDT;;;;;;;*;
 07.05.2026;Beta Boutique;-12.00;Beta Boutique;cleared;Uncategorized;-12.00;0.00;0.00;CARD_PAYMENT;07.05.2026;DBIT;;;;;;Beta Boutique;*;
 08.05.2026;Distributeur Gamma;-62.00;Distributeur Gamma;cleared;Uncategorized;-62.00;0.00;0.00;ATM;08.05.2026;DBIT;;;;;;Distributeur Gamma;*;

@@ -10,7 +10,9 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 12.01.2026;Selma;-8.90;selma_fee;cleared;Frais Bancaires;-8.90;0.00;0.00;;12.01.2026;DBIT;1000013;;;;;;*;
 13.01.2026;NOT-AN-ISIN;-100.00;Buy NOT-AN-ISIN;cleared;Investissements;-100.00;0.00;0.00;;13.01.2026;DBIT;1000014;Buy;NOT-AN-ISIN;1;;;*;
 14.01.2026;XX0000000004;-100.00;Buy XX0000000004;cleared;Investissements;-100.00;0.00;0.00;;14.01.2026;DBIT;1000015;Buy;XX0000000004;;;;*;
-15.01.2026;;-3.00;mystery_kind;cleared;Uncategorized;-3.00;0.00;0.00;;15.01.2026;DBIT;1000016;;XX0000000004;;;;*;
-15.01.2026;;3.00;mystery_kind;cleared;Uncategorized;3.00;0.00;0.00;;15.01.2026;CRDT;1000017;;;;;;*;
+15.01.2026;;-3.00;mystery_kind;cleared;Out Mystery;-3.00;0.00;0.00;;15.01.2026;DBIT;1000016;;XX0000000004;;;;*;
+15.01.2026;;3.00;mystery_kind;cleared;In Mystery;3.00;0.00;0.00;;15.01.2026;CRDT;1000017;;;;;;*;
 16.01.2026;XX0000000005;7.00;dividend;cleared;Revenus Financiers;7.00;0.00;0.00;;16.01.2026;CRDT;1000018;Dividend;XX0000000005;;;;*;
 20.01.2026;Selma;-200.00;cash_transfer;cleared;Revenus Financiers;-200.00;0.00;0.00;;20.01.2026;DBIT;1000024;;;;;;*;
+23.01.2026;XX0000000006;-50.00;Buy XX0000000006;cleared;Investissements;-50.00;0.00;0.00;;23.01.2026;DBIT;1000027;Buy;XX0000000006;1;;;*;
+24.01.2026;Selma;-2.00;selma_fee;cleared;Frais Bancaires;-2.00;0.00;0.00;;24.01.2026;DBIT;1000028;;;;;;*;

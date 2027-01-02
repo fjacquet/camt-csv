@@ -27,6 +27,36 @@ import (
 // formatter only, so that they outlive the readers themselves. All the data in
 // testdata is made up.
 
+// The learnt mappings of the tests, so that the expected files hold the name and
+// the direction each reader gives the categorizer. Money out is looked up in the
+// debtors, money in in the creditors, and each name has its own category.
+// "Out Prefix Kept" is the answer for a CAMT name whose method prefix is left on,
+// so it is in no expected file.
+const (
+	debtors = `
+Alpha Bakery: Out Alpha
+Boulangerie Alpha: Out Boulangerie
+Gamma Rent: Out Rent
+Friend Behind Prefix: Out Friend
+PMT TWINT Friend Behind Prefix: Out Prefix Kept
+Delta Last: Out Delta
+mystery_kind: Out Mystery
+Revolut Investment - ALPHA: Out Invest
+Revolut Crypto - BTC: Out Crypto
+`
+	creditors = `
+Top-Up by card: In TopUp
+Recharge: In Recharge
+Iota Employer: In Salary
+Beta Two: In Beta
+Delta Refund: In Refund
+mystery_kind: In Mystery
+Beta Shop: In Beta Shop
+Revolut Investment: In Invest Cash
+Revolut Crypto - DOT: In Staking
+`
+)
+
 var update = flag.Bool("update", false, "rewrite testdata/outputs (never testdata/numbers.txt)")
 
 type outputCase struct {
@@ -48,6 +78,7 @@ func outputCases() []outputCase {
 		{name: "selma", fixture: "selma.csv", parser: container.Selma},
 		{name: "selma_named", fixture: "selma.csv", parser: container.Selma, configure: withSecurityNames},
 		{name: "selma_fr", fixture: "selma_fr.csv", parser: container.Selma},
+		{name: "selma_fr_ascii", fixture: "selma_fr_ascii.csv", parser: container.Selma},
 		{name: "revolut_invest", fixture: "revolut_invest.csv", parser: container.RevolutInvestment},
 		{name: "revolut_crypto", fixture: "revolut_crypto.csv", parser: container.RevolutCrypto},
 		{name: "debit", fixture: "debit.csv", parser: container.Debit},
@@ -69,20 +100,22 @@ func withSecurityNames(t *testing.T, cfg *config.Config) {
 	cfg.Parsers.Selma.ICComptaDB = path
 }
 
-// parseFixture reads a fixture as the convert command does, with AI off and no
-// learnt mappings.
+// parseFixture reads a fixture as the convert command does, with AI off and the
+// mappings above.
 func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Transaction) {
 	t.Helper()
 	t.Setenv("TEST_MODE", "true")
 
-	// Absolute paths to files that do not exist: a relative one would be looked
-	// up in the repository's database directory and in the home directory.
-	empty := t.TempDir()
+	// Absolute paths: a relative one would be looked up in the repository's
+	// database directory and in the home directory.
+	dir := t.TempDir()
 	cfg := &config.Config{}
 	cfg.Log.Level = "error"
-	cfg.Categories.File = filepath.Join(empty, "categories.yaml")
-	cfg.Categories.CreditorsFile = filepath.Join(empty, "creditors.yaml")
-	cfg.Categories.DebtorsFile = filepath.Join(empty, "debtors.yaml")
+	cfg.Categories.File = filepath.Join(dir, "categories.yaml") // none
+	cfg.Categories.CreditorsFile = filepath.Join(dir, "creditors.yaml")
+	cfg.Categories.DebtorsFile = filepath.Join(dir, "debtors.yaml")
+	require.NoError(t, os.WriteFile(cfg.Categories.CreditorsFile, []byte(creditors), 0o600))
+	require.NoError(t, os.WriteFile(cfg.Categories.DebtorsFile, []byte(debtors), 0o600))
 	if c.configure != nil {
 		c.configure(t, cfg)
 	}
@@ -157,6 +190,7 @@ func mask(t *testing.T, output string, delimiter rune, accounts []models.Transac
 	today := time.Now().Format(models.DateFormatCSV)
 	number := slices.Index(records[0], "Number")
 	require.GreaterOrEqual(t, number, 0)
+	seen := map[string]bool{}
 	for _, record := range records[1:] {
 		for col := range record {
 			if record[col] == today {
@@ -164,6 +198,8 @@ func mask(t *testing.T, output string, delimiter rune, accounts []models.Transac
 			}
 		}
 		if record[number] != "" {
+			require.False(t, seen[record[number]], "two rows with Number %q", record[number])
+			seen[record[number]] = true
 			record[number] = "*"
 		}
 	}

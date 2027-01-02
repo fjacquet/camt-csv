@@ -1,6 +1,6 @@
 Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate,(AccountKey)
-COMPLETED,02.04.2026,01.04.2026,Alpha Bakery,Alpha Bakery,,Alpha Bakery,,-5.50,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Uncategorized,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
-COMPLETED,02.04.2026,01.04.2026,Alpha Bakery,Alpha Bakery,,Alpha Bakery,,-5.50,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Uncategorized,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,02.04.2026,01.04.2026,Alpha Bakery,Alpha Bakery,,Alpha Bakery,,-5.50,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Out Alpha,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,02.04.2026,01.04.2026,Alpha Bakery,Alpha Bakery,,Alpha Bakery,,-5.50,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Out Alpha,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,03.04.2026,03.04.2026,Beta Abroad,Beta Abroad,,Beta Abroad,,-20.40,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Uncategorized,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,04.04.2026,04.04.2026,Exchanged to EUR,Exchanged to EUR,,Exchanged to EUR,,-101.00,DBIT,CHF,Current,0.00,0.00,EXCHANGE,*,Uncategorized,EXCHANGE,,0,0.00,,,,,,CHF,101.00,0.00,revolut-chf
 COMPLETED,04.04.2026,04.04.2026,Exchanged to EUR,Exchanged to EUR,,Exchanged to EUR,,104.00,CRDT,EUR,Current,0.00,0.00,EXCHANGE,*,Uncategorized,EXCHANGE,,0,0.00,,,,,,EUR,104.00,0.00,revolut-eur
@@ -11,7 +11,7 @@ COMPLETED,05.04.2026,05.04.2026,To CHF Vacances,Transferred To CHF Vacances,,Tra
 COMPLETED,05.04.2026,05.04.2026,Transfert to CHF Vacances,Transfert to CHF Vacances,,Transfert to CHF Vacances,,-10.00,DBIT,CHF,CURRENT,0.00,0.00,TRANSFER,*,Uncategorized,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,06.04.2026,06.04.2026,To Jane Example,To Jane Example,,To Jane Example,,-50.00,DBIT,CHF,Current,0.00,0.00,TRANSFER,*,Uncategorized,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,06.04.2026,06.04.2026,To CHF Vacances,To CHF Vacances,,To CHF Vacances,,-1.00,DBIT,CHF,Current,0.00,0.00,CARD_PAYMENT,*,Uncategorized,CARD_PAYMENT,,0,0.00,,,,,,,0.00,0.00,revolut-chf
-COMPLETED,07.04.2026,07.04.2026,Top-Up by card,Top-Up by card,,Top-Up by card,,500.00,CRDT,CHF,Current,0.00,0.00,TOPUP,*,Uncategorized,TOPUP,,0,0.00,,,,,,,0.00,0.00,revolut-chf
+COMPLETED,07.04.2026,07.04.2026,Top-Up by card,Top-Up by card,,Top-Up by card,,500.00,CRDT,CHF,Current,0.00,0.00,TOPUP,*,In TopUp,TOPUP,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,08.04.2026,08.04.2026,Metal plan fee,Metal plan fee,,Metal plan fee,,-12.99,DBIT,CHF,Current,0.00,0.00,FEE,*,Uncategorized,FEE,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,09.04.2026,09.04.2026,Metal plan fee refund,Metal plan fee refund,,Metal plan fee refund,,12.99,CRDT,CHF,Current,0.00,0.00,FEE,*,Uncategorized,FEE,,0,0.00,,,,,,,0.00,0.00,revolut-chf
 COMPLETED,09.04.2026,09.04.2026,Small credit under fee,Small credit under fee,,Small credit under fee,,-2.00,DBIT,CHF,Current,0.00,0.00,TRANSFER,*,Uncategorized,TRANSFER,,0,0.00,,,,,,,0.00,0.00,revolut-chf

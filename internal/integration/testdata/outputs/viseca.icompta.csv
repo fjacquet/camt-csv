@@ -1,7 +1,7 @@
 Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
-02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Uncategorized;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0001;;;;;Alpha Bakery;;
-02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Uncategorized;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0002;;;;;Alpha Bakery;;
-04.03.2026;Beta Shop;20.00;BETA SHOP REFUND;cleared;Uncategorized;20.00;0.00;0.00;;05.03.2026;CRDT;TRX-0003;;;;;;;
+02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Out Alpha;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0001;;;;;Alpha Bakery;;
+02.03.2026;Alpha Bakery;-12.50;ALPHA BAKERY SOMETOWN;cleared;Out Alpha;-12.50;0.00;0.00;;03.03.2026;DBIT;TRX-0002;;;;;Alpha Bakery;;
+04.03.2026;Beta Shop;20.00;BETA SHOP REFUND;cleared;In Beta Shop;20.00;0.00;0.00;;05.03.2026;CRDT;TRX-0003;;;;;;;
 06.03.2026;Gamma Pay;7.00;Your payment at Gamma;cleared;Uncategorized;7.00;0.00;0.00;;06.03.2026;CRDT;TRX-0007;;;;;;;
 06.03.2026;Credit adjustment;8.00;Credit adjustment;cleared;Uncategorized;8.00;0.00;0.00;;06.03.2026;CRDT;TRX-0008;;;;;;;
 06.03.2026;Your payment plan charge;-9.00;Your payment plan charge;cleared;Uncategorized;-9.00;0.00;0.00;;06.03.2026;DBIT;TRX-0009;;;;;Your payment plan charge;;

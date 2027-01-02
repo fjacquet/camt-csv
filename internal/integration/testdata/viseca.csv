@@ -5,6 +5,8 @@ TRX-0003,CARD-A,2026-03-04,2026-03-05,-20.00,CHF,,,Beta Shop,BOOKED,BETA SHOP RE
 TRX-0004,CARD-A,2026-03-05 00:00:00,2026-03-05 00:00:00,-300.00,CHF,,,,BOOKED,"Votre paiement - merci",payment,
 TRX-0005,CARD-B,2026-03-05 00:00:00,2026-03-05 00:00:00,-310.00,CHF,,,,BOOKED,"Ihre Zahlung - Danke",payment,
 TRX-0006,CARD-B,2026-03-05 00:00:00,2026-03-05 00:00:00,-320.00,CHF,,,  ,BOOKED,"Your payment - thank you",payment,
+TRX-0026,CARD-B,2026-03-05 00:00:00,2026-03-05 00:00:00,-330.00,CHF,,,,BOOKED,"Suo pagamento - grazie",payment,
+TRX-0027,CARD-B,2026-03-05 00:00:00,2026-03-05 00:00:00,-340.00,CHF,,,,BOOKED,"Vostro pagamento - grazie",payment,
 TRX-0007,CARD-B,2026-03-06 00:00:00,2026-03-06 00:00:00,-7.00,CHF,,,Gamma Pay,BOOKED,"Your payment at Gamma",merchant,
 TRX-0008,CARD-B,2026-03-06 00:00:00,2026-03-06 00:00:00,-8.00,CHF,,,,BOOKED,Credit adjustment,merchant,
 TRX-0009,CARD-B,2026-03-06 00:00:00,2026-03-06 00:00:00,9.00,CHF,,,,BOOKED,"Your payment plan charge",fee,

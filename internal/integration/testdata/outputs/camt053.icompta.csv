@@ -1,8 +1,8 @@
 Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
-03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Uncategorized;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-001;;;;;Alpha Bakery;;
-03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Uncategorized;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-002;;;;;Alpha Bakery;;
+03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-001;;;;;Alpha Bakery;;
+03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-002;;;;;Alpha Bakery;;
 03.08.2026;Beta Stand;-8.00;PMT TWINT Beta Stand;cleared;Uncategorized;-8.00;0.00;0.00;TWINT;04.08.2026;DBIT;SVC-003;;;;;Beta Stand;;
-03.08.2026;Gamma Rent;-150.00;BCV-NET Gamma Rent;cleared;Uncategorized;-150.00;0.00;0.00;Virement;04.08.2026;DBIT;SVC-004;;;;;Gamma Rent;;
+03.08.2026;Gamma Rent;-150.00;BCV-NET Gamma Rent;cleared;Out Rent;-150.00;0.00;0.00;Virement;04.08.2026;DBIT;SVC-004;;;;;Gamma Rent;;
 03.08.2026;Delta Club;-60.00;VIRT BANC Delta Club;cleared;Uncategorized;-60.00;0.00;0.00;Virement;04.08.2026;DBIT;SVC-005;;;;;Delta Club;;
 03.08.2026;Epsilon Insurance;-75.00;ORDRE LSV +;cleared;Uncategorized;-75.00;0.00;0.00;Virement;04.08.2026;DBIT;SVC-006;;;;;Epsilon Insurance;;
 03.08.2026;ORDRE LSV +;-76.00;ORDRE LSV +;cleared;Uncategorized;-76.00;0.00;0.00;Virement;04.08.2026;DBIT;SVC-007;;;;;;;
@@ -11,7 +11,7 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 03.08.2026;Invoice 42 Eta Garage;-6.00;Invoice 42 Eta Garage;cleared;Uncategorized;-6.00;0.00;0.00;;04.08.2026;DBIT;SVC-010;;;;;;;
 03.08.2026;Check-up;-7.00;Check-up;cleared;Uncategorized;-7.00;0.00;0.00;;04.08.2026;DBIT;SVC-011;;;;;;;
 03.08.2026;;-9.00;;cleared;Uncategorized;-9.00;0.00;0.00;;04.08.2026;DBIT;SVC-012;;;;;;;
-03.08.2026;Iota Employer;2500.00;Salary;cleared;Uncategorized;2500.00;0.00;0.00;;04.08.2026;CRDT;SVC-013;;;;;;;
+03.08.2026;Iota Employer;2500.00;Salary;cleared;In Salary;2500.00;0.00;0.00;;04.08.2026;CRDT;SVC-013;;;;;;;
 03.08.2026;Kappa Friend;20.00;PMT TWINT Kappa Friend;cleared;Uncategorized;20.00;0.00;0.00;TWINT;04.08.2026;CRDT;SVC-014;;;;;;;
 03.08.2026;Lambda Person;31.00;;cleared;Uncategorized;31.00;0.00;0.00;;04.08.2026;CRDT;SVC-015;;;;;;;
 03.08.2026;Mu Supplier;-32.00;Mu Supplier;cleared;Uncategorized;-32.00;0.00;0.00;;04.08.2026;DBIT;SVC-016;;;;;;;
@@ -26,5 +26,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 03.08.2026;Psi No Reference;-43.00;Psi No Reference;cleared;Uncategorized;-43.00;0.00;0.00;;04.08.2026;DBIT;;;;;;;;
 03.08.2026;Comma Amount;1234.50;Comma Amount;cleared;Uncategorized;1234.50;0.00;0.00;;04.08.2026;CRDT;SVC-030;;;;;;;
 03.08.2026;Unknown Indicator;44.00;Unknown Indicator;cleared;Uncategorized;44.00;0.00;0.00;;04.08.2026;CRDT;SVC-031;;;;;;;
-03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Uncategorized;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-101;;;;;Alpha Bakery;;
+03.08.2026;PMT TWINT Friend Behind Prefix;-45.00;Shared dinner;cleared;Out Friend;-45.00;0.00;0.00;;04.08.2026;DBIT;SVC-032;;;;;PMT TWINT Friend Behind Prefix;;
+03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-101;;;;;Alpha Bakery;;
 03.08.2026;Own Account;100.00;VIRT BANC Own Account;cleared;Uncategorized;100.00;0.00;0.00;Virement;04.08.2026;CRDT;SVC-102;;;;;;;

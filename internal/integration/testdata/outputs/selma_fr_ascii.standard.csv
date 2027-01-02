@@ -1,0 +1,3 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate,(AccountKey)
+COMPLETED,09.02.2026,09.02.2026,,XX0000000002,,Buy XX0000000002,,-90.00,DBIT,CHF,,0.00,0.00,Buy,*,Investissements,,XX0000000002,1.5,0.00,,,,,,,0.00,0.00,
+COMPLETED,09.02.2026,09.02.2026,,Selma,,selma_fee,,-1.00,DBIT,CHF,,0.00,0.00,Expense,*,Frais Bancaires,,,0,0.00,,,,,,,0.00,0.00,

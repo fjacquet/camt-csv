@@ -292,6 +292,16 @@
         <AcctSvcrRef>SVC-031</AcctSvcrRef>
         <AddtlNtryInf>Unknown Indicator</AddtlNtryInf>
       </Ntry>
+      <Ntry>
+        <Amt Ccy="CHF">45.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-08-03</Dt></BookgDt>
+        <ValDt><Dt>2026-08-04</Dt></ValDt>
+        <AcctSvcrRef>SVC-032</AcctSvcrRef>
+        <NtryDtls><TxDtls><RltdPties><Dbtr><Nm>PMT TWINT Friend Behind Prefix</Nm></Dbtr></RltdPties></TxDtls></NtryDtls>
+        <AddtlNtryInf>Shared dinner</AddtlNtryInf>
+      </Ntry>
     </Stmt>
     <Stmt>
       <Id>S2</Id>
