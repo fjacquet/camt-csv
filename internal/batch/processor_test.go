@@ -365,7 +365,7 @@ func TestProcessFile_ParseError(t *testing.T) {
 // When the resolver already proved the format (what the detect path does, as
 // a side effect of picking a parser via ValidateFormat), parseFile must not
 // validate again: a second call would repeat the most expensive step of the
-// slowest formats — a second pdftotext subprocess per PDF, a second
+// slowest formats — a second reading of a PDF, a second
 // whole-document unmarshal per CAMT.
 func TestProcessFile_SkipsValidationWhenResolverAlreadyValidated(t *testing.T) {
 	tempDir := t.TempDir()

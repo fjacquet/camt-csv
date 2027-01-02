@@ -158,9 +158,16 @@ func convertDirectory(ctx context.Context, appContainer *container.Container, re
 			manifest.FailureCount, manifestPath))
 	}
 
-	rejected := 0
+	rejected, unproven := 0, 0
 	for _, result := range manifest.Results {
 		rejected += len(result.Rejected)
+		if result.Unproven {
+			unproven++
+		}
+	}
+	if unproven > 0 {
+		logger.Warn(fmt.Sprintf("Some files are unproven: compare their rows with the statements (see %s)", manifestPath),
+			logging.Field{Key: "unproven", Value: unproven})
 	}
 	if rejected > 0 {
 		logger.Warn(fmt.Sprintf("Some rows could not be read (see %s for details)", manifestPath),

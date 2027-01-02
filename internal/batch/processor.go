@@ -23,7 +23,7 @@ import (
 // Auto-detection proves it as a side effect — DetectParser returns the first
 // parser whose ValidateFormat accepts the file — so re-validating in parseFile
 // would repeat the most expensive step of the slowest formats: a second
-// pdftotext subprocess per PDF, a second whole-document unmarshal per CAMT.
+// reading of a PDF, a second whole-document unmarshal per CAMT.
 // A pinned parser (--from) has proved nothing, so it still gets validated.
 type Resolution struct {
 	Parser    parser.FullParser
@@ -655,7 +655,9 @@ func (bp *BatchProcessor) parseFile(ctx context.Context, filePath string) ([]mod
 	result.Success = true
 	result.RecordCount = len(transactions)
 	result.Rejected = parsed.Rejected
+	result.Gaps, result.Unproven, result.Guessed = parsed.Gaps, parsed.Unproven, parsed.Guessed
 	parser.WarnRejected(bp.logger, fileName, parsed.Rejected)
+	parser.WarnUnproven(bp.logger, fileName, parsed)
 
 	bp.logger.Info("Successfully processed file",
 		logging.Field{Key: "file", Value: fileName},

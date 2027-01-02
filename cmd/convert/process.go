@@ -75,8 +75,15 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	}
 
 	n := len(parsed.Rejected)
+	if parsed.Unproven {
+		// Written all the same; the exit status says that it is to be checked.
+		parser.WarnUnproven(log, inputFile, parsed)
+		root.SetExitCode(1)
+	}
 	if n == 0 {
-		log.Info("Conversion completed successfully!")
+		if !parsed.Unproven {
+			log.Info("Conversion completed successfully!")
+		}
 		return nil
 	}
 

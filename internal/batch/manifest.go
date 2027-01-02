@@ -20,6 +20,10 @@ type BatchResult struct {
 	Accounts    []string `json:"accounts"`     // Accounts this file's rows were written to, in the order first seen
 	// Rows of the file that could not be read, and so are in no CSV.
 	Rejected []parser.Rejection `json:"rejected,omitempty"`
+	// Totals of the file that its rows do not give.
+	Gaps     []parser.Gap `json:"gaps,omitempty"`
+	Unproven bool         `json:"unproven,omitempty"` // no total of the file holds the rows
+	Guessed  bool         `json:"guessed,omitempty"`  // of a bank that is not known
 }
 
 // AccountSummary names one CSV a batch wrote and the account it holds.
@@ -54,7 +58,7 @@ type BatchManifest struct {
 // files failed, no files were processed, or every file that "succeeded"
 // still produced zero transactions (e.g. the wrong parser was pinned via
 // --from and validated but extracted nothing), 1 if partial success: a file
-// failed, or a row of a file could not be read.
+// failed, a row of a file could not be read, or a file is unproven.
 func (m *BatchManifest) ExitCode() int {
 	// Treat no files as failure
 	if m.TotalFiles == 0 {
@@ -69,8 +73,8 @@ func (m *BatchManifest) ExitCode() int {
 	}
 	if m.FailureCount == 0 {
 		for _, result := range m.Results {
-			if len(result.Rejected) > 0 {
-				return 1 // Some rows are missing
+			if len(result.Rejected) > 0 || result.Unproven {
+				return 1 // Some rows are missing, or to be checked
 			}
 		}
 		return 0 // All success
