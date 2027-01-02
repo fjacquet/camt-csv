@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Viseca exports are read by go-bankfiles. A row that cannot be read is named by its line and reason, listed under
+  `rejected` in the manifest of a folder, and the command ends with status 1; the CSV holds the other rows.
 - Names are cleaned by the library go-bankfiles instead of the talent module; the output does not change.
 - Names are filed by go-bankfiles too. The category of a transaction can differ from before, through keywords only:
   accents no longer count (`café` is found in `CAFE`), a sign reads as a space (`b&b` is found in `B B`), so that a sign

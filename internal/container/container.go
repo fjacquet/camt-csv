@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 
+	"fjacquet/camt-csv/internal/bankparser"
 	"fjacquet/camt-csv/internal/camtparser"
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
@@ -24,7 +25,6 @@ import (
 	"fjacquet/camt-csv/internal/revolutparser"
 	"fjacquet/camt-csv/internal/selmaparser"
 	"fjacquet/camt-csv/internal/store"
-	"fjacquet/camt-csv/internal/visecaparser"
 )
 
 // ParserType defines the types of parsers available.
@@ -203,9 +203,8 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[Debit] = debitParser
 
 	// Viseca parser
-	visecaParser := visecaparser.NewAdapter(logger)
+	visecaParser := bankparser.New(logger, "viseca", bankparser.Viseca(cfg.Parsers.Viseca.KeepPayments))
 	visecaParser.SetCategorizer(cat)
-	visecaParser.SetKeepPayments(cfg.Parsers.Viseca.KeepPayments)
 	parsers[Viseca] = visecaParser
 
 	// XLSX parsers
