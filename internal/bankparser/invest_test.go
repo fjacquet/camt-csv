@@ -63,3 +63,12 @@ func TestInvestReadsThousands(t *testing.T) {
 	assert.Equal(t, "1750", parsed.Transactions[0].Amount.String())
 	assert.Equal(t, "-1050", parsed.Transactions[1].Amount.String())
 }
+
+func TestInvestRejectsUnreadableAmountOrDate(t *testing.T) {
+	parsed := readInvest(t, `2031-02-03T10:00:00Z,XAAA,SELL - MARKET,1,€2,some,EUR,1
+2031-02-04,XAAA,DIVIDEND,,,€2,EUR,1
+`)
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}, {Line: 3, Reason: "date"}}, parsed.Rejected)
+}
