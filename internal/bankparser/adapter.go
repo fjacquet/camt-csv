@@ -46,8 +46,8 @@ type Adapter struct {
 	// the whole file says which bank it is of.
 	workbook bool
 	// byDocument is set for a PDF: the library names the format after the bank
-	// of the document, whose rows each have their converter.
-	byDocument func(format string) Converter
+	// of the document, whose rows each have their converter, and account below.
+	byDocument func(format string) (Converter, func(statement.Statement))
 	// account, when set, is told of each account of the file.
 	account func(statement.Statement)
 }
@@ -93,9 +93,9 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 		}
 		return parser.Parsed{}, err
 	}
-	toTransaction := a.toTransaction
+	toTransaction, account := a.toTransaction, a.account
 	if a.byDocument != nil {
-		toTransaction = a.byDocument(result.Format)
+		toTransaction, account = a.byDocument(result.Format)
 	}
 
 	type converted struct {
@@ -105,8 +105,8 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	var rows []converted
 	leftOut := map[string]int{}
 	for _, s := range result.Statements {
-		if a.account != nil {
-			a.account(s)
+		if account != nil {
+			account(s)
 		}
 		for _, joined := range s.Rows {
 			for _, row := range apart(joined) {

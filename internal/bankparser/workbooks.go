@@ -15,7 +15,14 @@ import (
 func NewCreditAgricole(logger logging.Logger) *Adapter {
 	a := New(logger, "credit-agricole", CreditAgricole)
 	a.workbook = true
-	a.account = func(s statement.Statement) {
+	a.account = a.logAccount("Account of the Crédit Agricole file")
+	return a
+}
+
+// logAccount says of an account how many of its rows are written, and its
+// balances.
+func (a *Adapter) logAccount(message string) func(statement.Statement) {
+	return func(s statement.Statement) {
 		written := 0
 		for _, row := range s.Rows {
 			if !row.Amount.IsZero() {
@@ -33,9 +40,8 @@ func NewCreditAgricole(logger logging.Logger) *Adapter {
 		if s.Closing != nil {
 			fields = append(fields, logging.Field{Key: "closing_balance", Value: s.Closing.StringFixed(2)})
 		}
-		a.GetLogger().Info("Account of the Crédit Agricole file", fields...)
+		a.GetLogger().Info(message, fields...)
 	}
-	return a
 }
 
 // NewLendosphere creates the adapter of the XLSX export of Lendosphere.

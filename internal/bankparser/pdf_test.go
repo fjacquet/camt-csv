@@ -21,6 +21,7 @@ const visecaPage = `Date       valeur Détails                 Monnaie     Monta
 
 const rekaPage = `Numéro de compte 11-222-333-4
 Forme d’argent Reka Reka-Pay
+Extrait de compte Page 1 / 1
 Date        Texte comptable         Carte          Débit     Crédit      Solde
 05.01.2026  Reka Berne                                       100.00     100.00
 06.01.2026  Frais                                   10.00                80.00
@@ -122,4 +123,37 @@ func TestRekaFirstRowByItsColumn(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, parsed.Transactions)
 	assert.Equal(t, "-100", parsed.Transactions[0].Amount.String())
+}
+
+// The balances of a Reka account are logged, when the file proves them.
+func TestRekaAccountIsLogged(t *testing.T) {
+	proven := strings.Replace(rekaPage, "80.00", "90.00", 1)
+	for name, c := range map[string]struct {
+		text   string
+		fields []logging.Field
+	}{
+		"proven": {proven, []logging.Field{
+			{Key: "account", Value: "112223334"}, {Key: "transactions", Value: 2},
+			{Key: "opening_balance", Value: "0.00"}, {Key: "closing_balance", Value: "90.00"}}},
+		"gap": {rekaPage, []logging.Field{{Key: "account", Value: "112223334"}, {Key: "transactions", Value: 2}}},
+		// The same adapter then reads another bank: nothing of Reka is said.
+		"viseca": {visecaPage, nil},
+	} {
+		t.Run(name, func(t *testing.T) {
+			logger := logging.NewMockLogger()
+			adapter := NewPDF(logger)
+			for _, text := range []string{proven, c.text} {
+				logger.Clear()
+				_, err := adapter.Parse(context.Background(), bytes.NewReader(pdftest.PDF(t, text)))
+				require.NoError(t, err)
+			}
+			var fields []logging.Field
+			for _, e := range logger.GetEntries() {
+				if e.Message == "Account of the Reka statement" {
+					fields = e.Fields
+				}
+			}
+			assert.Equal(t, c.fields, fields)
+		})
+	}
 }

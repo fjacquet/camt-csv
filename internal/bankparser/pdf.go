@@ -25,14 +25,14 @@ const rekaName = "Reka"
 // whole of it says.
 func NewPDF(logger logging.Logger) *Adapter {
 	a := New(logger, "pdf", nil)
-	a.byDocument = func(format string) Converter {
+	a.byDocument = func(format string) (Converter, func(statement.Statement)) {
 		switch format {
 		case visecaPDF:
-			return VisecaPDF
+			return VisecaPDF, nil
 		case rekaPDF:
-			return a.reka
+			return a.reka, a.logAccount("Account of the Reka statement")
 		default:
-			return GenericPDF
+			return GenericPDF, nil
 		}
 	}
 	return a

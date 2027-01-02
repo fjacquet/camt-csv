@@ -428,7 +428,7 @@ export CAMT_DATA_DIRECTORY="/path/to/custom/data"
 **Supported Types**:
 
 - Viseca credit card statements: the printed « Total » proves the rows
-- Reka-Pay account statements, in French: the column says which way the money went, and the balance after each row proves it. The balance before the first row is logged (`opening_balance`)
+- Reka-Pay account statements, in French: the column says which way the money went, and the balance after each row proves it. The account is logged, with its opening and closing balance (`opening_balance`, `closing_balance`) when every balance follows; otherwise no balance is said
 - Statements of other banks: the reading is a guess, from the lines that begin with a date
 
 The CSV of a PDF is written even when its rows are not proven, and the command then ends with status 1: the bank is not
