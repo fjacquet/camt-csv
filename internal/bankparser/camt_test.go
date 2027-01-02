@@ -137,6 +137,16 @@ func TestCAMTDirectDebitOrder(t *testing.T) {
 	assert.Equal(t, "Virement", parsed.Transactions[0].Type)
 }
 
+// A message written on several lines is whole.
+func TestCAMTSeveralLinesOfMessage(t *testing.T) {
+	parsed := readCAMT(t, camtFile(camtStmt(ownAccount, camtEntry("3.40", "DBIT", "REF-1",
+		`<NtryDtls><TxDtls><RmtInf><Ustrd>First line</Ustrd><Ustrd>second line</Ustrd></RmtInf></TxDtls></NtryDtls>`))))
+
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "First line second line", parsed.Transactions[0].RemittanceInfo)
+	assert.Equal(t, "First line second line", parsed.Transactions[0].Description)
+}
+
 func TestCAMTStatus(t *testing.T) {
 	entry := func(status string) string {
 		return strings.Replace(camtEntry("1.00", "DBIT", status, ""), ">BOOK<", ">"+status+"<", 1)
