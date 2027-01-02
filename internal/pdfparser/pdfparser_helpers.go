@@ -25,12 +25,12 @@ var (
 	tripleSpacePattern   = regexp.MustCompile(`[ ]{3,}`)
 
 	// Amount patterns
-	amountEndPattern      = regexp.MustCompile(`(\d+[\'.,]\d+)\s*(-)?$`)
+	amountEndPattern      = regexp.MustCompile(`(\d+(?:'\d{3})*[.,]\d+)\s*(-)?$`)
 	amountGenericPattern  = regexp.MustCompile(`[+-]?\s*(\d+'?)+[,\.]?\d*\s*(CHF|EUR|USD|\$|€)?`)
 	amountCurrencyPattern = regexp.MustCompile(`\d+[\.,]\d+\s*[A-Z]{3}|[A-Z]{3}\s*\d+[\.,]\d+`)
 
 	// Currency and fee patterns
-	foreignCurrencyPattern = regexp.MustCompile(`([A-Z]{3})\s+(\d+[\'.,]\d+)`)
+	foreignCurrencyPattern = regexp.MustCompile(`([A-Z]{3})\s+(\d+(?:'\d{3})*[.,]\d+)`)
 	exchangeRatePattern    = regexp.MustCompile(`Taux de conversion\s+(\d+\.\d+)`)
 	processingFeePattern   = regexp.MustCompile(`Frais de traitement\s+.+?\s+(\d+\.\d+)`)
 

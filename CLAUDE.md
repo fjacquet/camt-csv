@@ -26,6 +26,13 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 - Module: `fjacquet/camt-csv`, Go 1.27.5+
 - PDF support requires `poppler-utils` (`pdftotext` CLI)
 
+## Shared code is moving to go-bankfiles
+
+The readers of bank files and the cleaning and filing of payees move to [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
+in `/Users/fjacquet/Projects/go-bankfiles`, shared with talent in `/Users/fjacquet/Projects/talent`; its design is in `docs/superpowers/specs/` there.
+PDF text will come from go-pdf, in `/Users/fjacquet/Projects/go-pdf`. What has moved is no longer changed here. Until then, a fault
+fixed in a reader or a filing rule here is looked for in talent too, and the other way round. iCompta, output formats, AI and batch stay here.
+
 ## Architecture Overview
 
 This is a Go CLI tool that converts financial statement formats (CAMT.053 XML, PDF, Revolut CSV, Selma CSV, Crédit Agricole and Lendosphere XLSX) into standardized CSV with AI-powered categorization.
