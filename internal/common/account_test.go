@@ -142,23 +142,23 @@ func TestAccountKeyFromFilename(t *testing.T) {
 	}{
 		{
 			name:     "CAMT export names the account after the format prefix",
-			filename: "CAMT.053_54293249_2026-04-01_2026-04-30_1.xml",
-			want:     "54293249",
+			filename: "CAMT.053_87654321_2026-04-01_2026-04-30_1.xml",
+			want:     "87654321",
 		},
 		{
 			name:     "lowercase camt prefix is the same export",
-			filename: "camt.053_54293249_2026-04-01_2026-04-30_1.xml",
-			want:     "54293249",
+			filename: "camt.053_87654321_2026-04-01_2026-04-30_1.xml",
+			want:     "87654321",
 		},
 		{
 			name:     "full path resolves on the base name only",
-			filename: "/tmp/e-documents/CAMT.053_53153547_2026-05-01_2026-05-31_1.xml",
-			want:     "53153547",
+			filename: "/tmp/e-documents/CAMT.053_12345678_2026-05-01_2026-05-31_1.xml",
+			want:     "12345678",
 		},
 		{
 			name:     "PDF statement leads with the account number",
-			filename: "54293249_2026-05-01_E100_96411.pdf",
-			want:     "54293249",
+			filename: "87654321_2026-05-01_E100_96411.pdf",
+			want:     "87654321",
 		},
 		{
 			name:     "the 053 of the CAMT prefix is never the account",
@@ -177,7 +177,7 @@ func TestAccountKeyFromFilename(t *testing.T) {
 		},
 		{
 			name:     "digits later in the name are not the account",
-			filename: "statement_54293249.csv",
+			filename: "statement_87654321.csv",
 			want:     "",
 		},
 	}
@@ -202,7 +202,7 @@ func TestAccountKeyFromFilename_CompactDateIsNotAnAccount(t *testing.T) {
 		{"compact date leading a statement name", "20260401_releve.pdf", ""},
 		{"another month of the same account", "20260501_releve.pdf", ""},
 		{"a date-like number that is not a valid date is an account", "20261301_releve.pdf", "20261301"},
-		{"an eight-digit account number that is not a date", "54293249_2026-05-01_E100.pdf", "54293249"},
+		{"an eight-digit account number that is not a date", "87654321_2026-05-01_E100.pdf", "87654321"},
 	}
 
 	for _, tt := range tests {
@@ -223,18 +223,18 @@ func TestAccountKeyFromIBAN(t *testing.T) {
 	}{
 		{
 			name: "Swiss IBAN ends in the number its file names carry",
-			iban: "CH1700767000K54293249",
-			want: "54293249",
+			iban: "CH5700767000K87654321",
+			want: "87654321",
 		},
 		{
 			name: "another account of the same bank",
-			iban: "CH6000767000Z53153547",
-			want: "53153547",
+			iban: "CH9600767000Z12345678",
+			want: "12345678",
 		},
 		{
 			name: "spacing is how humans write IBANs",
-			iban: "CH17 0076 7000 K542 9324 9",
-			want: "54293249",
+			iban: "CH57 0076 7000 K876 5432 1",
+			want: "87654321",
 		},
 		{
 			name: "a trailing digit run is taken whole",

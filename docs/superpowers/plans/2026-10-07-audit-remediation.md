@@ -235,7 +235,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 func TestParse_SkipsEntryThatCannotBeBuilt(t *testing.T) {
 	const doc = `<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02"><BkToCstmrStmt><Stmt>
-<Acct><Id><IBAN>CH1700767000K54293249</IBAN></Id></Acct>
+<Acct><Id><IBAN>CH5700767000K87654321</IBAN></Id></Acct>
 <Ntry><Amt>10.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts>BOOK</Sts><BookgDt><Dt>2026-04-15</Dt></BookgDt><ValDt><Dt>2026-04-15</Dt></ValDt></Ntry>
 <Ntry><Amt Ccy="CHF">120.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts>BOOK</Sts><BookgDt><Dt>2026-04-16</Dt></BookgDt><ValDt><Dt>2026-04-16</Dt></ValDt></Ntry>
 </Stmt></BkToCstmrStmt></Document>`
@@ -1127,7 +1127,7 @@ func (r *recordingCategorizer) Categorize(_ context.Context, party string, _ boo
 func TestParse_CategorizesWithCleanedPartyAndISODate(t *testing.T) {
 	const doc = `<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02"><BkToCstmrStmt><Stmt>
-<Acct><Id><IBAN>CH1700767000K54293249</IBAN></Id></Acct>
+<Acct><Id><IBAN>CH5700767000K87654321</IBAN></Id></Acct>
 <Ntry><Amt Ccy="CHF">12.50</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts>BOOK</Sts><BookgDt><Dt>2026-04-15</Dt></BookgDt><ValDt><Dt>2026-04-15</Dt></ValDt>
 <AddtlNtryInf>PMT CARTE Migros Lausanne</AddtlNtryInf></Ntry>
 </Stmt></BkToCstmrStmt></Document>`

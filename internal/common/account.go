@@ -89,7 +89,7 @@ var (
 // It answers "" rather than falling back to the base name: a fallback would be
 // fine for labelling but wrong for grouping, where every unrecognized file
 // would become its own account. Callers grouping by account need to be able to
-// tell "account 54293249" from "no account here".
+// tell "account 87654321" from "no account here".
 func AccountKeyFromFilename(path string) string {
 	baseName := filepath.Base(path)
 
@@ -128,7 +128,7 @@ func isCompactDate(digits string) bool {
 //
 // It takes the trailing run of digits when there is a long enough one, because
 // that is the number the same bank puts in its file names: the statement says
-// CH17 0076 7000 K542 9324 9 and the file is called CAMT.053_54293249_…, and
+// CH57 0076 7000 K876 5432 1 and the file is called CAMT.053_87654321_…, and
 // both must land in one CSV rather than two. The letter that separates the
 // account number from the branch part of a Swiss IBAN is what makes the run
 // end where it does; an identifier with no such run keeps its whole sanitized

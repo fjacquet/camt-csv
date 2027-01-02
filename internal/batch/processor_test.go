@@ -1014,7 +1014,7 @@ func TestProcessDirectory_ZeroTransactionRerunWarnsAboutStaleCSV(t *testing.T) {
 
 	// The stale file carries the account suffix a real earlier run would
 	// have written: the base name is never an output path.
-	staleFile := AccountOutputPathFor(outputFile, "54293249")
+	staleFile := AccountOutputPathFor(outputFile, "87654321")
 	staleContent := "date,amount\n2024-01-01,10\n"
 	require.NoError(t, os.WriteFile(staleFile, []byte(staleContent), 0600))
 
@@ -1203,7 +1203,7 @@ func TestProcessDirectory_RepeatRunIgnoresAccountOutputs(t *testing.T) {
 	inputDir := t.TempDir()
 	outputFile := filepath.Join(inputDir, "releves.csv")
 
-	writeSample(t, inputDir, "CAMT.053_54293249_2026-04-01_2026-04-30_1.xml", "x")
+	writeSample(t, inputDir, "CAMT.053_87654321_2026-04-01_2026-04-30_1.xml", "x")
 
 	mockParser := newMockParser()
 	mockParser.parseFunc = func(_ context.Context, _ io.Reader) ([]models.Transaction, error) {
@@ -1213,7 +1213,7 @@ func TestProcessDirectory_RepeatRunIgnoresAccountOutputs(t *testing.T) {
 
 	_, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
-	require.FileExists(t, AccountOutputPathFor(outputFile, "54293249"))
+	require.FileExists(t, AccountOutputPathFor(outputFile, "87654321"))
 
 	manifest, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
@@ -1312,7 +1312,7 @@ func TestProcessDirectory_LogsFilesSkippedAsOwnOutput(t *testing.T) {
 	inputDir := t.TempDir()
 	outputFile := filepath.Join(inputDir, "releves.csv")
 
-	writeSample(t, inputDir, "releves_54293249.csv", "x")
+	writeSample(t, inputDir, "releves_87654321.csv", "x")
 	writeSample(t, inputDir, "a.csv", "x")
 
 	mockParser := newMockParser()
@@ -1327,7 +1327,7 @@ func TestProcessDirectory_LogsFilesSkippedAsOwnOutput(t *testing.T) {
 	var named bool
 	for _, entry := range logger.GetEntries() {
 		for _, f := range entry.Fields {
-			if v, ok := f.Value.(string); ok && strings.HasSuffix(v, "releves_54293249.csv") {
+			if v, ok := f.Value.(string); ok && strings.HasSuffix(v, "releves_87654321.csv") {
 				named = true
 			}
 		}
@@ -1371,7 +1371,7 @@ func TestProcessDirectory_StaleOutputWarningSurvivesGlobCharsInPath(t *testing.T
 	require.NoError(t, os.MkdirAll(outputDir, 0750))
 	outputFile := filepath.Join(outputDir, "out.csv")
 
-	stale := AccountOutputPathFor(outputFile, "54293249")
+	stale := AccountOutputPathFor(outputFile, "87654321")
 	require.NoError(t, os.WriteFile(stale, []byte("date,amount\n"), 0600))
 
 	writeSample(t, inputDir, "a.csv", "x")
@@ -1409,7 +1409,7 @@ func TestProcessDirectory_StatementAccountBeatsFileName(t *testing.T) {
 	mockParser := newMockParser()
 	mockParser.parseFunc = func(_ context.Context, _ io.Reader) ([]models.Transaction, error) {
 		tx := sampleTransaction()
-		tx.IBAN = "CH1700767000K54293249"
+		tx.IBAN = "CH5700767000K87654321"
 		return []models.Transaction{tx}, nil
 	}
 	bp := NewBatchProcessor(PinnedResolver(mockParser), logger, formatter.NewStandardFormatter(), false)
@@ -1417,11 +1417,11 @@ func TestProcessDirectory_StatementAccountBeatsFileName(t *testing.T) {
 	manifest, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
 
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "54293249"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "87654321"))
 	assert.NoFileExists(t, AccountOutputPathFor(outputFile, "99999999"),
 		"the file name must not override what the statement says")
 	require.Len(t, manifest.Accounts, 1)
-	assert.Equal(t, "54293249", manifest.Accounts[0].Account)
+	assert.Equal(t, "87654321", manifest.Accounts[0].Account)
 }
 
 // A renamed export carries no account in its name, which is what used to send
@@ -1436,8 +1436,8 @@ func TestProcessDirectory_RenamedFilesSplitByStatementAccount(t *testing.T) {
 	writeSample(t, inputDir, "camt53-49.xml", "x")
 
 	ibans := map[string]string{
-		"camt53-47.xml": "CH6000767000Z53153547",
-		"camt53-49.xml": "CH1700767000K54293249",
+		"camt53-47.xml": "CH9600767000Z12345678",
+		"camt53-49.xml": "CH5700767000K87654321",
 	}
 	resolve := func(filePath string) (Resolution, error) {
 		iban := ibans[filepath.Base(filePath)]
@@ -1454,8 +1454,8 @@ func TestProcessDirectory_RenamedFilesSplitByStatementAccount(t *testing.T) {
 	_, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
 
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "53153547"))
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "54293249"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "12345678"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "87654321"))
 	assert.NoFileExists(t, AccountOutputPathFor(outputFile, unknownAccount),
 		"nothing is unattributed once the statements are read")
 }
@@ -1474,8 +1474,8 @@ func TestProcessDirectory_OneFileCoveringTwoAccountsSplits(t *testing.T) {
 	mockParser := newMockParser()
 	mockParser.parseFunc = func(_ context.Context, _ io.Reader) ([]models.Transaction, error) {
 		first, second := sampleTransaction(), sampleTransaction()
-		first.IBAN = "CH6000767000Z53153547"
-		second.IBAN = "CH1700767000K54293249"
+		first.IBAN = "CH9600767000Z12345678"
+		second.IBAN = "CH5700767000K87654321"
 		return []models.Transaction{first, second}, nil
 	}
 	bp := NewBatchProcessor(PinnedResolver(mockParser), logger, formatter.NewStandardFormatter(), false)
@@ -1483,8 +1483,8 @@ func TestProcessDirectory_OneFileCoveringTwoAccountsSplits(t *testing.T) {
 	manifest, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
 
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "53153547"))
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "54293249"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "12345678"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "87654321"))
 	require.Len(t, manifest.Accounts, 2)
 	assert.Equal(t, 1, manifest.Accounts[0].TransactionCount)
 	assert.Equal(t, 1, manifest.Accounts[1].TransactionCount)
@@ -1498,7 +1498,7 @@ func TestProcessDirectory_FallsBackToFileNameWhenContentIsSilent(t *testing.T) {
 	outputDir := t.TempDir()
 	outputFile := filepath.Join(outputDir, "releves.csv")
 
-	writeSample(t, inputDir, "54293249_2026-05-01_E100.pdf", "x")
+	writeSample(t, inputDir, "87654321_2026-05-01_E100.pdf", "x")
 
 	mockParser := newMockParser()
 	mockParser.parseFunc = func(_ context.Context, _ io.Reader) ([]models.Transaction, error) {
@@ -1509,7 +1509,7 @@ func TestProcessDirectory_FallsBackToFileNameWhenContentIsSilent(t *testing.T) {
 	_, err := bp.ProcessDirectory(context.Background(), inputDir, outputFile)
 	require.NoError(t, err)
 
-	assert.FileExists(t, AccountOutputPathFor(outputFile, "54293249"))
+	assert.FileExists(t, AccountOutputPathFor(outputFile, "87654321"))
 }
 
 // Formats with no IBAN may still name the sub-account in their content —

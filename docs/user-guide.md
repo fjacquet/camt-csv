@@ -322,8 +322,8 @@ Process every file in a directory by pointing `convert` at the directory instead
 **Features:**
 
 - Automatically detects each file's format
-- Groups transactions by account and writes one date-sorted CSV per account, named from `-o`: `output.csv` produces `output_54293249.csv`, `output_53153547.csv`, and so on
-- Reads the account from the statement itself for CAMT.053 files, so renamed exports still split correctly; for formats that carry no account (PDF, Revolut, Selma) it reads the file name (`CAMT.053_54293249_...`, or a leading account number)
+- Groups transactions by account and writes one date-sorted CSV per account, named from `-o`: `output.csv` produces `output_87654321.csv`, `output_12345678.csv`, and so on
+- Reads the account from the statement itself for CAMT.053 files, so renamed exports still split correctly; for formats that carry no account (PDF, Revolut, Selma) it reads the file name (`CAMT.053_87654321_...`, or a leading account number)
 - The statement wins when the two disagree — a file renamed or copied under the wrong name does not send its rows to another account
 - A single CAMT document covering several accounts is split across their CSVs, not merged into one
 - Files with neither source are written together to `output_unknown.csv`, and a run merging several of them says so
