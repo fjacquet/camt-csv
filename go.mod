@@ -3,8 +3,7 @@ module fjacquet/camt-csv
 go 1.27.5
 
 require (
-	github.com/fjacquet/go-bankfiles v0.2.0
-	github.com/gocarina/gocsv v1.0.3
+	github.com/fjacquet/go-bankfiles v0.2.1-0.20270102131517-6a1d6adee8b1
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
 	github.com/shopspring/decimal v1.6.0
@@ -13,7 +12,6 @@ require (
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/net v0.65.0
 	golang.org/x/text v0.45.0
 	golang.org/x/time v0.16.0
 	gopkg.in/yaml.v3 v3.0.1
