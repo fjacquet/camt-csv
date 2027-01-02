@@ -265,8 +265,9 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 5. **AIStrategy**: Gemini API fallback with rate limiting (optional, controlled by `autoLearnEnabled`)
 
 **Cleaning of names:**
-- Names are cleaned by [go-bankfiles](https://github.com/fjacquet/go-bankfiles), package `payee`, which talent uses too
-- A fault of cleaning is fixed there, with a test, whichever program showed it
+- The categorizer and the reader of Crédit Agricole clean names with [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
+  package `payee`, which talent uses too; a fault there is fixed there, with a test, whichever program showed it
+- The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here
 
 **AI Result Persistence:**
 - **Auto-learn ON**: AI results saved directly to `creditors.yaml`/`debtors.yaml` (with backups)
