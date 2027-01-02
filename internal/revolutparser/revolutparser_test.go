@@ -43,7 +43,8 @@ CARD_PAYMENT,Current,2025-01-08 19:39:37,2025-01-09 10:47:04,Obsidian,-9.14,0.00
 	// Test parsing
 	logger := logging.NewLogrusAdapter("info", "text")
 	adapter := NewAdapter(logger)
-	transactions, err := adapter.Parse(context.Background(), file)
+	parsed, err := adapter.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	assert.NoError(t, err, "Failed to parse Revolut CSV file")
 	assert.Equal(t, 4, len(transactions), "Expected 4 transactions")
 
@@ -523,7 +524,8 @@ CARD_PAYMENT,Current,2025-01-02 08:07:09,2025-01-03 15:38:51,Coffee,INVALID_AMOU
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// Parser should handle gracefully or return descriptive error
 		if err != nil {
 			// If error, should mention amount parsing

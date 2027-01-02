@@ -42,7 +42,8 @@ Recouvrement de la créance par
 Viseca Payment Services SA
 `
 	adapter := NewAdapter(logging.NewLogrusAdapter("info", "text"), NewMockPDFExtractor(text, nil))
-	txs, err := adapter.Parse(context.Background(), strings.NewReader("x"))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader("x"))
+	txs := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, txs, 6)
 
@@ -73,7 +74,8 @@ func TestVisecaPDF_Thousands(t *testing.T) {
 26.09.26 27.09.26 EXAMPLE JET, GENEVE CH                                1'234'567.80
 `
 	adapter := NewAdapter(logging.NewLogrusAdapter("info", "text"), NewMockPDFExtractor(text, nil))
-	txs, err := adapter.Parse(context.Background(), strings.NewReader("x"))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader("x"))
+	txs := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, txs, 4)
 

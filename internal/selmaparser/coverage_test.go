@@ -106,7 +106,8 @@ func TestParse_FrenchHeaders(t *testing.T) {
 	ok, err := validateFormat(strings.NewReader(csv), nil)
 	require.NoError(t, err)
 	require.True(t, ok)
-	txs, err := a.Parse(context.Background(), strings.NewReader(csv))
+	parsed, err := a.Parse(context.Background(), strings.NewReader(csv))
+	txs := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, txs, 1)
 	assert.Equal(t, "IE00BMDBMP28", txs[0].PartyName)
@@ -119,7 +120,8 @@ func TestAdapter_SecurityNames(t *testing.T) {
 		"2026-09-07,trade,1,IE00BMDBMP28,-8,CHF,1\n2026-09-07,trade,2,XX0000000000,-8,CHF,1\n"
 	a := NewAdapter(logging.NewLogrusAdapter("info", "text"))
 	a.SetSecurityNames(map[string]string{"IE00BMDBMP28": "IE00BMDBMP28-iShares"})
-	txs, err := a.Parse(context.Background(), strings.NewReader(csv))
+	parsed, err := a.Parse(context.Background(), strings.NewReader(csv))
+	txs := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, txs, 2)
 	assert.Equal(t, "IE00BMDBMP28-iShares", txs[0].Fund)

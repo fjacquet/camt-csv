@@ -63,13 +63,13 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	}()
 
 	// Parse transactions
-	transactions, err := p.Parse(ctx, file)
+	parsed, err := p.Parse(ctx, file)
 	if err != nil {
 		return fmt.Errorf("error parsing file: %w", err)
 	}
 
 	// Write transactions using the selected formatter
-	if err := internalcommon.WriteTransactionsToCSVWithFormatter(transactions, outputFile, log, formatter, delimiter); err != nil {
+	if err := internalcommon.WriteTransactionsToCSVWithFormatter(parsed.Transactions, outputFile, log, formatter, delimiter); err != nil {
 		return fmt.Errorf("error writing CSV: %w", err)
 	}
 

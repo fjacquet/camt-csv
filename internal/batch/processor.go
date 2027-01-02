@@ -642,7 +642,7 @@ func (bp *BatchProcessor) parseFile(ctx context.Context, filePath string) ([]mod
 		}
 	}()
 
-	transactions, err := p.Parse(ctx, file)
+	parsed, err := p.Parse(ctx, file)
 	if err != nil {
 		result.Error = err.Error()
 		bp.logger.WithError(err).Warn("Parse error",
@@ -651,6 +651,7 @@ func (bp *BatchProcessor) parseFile(ctx context.Context, filePath string) ([]mod
 	}
 
 	// Success!
+	transactions := parsed.Transactions
 	result.Success = true
 	result.RecordCount = len(transactions)
 

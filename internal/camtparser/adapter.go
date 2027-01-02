@@ -32,10 +32,10 @@ func NewAdapter(logger logging.Logger) *Adapter {
 //
 // The document shape lives in camt053_schema.go and the per-entry mapping in
 // entry_mapping.go; this method only drives the decode-map-categorize loop.
-func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
 	xmlData, err := io.ReadAll(r)
 	if err != nil {
-		return nil, fmt.Errorf("error reading from reader: %w", err)
+		return parser.Parsed{}, fmt.Errorf("error reading from reader: %w", err)
 	}
 
 	decoder := xml.NewDecoder(bytes.NewReader(xmlData))
@@ -45,7 +45,7 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction,
 
 	var doc camtDocument
 	if err := decoder.Decode(&doc); err != nil {
-		return nil, fmt.Errorf("error decoding XML: %w", err)
+		return parser.Parsed{}, fmt.Errorf("error decoding XML: %w", err)
 	}
 
 	var transactions []models.Transaction
@@ -59,7 +59,7 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction,
 
 		for _, entry := range stmt.Entries {
 			if err := ctx.Err(); err != nil {
-				return nil, err
+				return parser.Parsed{}, err
 			}
 
 			transaction, ok := a.entryToTransaction(entry, statementAccount)
@@ -70,7 +70,7 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction,
 		}
 	}
 
-	return common.ProcessTransactionsWithPartyName(ctx, transactions, a.GetLogger(), a.GetCategorizer(), "CAMT", camtPartyName)
+	return parser.Transactions(common.ProcessTransactionsWithPartyName(ctx, transactions, a.GetLogger(), a.GetCategorizer(), "CAMT", camtPartyName))
 }
 
 // camtPartyName is who a CAMT entry is with: the resolved party, else the

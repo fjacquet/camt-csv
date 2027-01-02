@@ -6,7 +6,6 @@ import (
 	"os"
 
 	"fjacquet/camt-csv/internal/logging"
-	"fjacquet/camt-csv/internal/models"
 	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/xlsx"
 )
@@ -22,8 +21,8 @@ func NewAdapter(logger logging.Logger) *Adapter {
 }
 
 // Parse reads the workbook and returns its transactions.
-func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
-	return Parse(ctx, r, a.GetLogger(), a.GetCategorizer())
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
+	return parser.Transactions(Parse(ctx, r, a.GetLogger(), a.GetCategorizer()))
 }
 
 // ValidateFormat checks if a file is an XLSX export of Lendosphere.

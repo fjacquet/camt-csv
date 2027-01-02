@@ -241,7 +241,8 @@ Value1;Value2;Value3`
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// Parser handles gracefully and returns empty transactions
 		assert.NoError(t, err)
 		assert.Empty(t, transactions, "Malformed CSV should result in no transactions")
@@ -285,7 +286,8 @@ PMT CARTE RATP;15.04.2025;INVALID_AMOUNT;CHF`
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// Parser handles gracefully - logs warning and skips invalid row
 		assert.NoError(t, err)
 		assert.Empty(t, transactions, "Invalid amount should result in skipped transaction")

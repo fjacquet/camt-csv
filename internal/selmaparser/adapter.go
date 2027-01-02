@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"fjacquet/camt-csv/internal/logging"
-	"fjacquet/camt-csv/internal/models"
 	"fjacquet/camt-csv/internal/parser"
 )
 
@@ -28,7 +27,7 @@ func NewAdapter(logger logging.Logger) *Adapter {
 }
 
 // Parse reads data from the provided io.Reader and returns a slice of Transaction models.
-func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
 	txs, err := ParseWithCategorizer(ctx, r, a.GetLogger(), a.GetCategorizer())
 	missing := map[string]bool{}
 	for i := range txs {
@@ -49,7 +48,7 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction,
 		a.GetLogger().Warn("NEW SECURITY NEEDED in iCompta (not created): create it as \"ISIN-name\" with its ticker, then re-import",
 			logging.Field{Key: "isin", Value: isin})
 	}
-	return txs, err
+	return parser.Transactions(txs, err)
 }
 
 // ValidateFormat checks if a file is a valid Selma CSV file.

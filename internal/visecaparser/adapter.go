@@ -6,7 +6,6 @@ import (
 	"os"
 
 	"fjacquet/camt-csv/internal/logging"
-	"fjacquet/camt-csv/internal/models"
 	"fjacquet/camt-csv/internal/parser"
 )
 
@@ -31,9 +30,9 @@ func NewAdapter(logger logging.Logger) *Adapter {
 func (a *Adapter) SetKeepPayments(keep bool) { a.keepPayments = keep }
 
 // Parse reads data from the provided io.Reader and returns a slice of Transaction models.
-func (a *Adapter) Parse(ctx context.Context, r io.Reader) ([]models.Transaction, error) {
-	return ParseWithOptions(ctx, r, a.GetLogger(), a.GetCategorizer(),
-		Options{KeepPayments: a.keepPayments})
+func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error) {
+	return parser.Transactions(ParseWithOptions(ctx, r, a.GetLogger(), a.GetCategorizer(),
+		Options{KeepPayments: a.keepPayments}))
 }
 
 // ValidateFormat checks if a file is a valid Viseca CSV export.

@@ -140,7 +140,8 @@ func TestParseFile(t *testing.T) {
 	// Test parsing
 	logger := logging.NewLogrusAdapter("info", "text")
 	adapter := NewAdapter(logger)
-	transactions, err := adapter.Parse(context.Background(), file)
+	parsed, err := adapter.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	assert.NoError(t, err, "Failed to parse CAMT.053 XML file")
 	assert.Equal(t, 1, len(transactions), "Expected 1 transaction")
 
@@ -165,7 +166,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 		invalidXML := `<invalid>not a camt document</invalid>`
 		file := strings.NewReader(invalidXML)
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		assert.Error(t, err)
 		assert.Nil(t, transactions)
 		assert.Contains(t, err.Error(), "error decoding XML")
@@ -175,7 +177,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 		emptyXML := ``
 		file := strings.NewReader(emptyXML)
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		assert.Error(t, err)
 		assert.Nil(t, transactions)
 	})
@@ -184,7 +187,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 		malformedXML := `<?xml version="1.0"?><Document><unclosed>`
 		file := strings.NewReader(malformedXML)
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		assert.Error(t, err)
 		assert.Nil(t, transactions)
 	})
@@ -204,7 +208,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 </Document>`
 
 		file := strings.NewReader(xmlWithMissingAmount)
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 
 		// Should not error but may have zero amount
 		assert.NoError(t, err)
@@ -228,7 +233,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 </Document>`
 
 		file := strings.NewReader(xmlWithInvalidDate)
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 
 		// Should handle gracefully - may log warning but not fail
 		assert.NoError(t, err)
@@ -253,7 +259,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 </Document>`
 
 		file := strings.NewReader(xmlWithInvalidAmount)
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 
 		// Should handle gracefully
 		assert.NoError(t, err)
@@ -277,7 +284,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 </Document>`
 
 		file := strings.NewReader(xmlWithoutCurrency)
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 
 		// Should handle gracefully
 		assert.NoError(t, err)
@@ -316,7 +324,8 @@ func TestCAMTParser_ErrorScenarios(t *testing.T) {
 </Document>`)
 
 		file := strings.NewReader(xmlBuilder.String())
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 
 		assert.NoError(t, err)
 		assert.Equal(t, 1000, len(transactions))
@@ -429,7 +438,8 @@ func TestCAMTParser_ErrorMessagesIncludeFilePath(t *testing.T) {
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// The entry cannot be built (no amount or currency), so it is skipped
 		// rather than emitted as a zero-value row.
 		assert.NoError(t, err)
@@ -461,7 +471,8 @@ func TestCAMTParser_ErrorMessagesIncludeFilePath(t *testing.T) {
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// Parser should handle gracefully or return descriptive error
 		if err != nil {
 			// If error, should mention date parsing
@@ -518,7 +529,8 @@ func TestParse_CarriesStatementAccountOnEachTransaction(t *testing.T) {
 
 	adapter := NewAdapter(logging.NewMockLogger())
 
-	transactions, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, transactions, 2)
 
@@ -560,7 +572,8 @@ func TestParse_NameFallsBackToDescriptionWithoutParty(t *testing.T) {
 
 	adapter := NewAdapter(logging.NewMockLogger())
 
-	transactions, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, transactions, 1)
 
@@ -580,7 +593,8 @@ func TestParse_SkipsEntryThatCannotBeBuilt(t *testing.T) {
 
 	logger := logging.NewMockLogger()
 	adapter := NewAdapter(logger)
-	transactions, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 
 	require.Len(t, transactions, 1, "the unbuildable entry is skipped, the other kept")
@@ -610,7 +624,8 @@ func TestParse_CategorizesWithCleanedPartyAndISODate(t *testing.T) {
 	rec := &recordingCategorizer{}
 	adapter := NewAdapter(logging.NewMockLogger())
 	adapter.SetCategorizer(rec)
-	txs, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader(doc))
+	txs := parsed.Transactions
 	require.NoError(t, err)
 	require.Len(t, txs, 1)
 	require.Len(t, rec.parties, 1)

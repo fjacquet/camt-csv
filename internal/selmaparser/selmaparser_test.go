@@ -108,7 +108,8 @@ func TestParseFile(t *testing.T) {
 	// Test parsing the file
 	logger := logging.NewLogrusAdapter("info", "text")
 	adapter := NewAdapter(logger)
-	transactions, err := adapter.Parse(context.Background(), file)
+	parsed, err := adapter.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	assert.NoError(t, err, "ParseFile should not return an error for valid input")
 	assert.NotNil(t, transactions, "Transactions should not be nil")
 	assert.Equal(t, 2, len(transactions), "Should have parsed 2 transactions")
@@ -180,7 +181,8 @@ func TestProperty_SelmaCategorizationIntegration(t *testing.T) {
 			adapter.SetCategorizer(mockCategorizer)
 
 			// Parse the CSV
-			transactions, err := adapter.Parse(context.Background(), file)
+			parsed, err := adapter.Parse(context.Background(), file)
+			transactions := parsed.Transactions
 			require.NoError(t, err)
 
 			// Verify that categorization was applied
@@ -318,7 +320,8 @@ Value1,Value2,Value3`
 		require.NoError(t, err)
 		defer func() { _ = file.Close() }()
 
-		transactions, err := adapter.Parse(context.Background(), file)
+		parsed, err := adapter.Parse(context.Background(), file)
+		transactions := parsed.Transactions
 		// Parser should handle gracefully or return descriptive error
 		if err != nil {
 			// If error, should mention amount parsing

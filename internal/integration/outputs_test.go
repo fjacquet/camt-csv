@@ -133,7 +133,8 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	require.NoError(t, err)
 	defer func() { require.NoError(t, f.Close()) }()
 
-	transactions, err := p.Parse(context.Background(), f)
+	parsed, err := p.Parse(context.Background(), f)
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 	return app, transactions
 }

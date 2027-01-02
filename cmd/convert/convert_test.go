@@ -549,7 +549,8 @@ func TestConvert_PDFDirectoryConsolidates(t *testing.T) {
 	require.NoError(t, err)
 	f, err := os.Open(statementA)
 	require.NoError(t, err)
-	singleFileTransactions, err := res.Parser.Parse(context.Background(), f)
+	parsed, err := res.Parser.Parse(context.Background(), f)
+	singleFileTransactions := parsed.Transactions
 	require.NoError(t, f.Close())
 	require.NoError(t, err)
 	require.Len(t, singleFileTransactions, 2, "the made-up PDF must parse to its two transactions")

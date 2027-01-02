@@ -55,7 +55,8 @@ func TestParseFile(t *testing.T) {
 
 	logger := logging.NewLogrusAdapter("info", "text")
 	adapter := NewAdapter(logger)
-	transactions, err := adapter.Parse(context.Background(), file)
+	parsed, err := adapter.Parse(context.Background(), file)
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 	assert.Len(t, transactions, 3)
 

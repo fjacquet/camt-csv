@@ -270,7 +270,8 @@ func TestAdapter_ValidateFormat(t *testing.T) {
 
 func TestAdapter_Parse(t *testing.T) {
 	adapter := NewAdapter(newTestLogger())
-	transactions, err := adapter.Parse(context.Background(), strings.NewReader(validCryptoCSV()))
+	parsed, err := adapter.Parse(context.Background(), strings.NewReader(validCryptoCSV()))
+	transactions := parsed.Transactions
 	require.NoError(t, err)
 	assert.Len(t, transactions, 2)
 }
