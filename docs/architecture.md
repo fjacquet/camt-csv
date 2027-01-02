@@ -260,11 +260,12 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 **Five-Tier Strategy Approach:**
 1. **DirectMappingStrategy**: Exact name matches from creditors.yaml/debtors.yaml (fastest)
 2. **FamilyStrategy**: Known names that read alike without shop number and town, or that begin alike (ADR-022)
-3. **KeywordStrategy**: Pattern matching from categories.yaml (local processing)
+3. **KeywordStrategy**: Whole words from categories.yaml, without case, accents or signs, the town of the party and of the description left out
 4. **SemanticStrategy**: Vector-based embedding similarity matching transactions to category concepts (local AI)
 5. **AIStrategy**: Gemini API fallback with rate limiting (optional, controlled by `autoLearnEnabled`)
 
-**Cleaning of names:**
+**Cleaning and filing of names:**
+- The rules of families and of words are those of go-bankfiles' `payee`; camt-csv keeps the order of its steps and its mappings
 - The categorizer and the reader of Crédit Agricole clean names with [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
   package `payee`, which talent uses too; a fault there is fixed there, with a test, whichever program showed it
 - The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here

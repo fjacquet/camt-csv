@@ -30,6 +30,10 @@ The cleaning of names (`statement.Alike`, `statement.WithoutTown`) is imported f
 Note of 2 January 2027: since then the cleaning comes from `github.com/fjacquet/go-bankfiles`, package `payee`,
 which talent uses too; camt-csv no longer depends on talent.
 
+Second note of 2 January 2027: the filing by families and by words is go-bankfiles' too (`payee.Families`,
+`payee.WordsOf`), with the same rules for families. For keywords, accents and signs no longer count (a sign reads
+as a space), and the town at the end of a description is left out, as it already was for a party.
+
 ## Consequences
 
 - Good: a branch never seen needs no line and no AI request.

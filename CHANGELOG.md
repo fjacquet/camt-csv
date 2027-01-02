@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Names are cleaned by the library go-bankfiles instead of the talent module; the output does not change.
+- Names are filed by go-bankfiles too. The category of a transaction can differ from before, through keywords only:
+  accents no longer count (`café` is found in `CAFE`), a sign reads as a space (`b&b` is found in `B B`), and the town at
+  the end of a description is ignored, as that of a party already was.
 
 ## [4.7.1] - 2027-01-02
 

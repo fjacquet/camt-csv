@@ -232,9 +232,13 @@ func TestKeywordStrategy_Categorize(t *testing.T) {
 // "rc" inside "ARRCO", which filed supermarkets under Pension and Assurances.
 func TestKeywordStrategy_MatchesWholeWordsOnly(t *testing.T) {
 	cats := []models.CategoryConfig{
+		// Before "ai", which "claude.ai" holds too: the order of the file decides.
+		{Name: "Abonnements", Keywords: []string{"claude.ai"}},
 		{Name: "Pension", Keywords: []string{"ai", "caisse de pension"}},
 		{Name: "Assurances", Keywords: []string{"rc", "assurance"}},
-		{Name: "Loisirs", Keywords: []string{"b&b", "café"}},
+		{Name: "Loisirs", Keywords: []string{"b&b", "café", "théâtre"}},
+		{Name: "Shopping", Keywords: []string{"h&m"}},
+		{Name: "Assurance Maladie", Keywords: []string{"zurich"}},
 	}
 	tests := []struct {
 		name  string
@@ -256,6 +260,12 @@ func TestKeywordStrategy_MatchesWholeWordsOnly(t *testing.T) {
 		{"description has the same rule", "Store", "SAINT", ""},
 		{"later occurrence is found after a false one", "SAINT AI", "", "Pension"},
 		{"accented keyword, case-insensitive", "CAFÉ DU LAC", "", "Loisirs"},
+		{"accented keyword, text without accent", "THEATRE MODELE", "", "Loisirs"},
+		{"accented text, keyword without accent", "Zürich Modele", "", "Assurance Maladie"},
+		{"town of the description does not count", "Store", "Magasin Modele, 8005 Zurich CH", ""},
+		{"same word before the town counts", "Store", "Zurich Modele, 1000 Lausanne CH", "Assurance Maladie"},
+		{"ampersand in a keyword", "H&M Lausanne", "", "Shopping"},
+		{"dot in a keyword", "CLAUDE.AI SUBSCRIPTION", "", "Abonnements"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
