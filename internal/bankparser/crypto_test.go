@@ -52,3 +52,20 @@ func TestCryptoSaleIsMoneyIn(t *testing.T) {
 		"03-06 00:00|Vente XBBB (2 XBBB)|Revolut Crypto - XBBB|Vente|XBBB|XBBB|6|EUR|0.2|CRDT",
 	}, cryptoWritten(parsed))
 }
+
+func TestCryptoStakingIsLeftOut(t *testing.T) {
+	logger := logging.NewMockLogger()
+	parsed := readCrypto(t, logger, `XBBB,Mise en staking,"2",,"4,00 EUR",,"7 avr. 2031, 00:00:00"
+XBBB,Retrait du staking,"2",,"4,00 EUR",,"8 avr. 2031, 00:00:00"
+`)
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Empty(t, parsed.Rejected)
+	var left []any
+	for _, e := range logger.GetEntries() {
+		if e.Message == "Rows left out" {
+			left = append(left, e.Fields[0].Value, e.Fields[1].Value)
+		}
+	}
+	assert.Equal(t, []any{"staking", 2}, left)
+}
