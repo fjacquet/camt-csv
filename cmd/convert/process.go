@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 
+	"fjacquet/camt-csv/cmd/root"
 	internalcommon "fjacquet/camt-csv/internal/common"
 	"fjacquet/camt-csv/internal/container"
 	"fjacquet/camt-csv/internal/logging"
@@ -71,6 +72,13 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	// Write transactions using the selected formatter
 	if err := internalcommon.WriteTransactionsToCSVWithFormatter(parsed.Transactions, outputFile, log, formatter, delimiter); err != nil {
 		return fmt.Errorf("error writing CSV: %w", err)
+	}
+
+	// The CSV holds the other rows; the exit status says that some are missing.
+	if n := len(parsed.Rejected); n > 0 {
+		parser.WarnRejected(log, inputFile, parsed.Rejected)
+		log.Warn("Some rows could not be read", logging.Field{Key: "rejected", Value: n})
+		root.SetExitCode(1)
 	}
 
 	log.Info("Conversion completed successfully!")

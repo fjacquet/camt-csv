@@ -22,6 +22,16 @@ type Parsed struct {
 	Rejected     []Rejection
 }
 
+// WarnRejected names each row of file that could not be read.
+func WarnRejected(logger logging.Logger, file string, rejected []Rejection) {
+	for _, r := range rejected {
+		logger.Warn("Row not read",
+			logging.Field{Key: "file", Value: file},
+			logging.Field{Key: "line", Value: r.Line},
+			logging.Field{Key: "reason", Value: r.Reason})
+	}
+}
+
 // Transactions wraps the result of a reader that rejects no row.
 func Transactions(transactions []models.Transaction, err error) (Parsed, error) {
 	return Parsed{Transactions: transactions}, err

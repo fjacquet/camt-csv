@@ -159,6 +159,15 @@ func convertDirectory(ctx context.Context, appContainer *container.Container, re
 			manifest.FailureCount, manifestPath))
 	}
 
+	rejected := 0
+	for _, result := range manifest.Results {
+		rejected += len(result.Rejected)
+	}
+	if rejected > 0 {
+		logger.Warn(fmt.Sprintf("Some rows could not be read (see %s for details)", manifestPath),
+			logging.Field{Key: "rejected", Value: rejected})
+	}
+
 	if exitCode := manifest.ExitCode(); exitCode != 0 {
 		root.SetExitCode(exitCode)
 	}

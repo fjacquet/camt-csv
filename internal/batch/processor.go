@@ -654,6 +654,8 @@ func (bp *BatchProcessor) parseFile(ctx context.Context, filePath string) ([]mod
 	transactions := parsed.Transactions
 	result.Success = true
 	result.RecordCount = len(transactions)
+	result.Rejected = parsed.Rejected
+	parser.WarnRejected(bp.logger, fileName, parsed.Rejected)
 
 	bp.logger.Info("Successfully processed file",
 		logging.Field{Key: "file", Value: fileName},
