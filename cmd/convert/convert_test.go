@@ -1,7 +1,9 @@
 package convert
 
 import (
+	"bytes"
 	"context"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -483,14 +485,47 @@ func TestConvertDirectory_RecordsExitCodeThroughSeam(t *testing.T) {
 	assert.Equal(t, 2, root.ExitCode())
 }
 
+// visecaPDF is a one-page PDF of a made-up Viseca statement.
+func visecaPDF() []byte {
+	text := "BT /F1 10 Tf 14 TL 50 800 Td"
+	for _, line := range []string{
+		"Visa Gold XXXX 1234",
+		"01.01.25 02.01.25 Boulangerie Exemple 100.50",
+		"03.01.25 04.01.25 Librairie Exemple 20.00",
+	} {
+		text += " (" + line + ") Tj T*"
+	}
+	text += " ET"
+
+	var pdf bytes.Buffer
+	pdf.WriteString("%PDF-1.4\n")
+	var offsets []int
+	for i, object := range []string{
+		"<< /Type /Catalog /Pages 2 0 R >>",
+		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+		fmt.Sprintf("<< /Length %d >>\nstream\n%s\nendstream", len(text), text),
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+	} {
+		offsets = append(offsets, pdf.Len())
+		fmt.Fprintf(&pdf, "%d 0 obj\n%s\nendobj\n", i+1, object)
+	}
+	xref := pdf.Len()
+	fmt.Fprintf(&pdf, "xref\n0 %d\n0000000000 65535 f \n", len(offsets)+1)
+	for _, offset := range offsets {
+		fmt.Fprintf(&pdf, "%010d 00000 n \n", offset)
+	}
+	fmt.Fprintf(&pdf, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(offsets)+1, xref)
+	return pdf.Bytes()
+}
+
 // The behavior the pdf command used to own — a directory of PDFs consolidated
 // into one chronologically sorted CSV — must survive its deletion. This is the
 // regression guard for that removal.
 //
-// samples/pdf holds exactly one file, so consolidating that directory as-is
-// merges nothing and asserting only "at least one file converted" would pass
-// even if BatchProcessor's directory merge were broken. Two independent
-// copies of the same sample, under different names, and an assertion that the
+// Asserting only "at least one file converted" would pass even if
+// BatchProcessor's directory merge were broken. Two independent copies of one
+// made-up statement, under different names, and an assertion that the
 // consolidated transaction count is exactly double a single parse, is what
 // actually exercises the merge rather than only the single-file path.
 func TestConvert_PDFDirectoryConsolidates(t *testing.T) {
@@ -503,15 +538,13 @@ func TestConvert_PDFDirectoryConsolidates(t *testing.T) {
 	resolve, err := resolverFor(c, "pdf", c.GetLogger())
 	require.NoError(t, err)
 
-	src, err := os.ReadFile("../../samples/pdf/viseca.pdf")
-	require.NoError(t, err)
-
+	src := visecaPDF()
 	inputDir := t.TempDir()
 	statementA := filepath.Join(inputDir, "statement-a.pdf")
 	require.NoError(t, os.WriteFile(statementA, src, 0600))                                 // #nosec G703 -- test fixture, path built from t.TempDir() and a literal name
 	require.NoError(t, os.WriteFile(filepath.Join(inputDir, "statement-b.pdf"), src, 0600)) // #nosec G703 -- test fixture, path built from t.TempDir() and a literal name
 
-	// Reference count: how many transactions the sample parses to on its own.
+	// Reference count: how many transactions the statement parses to on its own.
 	res, err := resolve(statementA)
 	require.NoError(t, err)
 	f, err := os.Open(statementA)
@@ -519,7 +552,7 @@ func TestConvert_PDFDirectoryConsolidates(t *testing.T) {
 	singleFileTransactions, err := res.Parser.Parse(context.Background(), f)
 	require.NoError(t, f.Close())
 	require.NoError(t, err)
-	require.NotEmpty(t, singleFileTransactions, "the sample PDF must parse to at least one transaction")
+	require.Len(t, singleFileTransactions, 2, "the made-up PDF must parse to its two transactions")
 
 	outputFile := filepath.Join(t.TempDir(), "consolidated.csv")
 	bp := batch.NewBatchProcessor(resolve, c.GetLogger(), formatter.NewStandardFormatter(), false)
