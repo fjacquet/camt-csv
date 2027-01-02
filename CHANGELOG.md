@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Revolut Crypto: a row without a symbol, or whose date, quantity, value or fees cannot be read, or whose value names
   no known currency, is rejected with its line; before, it was dropped with a warning, or written without the fees, or
   in CHF when no currency was named.
+- Revolut Crypto: a reward of no coins is rejected; before, it was written with a made-up amount.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,

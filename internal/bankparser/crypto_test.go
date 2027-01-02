@@ -96,3 +96,10 @@ XBBB,Achat,"1",,"4,00 EUR",some,"11 juil. 2031, 00:00:00"
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "date"}, {Line: 3, Reason: "quantity"},
 		{Line: 4, Reason: "amount"}, {Line: 5, Reason: "amount"}, {Line: 6, Reason: "row"}}, parsed.Rejected)
 }
+
+func TestCryptoRejectsAnEmptyReward(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), "XBBB,Récompense de staking,\"0\",,,,\"12 août 2031, 00:00:00\"\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}}, parsed.Rejected)
+}

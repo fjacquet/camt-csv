@@ -3,7 +3,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 25.01.2026;Revolut Crypto - BTC;-699.25;Achat BTC (0,01000000 BTC);cleared;Out Crypto;-699.25;0.00;0.00;Achat;25.01.2026;DBIT;;BTC;BTC;;10.45;Revolut Crypto - BTC;*;
 06.03.2026;Revolut Crypto - ETH;420.00;Vente ETH (0,2 ETH);cleared;Uncategorized;420.00;0.00;0.00;Vente;06.03.2026;CRDT;;ETH;ETH;;4.20;;*;
 07.04.2026;Revolut Crypto - DOT;0.12;Récompense de staking DOT (0,12345678 DOT);cleared;In Staking;0.12;0.00;0.00;Récompense de staking;07.04.2026;CRDT;;DOT;DOT;;;;*;
-08.05.2026;Revolut Crypto - DOT;0.00;Récompense de staking DOT (0 DOT);cleared;In Staking;0.00;0.00;0.00;Récompense de staking;08.05.2026;CRDT;;DOT;DOT;;;;*;
 12.09.2026;Revolut Crypto - SOL;1100.00;Vente SOL (1 SOL);cleared;Uncategorized;1100.00;0.00;0.00;Vente;12.09.2026;CRDT;;SOL;SOL;;11.00;;*;
 13.10.2026;Revolut Crypto - SOL;-90.00;Achat SOL (1 SOL);cleared;Uncategorized;-90.00;0.00;0.00;Achat;13.10.2026;DBIT;;SOL;SOL;;1.00;Revolut Crypto - SOL;*;
 15.12.2026;Revolut Crypto - ADA;-33.00;Achat ADA (100 ADA);cleared;Uncategorized;-33.00;0.00;0.00;Achat;15.12.2026;DBIT;;ADA;ADA;;0.50;Revolut Crypto - ADA;*;
