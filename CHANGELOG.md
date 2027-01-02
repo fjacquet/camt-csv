@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Revolut Invest: a row whose amount or date cannot be read is rejected with its line; before, it was dropped with a
   warning, or written as zero, or failed on its date.
 - Revolut Invest: a row of an unknown kind is rejected; before, it was written as money out.
+- Revolut Invest: a negative trade, dividend or top-up is rejected; before, it was written the other way round.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,

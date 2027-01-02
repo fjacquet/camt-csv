@@ -79,3 +79,10 @@ func TestInvestRejectsUnknownKinds(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
 }
+
+func TestInvestRejectsNegativeDividend(t *testing.T) {
+	parsed := readInvest(t, "2031-02-06T10:00:00Z,XAAA,DIVIDEND,,,-€0.30,EUR,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
+}

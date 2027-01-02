@@ -6,7 +6,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 04.06.2026;Revolut Investment - ALPHA;60.00;Sold 2 shares of ALPHA;cleared;Uncategorized;60.00;0.00;0.00;SELL - MARKET;04.06.2026;CRDT;;ALPHA;ALPHA;2;;;*;
 05.06.2026;Revolut Investment - BETA;1300.00;Sold 1 shares of BETA;cleared;Uncategorized;1300.00;0.00;0.00;SELL - MARKET;05.06.2026;CRDT;;BETA;BETA;1;;;*;
 06.06.2026;Revolut Investment - ALPHA;1.23;Dividend from ALPHA;cleared;Uncategorized;1.23;0.00;0.00;DIVIDEND;06.06.2026;CRDT;;ALPHA;ALPHA;;;;*;
-06.06.2026;Revolut Investment - ALPHA;0.18;Dividend from ALPHA;cleared;Uncategorized;0.18;0.00;0.00;DIVIDEND;06.06.2026;CRDT;;ALPHA;ALPHA;;;;*;
 07.06.2026;Revolut Investment;-0.50;CUSTODY FEE transaction for ;cleared;Uncategorized;-0.50;0.00;0.00;CUSTODY FEE;07.06.2026;DBIT;;;;;;Revolut Investment;*;
 07.06.2026;Revolut Investment;-0.60;Custody fee for ;cleared;Uncategorized;-0.60;0.00;0.00;CUSTODY_FEE;07.06.2026;DBIT;;;;;0.60;Revolut Investment;*;
 08.06.2026;Revolut Investment - GAMMA;-30.00;Buy 3 shares of GAMMA;cleared;Uncategorized;-30.00;10.00;0.00;BUY - MARKET;08.06.2026;DBIT;;GAMMA;GAMMA;3;;Revolut Investment - GAMMA;*;

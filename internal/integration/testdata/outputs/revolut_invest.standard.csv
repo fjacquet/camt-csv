@@ -6,7 +6,6 @@ COMPLETED,03.06.2026,03.06.2026,Revolut Investment - BETA,Revolut Investment - B
 COMPLETED,04.06.2026,04.06.2026,Revolut Investment - ALPHA,Revolut Investment - ALPHA,,Sold 2 shares of ALPHA,,60.00,CRDT,USD,,0.00,0.00,ALPHA,*,Uncategorized,SELL - MARKET,ALPHA,2,0.00,,,,,,USD,0.00,0.91,
 COMPLETED,05.06.2026,05.06.2026,Revolut Investment - BETA,Revolut Investment - BETA,,Sold 1 shares of BETA,,1300.00,CRDT,USD,,0.00,0.00,BETA,*,Uncategorized,SELL - MARKET,BETA,1,0.00,,,,,,USD,0.00,0.91,
 COMPLETED,06.06.2026,06.06.2026,Revolut Investment - ALPHA,Revolut Investment - ALPHA,,Dividend from ALPHA,,1.23,CRDT,USD,,0.00,0.00,ALPHA,*,Uncategorized,DIVIDEND,ALPHA,0,0.00,,,,,,USD,0.00,0.91,
-COMPLETED,06.06.2026,06.06.2026,Revolut Investment - ALPHA,Revolut Investment - ALPHA,,Dividend from ALPHA,,0.18,CRDT,USD,,0.00,0.00,ALPHA,*,Uncategorized,DIVIDEND,ALPHA,0,0.00,,,,,,USD,0.00,0.91,
 COMPLETED,07.06.2026,07.06.2026,Revolut Investment,Revolut Investment,,CUSTODY FEE transaction for ,,-0.50,DBIT,USD,,0.00,0.00,CUSTODY FEE,*,Uncategorized,CUSTODY FEE,,0,0.00,,,,,,USD,0.00,0.91,
 COMPLETED,07.06.2026,07.06.2026,Revolut Investment,Revolut Investment,,Custody fee for ,,-0.60,DBIT,USD,,0.00,0.00,CUSTODY_FEE,*,Uncategorized,CUSTODY_FEE,,0,0.60,,,,,,USD,0.00,0.91,
 COMPLETED,08.06.2026,08.06.2026,Revolut Investment - GAMMA,Revolut Investment - GAMMA,,Buy 3 shares of GAMMA,,-30.00,DBIT,EUR,,10.00,0.00,GAMMA,*,Uncategorized,BUY - MARKET,GAMMA,3,0.00,,,,,,EUR,0.00,0.95,
