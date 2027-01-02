@@ -92,9 +92,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A duty that no trade can take is a row of its own, `stamp_duty`, in « Impôts »; before, one without a trade of its
   day was dropped.
 - Several duties of one day for one security go each to their trade; before, every trade of the day was given the last
-  one. A duty is found by its legal rate, 0.15 % or 0.075 % of the trade, whatever number of shares it names, when one
-  trade only fits and no other duty fits it; else as before, by the day, the security and the number of shares. Several
-  duties of one trade are summed in `Fees`. A duty that cannot be told apart is a row of its own.
+  one. A duty is found by the day, the security and the number of shares; the legal rate, 0.15 % or 0.075 % of the
+  trade, is used only for a duty that this leaves alone. Several duties of one trade are summed in `Fees`. A duty that
+  cannot be told apart is a row of its own.
 - A row is rejected when its date, amount, currency or number of shares cannot be read, its number of shares is
   negative, its kind is unknown or missing, its security is no valid ISIN (except for a cash transfer or a Selma fee),
   a trade has no shares or no amount, or it has a column more or less than the header. Before, it was dropped, or

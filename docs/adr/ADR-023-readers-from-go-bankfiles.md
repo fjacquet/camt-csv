@@ -49,25 +49,30 @@ iCompta, the AI and the batch stay here.
 | Viseca | an empty `Details`: empty description | the merchant |
 | Revolut | a pocket transfer renamed | named as in the file |
 | Revolut | products as written, some French kinds left in French | products in capitals, kinds in English |
-| Revolut | an unreadable fee: no fee; an empty description: row dropped | rejected; written |
+| Revolut | an unreadable fee: no fee; an unreadable balance; an empty description: row dropped | rejected; rejected; written |
 | Revolut | an exchange of an English export has no original amount | it has one |
+| Revolut | the order of the rows of one day in a folder | may differ |
 | Invest | a sale of 1,000 or more dropped, a fee read as zero | written |
 | Invest | unknown kind, negative amount, missing quantity, other currency: guessed or dropped | rejected |
 | Invest | an unreadable price: row dropped | written without price |
 | Invest | a negative custody fee: negative `Fees` | positive `Fees` |
 | Invest, Crypto | a file with a header only: error | no rows, no error |
+| Invest, Crypto | ticker or symbol as written | in capitals |
 | Crypto | a sale is money out, without its fees | money in, with `Fees` |
 | Crypto | staking is money out | left out |
 | Crypto | unknown kind, unreadable cell, fee in another currency, reward of no coins: guessed or dropped | rejected |
 | Crypto | an amount with a no-break space: row dropped | read |
 | Crypto | a purchase of no value with a fee dropped | the fee alone, money out |
 | Selma | a duty without its trade dropped | a row of its own |
-| Selma | of several duties of a day, the last one on every trade | each with its trade, by legal rate first |
-| Selma | unknown kind, no valid ISIN, unreadable or negative shares, ragged row: guessed or dropped | rejected |
+| Selma | of several duties of a day, the last one on every trade | each with its trade, by day, security and shares, then by legal rate; summed in `Fees` |
+| Selma | unknown kind, no valid ISIN, unreadable or negative shares, a trade without shares or amount, ragged row: guessed or dropped | rejected |
 | Selma | thousands apart or a date with a time: zero shares or row dropped | read |
-| Visa Debit | an unreadable date: date of the day | rejected |
+| Visa Debit | an empty or unreadable date or amount, an unknown currency: skipped, or the date of the day | rejected |
 | Visa Debit | each row read on its own | one date format and amount writing per file |
 | Visa Debit | currency code inside the amount accepted, any encoding of a cell | rejected; the file must be UTF-8 |
+| Visa Debit | cells and currency as written, a separator before three digits read as decimals | trimmed, in capitals, thousands |
+| Visa Debit | a row with more cells or a bad quote fails the file | the other rows are written |
+| Visa Debit | `--from debit` on another file: no rows | error |
 
 The [change log](../../CHANGELOG.md) says each of them in full.
 

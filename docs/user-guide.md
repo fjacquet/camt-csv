@@ -555,8 +555,9 @@ PDF.
 
 **Features**:
 
-- A stamp duty goes to the fees of its trade, found by its legal rate (0.15 % or 0.075 % of the trade), else by the day,
-  the security and the number of shares. One that no trade can take is a row of its own, in « Impôts »
+- A stamp duty goes to the fees of its trade, found by the day, the security and the number of shares. The legal rate
+  (0.15 % or 0.075 % of the trade) is used only for a duty that this leaves alone. One that no trade can take is a row of
+  its own, in « Impôts »
 - A withholding tax is a row of its own, and the dividend is gross
 - Trades, dividends, fees and cash transfers
 
