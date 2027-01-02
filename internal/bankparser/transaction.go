@@ -153,7 +153,8 @@ func debitMapping(data []byte) (*statement.Mapping, bool) {
 	// An error of Guess is one of the file, which Parse reports.
 	guess, _, _, _ := statement.Guess(data)
 	return &statement.Mapping{
-		Encoding:  cmp.Or(guess.Encoding, "utf-8"),
+		// The header matched as UTF-8: another byte is a fault of the file, which Parse reports.
+		Encoding:  "utf-8",
 		Separator: ";",
 		Header:    true,
 		Date:      column("Date"),
@@ -163,7 +164,8 @@ func debitMapping(data []byte) (*statement.Mapping, bool) {
 		Text:      column("Bénéficiaire"),
 		Ref:       column("Referenznummer"),
 		Note:      column("Status Kontoführung"),
-		// Without a date or an amount to guess from, the rows are rejected one by one.
+		// Guess gives no date format without dates, or when half of them or more cannot be read:
+		// the rows that do not fit this one are then rejected one by one.
 		DateFormat: cmp.Or(guess.DateFormat, "02.01.2006"),
 		Decimal:    cmp.Or(guess.Decimal, "."),
 	}, true

@@ -177,3 +177,15 @@ func TestDebitTooManyRowsIsRefused(t *testing.T) {
 	require.ErrorIs(t, err, statement.ErrTooLarge)
 	assert.Empty(t, parsed.Transactions)
 }
+
+// The header is UTF-8: a file with a stray byte is refused whole, not read as another encoding.
+func TestDebitStrayByteIsRefused(t *testing.T) {
+	file := debitHeader + "\n" + debitRow("14.02.2026", "-8,35") + "\n" +
+		"Caf\xe9 Kappa;15.02.2026;-1,10;CHF;700004;R-4;Booked\n"
+
+	parsed, err := NewDebit(logging.NewMockLogger()).Parse(context.Background(), strings.NewReader(file))
+
+	require.Error(t, err)
+	assert.NotContains(t, err.Error(), "Kappa")
+	assert.Empty(t, parsed.Transactions)
+}
