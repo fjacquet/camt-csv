@@ -19,8 +19,6 @@
   * Always check errors. Don't ignore them.
   * Propagate errors up the call stack until they can be handled meaningfully.
   * Use `fmt.Errorf` with `%w` for wrapping errors where appropriate (`errors.Is`, `errors.As`).
-  * **Custom Error Types**: Use standardized error types from `internal/parsererror/`:
-    - `ParseError`: General parsing failures with parser, field, and value context
   * **Error Context**: Provide detailed context in error messages to aid troubleshooting
   * **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
   * Return errors as the last return value.

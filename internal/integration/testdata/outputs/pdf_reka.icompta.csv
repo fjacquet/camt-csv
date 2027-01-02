@@ -1,0 +1,6 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+05.01.2026;Reka;1000.00;Reka Berne;cleared;In Reka;1000.00;0.00;0.00;;05.01.2026;CRDT;;;;;;;;
+02.06.2026;Reka;-995.80;Achat chez Schweizer Reisekasse (Reka) Genossenschaft, Bern;cleared;Uncategorized;-995.80;0.00;0.00;;02.06.2026;DBIT;;;;;;Reka;;
+02.06.2026;Reka;995.80;Remboursement de Schweizer Reisekasse (Reka) Genossenschaft, Bern;cleared;In Reka;995.80;0.00;0.00;;02.06.2026;CRDT;;;;;;;;
+07.07.2026;Bahn Exemple;-33.00;Achat chez Bahn Exemple, Modeleville;cleared;Out Train;-33.00;0.00;0.00;;07.07.2026;DBIT;;;;;;Bahn Exemple;;
+02.11.2026;Reka;-12.00;Frais pour la carte principale;cleared;Uncategorized;-12.00;0.00;0.00;;02.11.2026;DBIT;;;;;;Reka;;

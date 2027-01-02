@@ -45,6 +45,9 @@ type Adapter struct {
 	// workbook is set for an XLSX: the library names them all "xlsx", and only
 	// the whole file says which bank it is of.
 	workbook bool
+	// byDocument is set for a PDF: the library names the format after the bank
+	// of the document, whose rows each have their converter, and account below.
+	byDocument func(format string) (Converter, func(statement.Statement))
 	// account, when set, is told of each account of the file.
 	account func(statement.Statement)
 }
@@ -85,7 +88,14 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 		return parser.Parsed{}, parser.ErrFormatNotRecognized
 	}
 	if err != nil {
+		if a.byDocument != nil {
+			err = explainPDF(err)
+		}
 		return parser.Parsed{}, err
+	}
+	toTransaction, account := a.toTransaction, a.account
+	if a.byDocument != nil {
+		toTransaction, account = a.byDocument(result.Format)
 	}
 
 	type converted struct {
@@ -95,12 +105,12 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	var rows []converted
 	leftOut := map[string]int{}
 	for _, s := range result.Statements {
-		if a.account != nil {
-			a.account(s)
+		if account != nil {
+			account(s)
 		}
 		for _, joined := range s.Rows {
 			for _, row := range apart(joined) {
-				txs, why, err := a.toTransaction(s, row)
+				txs, why, err := toTransaction(s, row)
 				if err != nil {
 					return parser.Parsed{}, fmt.Errorf("line %d: %w", row.Line, err)
 				}
@@ -133,6 +143,14 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	parsed := parser.Parsed{Transactions: transactions}
 	for _, rejected := range result.Rejected {
 		parsed.Rejected = append(parsed.Rejected, parser.Rejection{Line: rejected.Line, Reason: rejected.Reason})
+	}
+	parsed.Unproven = result.Unproven
+	parsed.Guessed = result.Format == genericPDF
+	for _, c := range result.Checks {
+		if !c.Printed.Equal(c.Read) {
+			parsed.Gaps = append(parsed.Gaps, parser.Gap{
+				Line: c.Line, Printed: c.Printed, Read: c.Read, Gap: c.Printed.Sub(c.Read), Currency: c.Currency})
+		}
 	}
 	return parsed, nil
 }

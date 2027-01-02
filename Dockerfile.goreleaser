@@ -4,8 +4,8 @@ FROM docker.io/library/alpine:3.25
 
 WORKDIR /app
 
-# Install runtime dependencies (poppler for PDF support)
-RUN apk add --no-cache ca-certificates poppler-utils
+# Install runtime dependencies
+RUN apk add --no-cache ca-certificates
 
 # Create non-root user
 RUN adduser -D -g '' appuser

@@ -58,10 +58,6 @@ Download pre-built binaries from [GitHub Releases](https://github.com/fjacquet/c
 
 Prerequisites:
 - **Go, at least the version of the `go` line in `go.mod`**: [Download Go](https://golang.org/dl/)
-- **pdftotext CLI tool** (for PDF processing):
-  - **macOS**: `brew install poppler`
-  - **Ubuntu/Debian**: `apt-get install poppler-utils`
-  - **Windows**: [Download Poppler for Windows](http://blog.alivate.com.au/poppler-windows/)
 
 ```bash
 git clone https://github.com/fjacquet/camt-csv.git
@@ -170,7 +166,6 @@ All commands support these global flags and configuration options:
 | YAML Key | Environment Variable | CLI Flag | Default | Description |
 |----------|---------------------|----------|---------|-------------|
 | `parsers.camt.strict_validation` | `CAMT_PARSERS_CAMT_STRICT_VALIDATION` | - | `true` | Strict CAMT validation |
-| `parsers.pdf.ocr_enabled` | `CAMT_PARSERS_PDF_OCR_ENABLED` | - | `false` | Enable OCR for PDF |
 | `parsers.revolut.date_format_detection` | `CAMT_PARSERS_REVOLUT_DATE_FORMAT_DETECTION` | - | `true` | Auto-detect date format |
 
 ### Command-Specific Flags
@@ -246,8 +241,6 @@ staging:
 parsers:
   camt:
     strict_validation: true
-  pdf:
-    ocr_enabled: false
   revolut:
     date_format_detection: true
 ```
@@ -431,11 +424,17 @@ export CAMT_DATA_DIRECTORY="/path/to/custom/data"
 **Description**: Extracts transactions from PDF bank statements
 **Supported Types**:
 
-- Viseca credit card statements (specialized parsing)
-- Reka-Pay account statements, in French: the balance after each row gives the sense of its amount and proves it, so a row that does not add up refuses the file. The balance before the first row is logged (`opening_balance`)
-- Generic bank statement PDFs
+- Viseca credit card statements: the printed « Total » proves the rows
+- Reka-Pay account statements, in French: the column says which way the money went, and the balance after each row proves it. The account is logged, with its opening and closing balance (`opening_balance`, `closing_balance`) when every balance follows; otherwise no balance is said
+- Statements of other banks: the reading is a guess, from the lines that begin with a date
 
-**Requirements**: `pdftotext` must be installed
+The CSV of a PDF is written even when its rows are not proven, and the command then ends with status 1: the bank is not
+known, a total or balance does not agree with the rows (the log gives both and the gap), or the document prints none.
+Compare the CSV with the statement. If the reading of another bank is wrong, [open an issue](https://github.com/fjacquet/go-bankfiles/issues)
+with the name of the bank and what went wrong, and never attach a real statement. A folder names these files in its
+manifest (`unproven`, `guessed`, `gaps`).
+
+A PDF that needs a password, a scan, and a file above 10 MB, 50 pages or 5,000 rows are refused.
 
 **Example Usage**:
 
@@ -587,7 +586,7 @@ PDF.
 
 ## Rows That Cannot Be Read, and Rows Left Out
 
-This applies to CAMT.053, to the CSV exports and to the XLSX workbooks above.
+This applies to every format above.
 
 A row that cannot be read is never guessed. The log names it by its line and reason, never by its content, the CSV holds
 the other rows, and the command ends with status 1. Check the exit status in your scripts. On a directory, the report
@@ -700,18 +699,10 @@ cat database/debtors.yaml    # For money spent (renamed from debitors.yaml)
 
 ### Common Issues
 
-#### 1. "pdftotext not found"
+#### 1. "the text of the PDF cannot be read reliably"
 
-**Problem**: PDF processing fails
-**Solution**: Install Poppler Utils:
-
-```bash
-# macOS
-brew install poppler
-
-# Ubuntu/Debian
-sudo apt-get install poppler-utils
-```
+**Problem**: The PDF is a scan, or its text is damaged
+**Solution**: Download the statement from the bank again, or use another export
 
 #### 2. "Invalid file format"
 

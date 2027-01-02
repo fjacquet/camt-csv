@@ -1,11 +1,8 @@
 package convert
 
 import (
-	"bytes"
 	"context"
-	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -17,6 +14,7 @@ import (
 	"fjacquet/camt-csv/internal/formatter"
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/parser"
+	"fjacquet/camt-csv/internal/pdftest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -486,37 +484,12 @@ func TestConvertDirectory_RecordsExitCodeThroughSeam(t *testing.T) {
 }
 
 // visecaPDF is a one-page PDF of a made-up Viseca statement.
-func visecaPDF() []byte {
-	text := "BT /F1 10 Tf 14 TL 50 800 Td"
-	for _, line := range []string{
-		"Visa Gold XXXX 1234",
-		"01.01.25 02.01.25 Boulangerie Exemple 100.50",
-		"03.01.25 04.01.25 Librairie Exemple 20.00",
-	} {
-		text += " (" + line + ") Tj T*"
-	}
-	text += " ET"
-
-	var pdf bytes.Buffer
-	pdf.WriteString("%PDF-1.4\n")
-	var offsets []int
-	for i, object := range []string{
-		"<< /Type /Catalog /Pages 2 0 R >>",
-		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
-		fmt.Sprintf("<< /Length %d >>\nstream\n%s\nendstream", len(text), text),
-		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-	} {
-		offsets = append(offsets, pdf.Len())
-		fmt.Fprintf(&pdf, "%d 0 obj\n%s\nendobj\n", i+1, object)
-	}
-	xref := pdf.Len()
-	fmt.Fprintf(&pdf, "xref\n0 %d\n0000000000 65535 f \n", len(offsets)+1)
-	for _, offset := range offsets {
-		fmt.Fprintf(&pdf, "%010d 00000 n \n", offset)
-	}
-	fmt.Fprintf(&pdf, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(offsets)+1, xref)
-	return pdf.Bytes()
+func visecaPDF(t *testing.T) []byte {
+	return pdftest.PDF(t, `Date       valeur Détails                 Monnaie     Montant         CHF
+01.01.25 02.01.25 Boulangerie Exemple                                        100.50
+03.01.25 04.01.25 Librairie Exemple                                           20.00
+Total                                                                        120.50
+`)
 }
 
 // The behavior the pdf command used to own — a directory of PDFs consolidated
@@ -529,16 +502,11 @@ func visecaPDF() []byte {
 // consolidated transaction count is exactly double a single parse, is what
 // actually exercises the merge rather than only the single-file path.
 func TestConvert_PDFDirectoryConsolidates(t *testing.T) {
-	// Skipped where poppler-utils is absent: the PDF parser shells out to pdftotext.
-	if _, err := exec.LookPath("pdftotext"); err != nil {
-		t.Skip("pdftotext not installed")
-	}
-
 	c := newTestContainer(t)
 	resolve, err := resolverFor(c, "pdf", c.GetLogger())
 	require.NoError(t, err)
 
-	src := visecaPDF()
+	src := visecaPDF(t)
 	inputDir := t.TempDir()
 	statementA := filepath.Join(inputDir, "statement-a.pdf")
 	require.NoError(t, os.WriteFile(statementA, src, 0600))                                 // #nosec G703 -- test fixture, path built from t.TempDir() and a literal name

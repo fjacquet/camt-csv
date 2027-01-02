@@ -134,6 +134,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A row with more cells than the header, or with a bad quote, no longer fails the whole file.
 - `--from debit` on a file without the columns of the export is an error, where it gave no rows.
 
+#### PDF
+
+- The setting `parsers.pdf.ocr_enabled`, which did nothing, is removed. A configuration file that has it still loads.
+- PDF statements are read by go-bankfiles too; `--from pdf` covers Viseca, Reka and the statements of other banks.
+  `pdftotext` (poppler) is no longer needed.
+- **Breaking**: a PDF whose rows nothing proves ends with status 1, the CSV being written: one of a bank that is not
+  known, a total or balance that does not agree with the rows, or a document that prints none. The log and the manifest
+  of a folder (`unproven`, `guessed`, `gaps`) say which.
+- **Breaking**: a row that cannot be read is rejected with its line and reason. An encrypted PDF, a scan, and a file
+  above 10 MB, 50 pages or 5,000 rows are refused with what to do.
+- A Reka balance that does not follow no longer refuses the file: the rows are written and the gap is reported.
+- A Viseca statement is recognised by the heading of its table, no longer by a card name alone.
+- Statements of other banks, whose reading changes in most rows:
+  - The amount is no longer taken from the date, and is never guessed: a row where it is not clear which number is the
+    amount is rejected, and so is a row with no amount or an impossible date.
+  - Payee and description hold no date or amount; money in is named after who paid. A learnt mapping may now match, or no
+    longer match.
+  - Two equal payments on one day are both kept, and rows keep the order of the document.
+  - The currency is the one printed, not always CHF; a minus sign means money out.
+  - A document with no payment is an error.
+- A Viseca row whose exchange rate, fee or original amount cannot be read is rejected; before, it was written without it.
+- A Viseca statement is in the currency that it prints; before, always CHF. One that prints none has its rows rejected.
+- The direction of every Reka row, the first one included, is that of its column; before, it came from the balance, and
+  was guessed from the words for the first row.
+
 ## [4.8.0] - 2027-01-02
 
 ### Changed

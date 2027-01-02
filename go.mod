@@ -3,7 +3,7 @@ module fjacquet/camt-csv
 go 1.27.5
 
 require (
-	github.com/fjacquet/go-bankfiles v0.3.0
+	github.com/fjacquet/go-bankfiles v0.4.0
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
 	github.com/shopspring/decimal v1.6.0
@@ -20,6 +20,7 @@ require (
 
 require (
 	github.com/dustin/go-humanize v1.1.0 // indirect
+	github.com/fjacquet/go-pdf v0.2.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect

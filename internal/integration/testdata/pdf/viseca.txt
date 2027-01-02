@@ -1,0 +1,33 @@
+Date de                                   Montant en
+Date       valeur Détails                 Monnaie     Montant         CHF
+                   Montant total dernier relevé                             500.00
+02.03.26 02.03.26 Votre paiement - Merci                                    500.00 -
+1234 56XX XXXX 7890 Visa Gold, Jeanne Exemple
+Limite de carte CHF 5'000
+03.03.26 04.03.26 EXAMPLE SOFTWARE, BERN CH                                     10.00
+                  Ordinateurs et logiciels
+04.03.26 05.03.26 EXAMPLE SHOP, WWW.EXAMPLE IE       EUR      100.00         101.85
+                  Télémarketing, vente directe
+                  Taux de conversion 1.00000000 du 04.03.26    CHF     100.00
+                  Frais de traitement 1.75%                    CHF       1.85
+04.03.26 05.03.26 EXAMPLE SHOP, WWW.EXAMPLE IE       EUR        90.00          91.65
+                  Télémarketing, vente directe
+                  Taux de conversion 1.00000000 du 04.03.26    CHF      90.00
+                  Frais de traitement 1.75%                    CHF       1.65
+05.03.26 06.03.26 EXAMPLE TRAVEL, ZURICH CH                                  1'234.56
+06.03.26 07.03.26 EXAMPLE HOTEL, PARIS FR            EUR    2'100.50       2'011.25
+                   Total intermédiaire de la carte                        3'449.31
+Page 1/2
+Date       valeur Détails                 Monnaie     Montant         CHF
+                   Report total                                           3'449.31
+1234 56XX XXXX 1111 Visa Gold, Jean Exemple
+07.03.26 08.03.26 CAFE SA, Berne CH                                            150.00
+                  Restaurants, bistros
+09.03.26 10.03.26 EXAMPLE APPS, WWW.EXAMPLE IE                                   5.00 -
+                  Biens numériques
+10.03.26 11.03.26 NO CATEGORY MERCHANT, ZURICH CH                               5.00
+                   Total intermédiaire de la carte                          150.00
+Total                                                                     3'599.31
+Recouvrement de la créance par
+Viseca Payment Services SA
+Page 2/2

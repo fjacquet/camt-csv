@@ -1,4 +1,4 @@
-# ADR-023: The Readers of CSV, XML and XLSX Come from go-bankfiles
+# ADR-023: The Readers of Bank Files Come from go-bankfiles
 
 ## Status
 
@@ -14,7 +14,7 @@ skipped rows, or wrote a guessed value, without a word.
 
 [go-bankfiles](https://github.com/fjacquet/go-bankfiles) reads the files and camt-csv chooses what to write. Its
 package `statement` replaces the nine readers of CAMT.053, Viseca, Revolut, Selma, Revolut Invest, Revolut Crypto,
-Visa Debit, and the XLSX of Crédit Agricole and Lendosphere.
+Visa Debit, the XLSX of Crédit Agricole and Lendosphere, and PDF (Viseca, Reka and other banks).
 
 - `internal/bankparser` holds one `Adapter`, which implements `parser.FullParser`, and one `Converter` per format, which
   turns a row of the library into transactions. Visa Debit is a CSV read through a column mapping.
@@ -30,8 +30,12 @@ Visa Debit, and the XLSX of Crédit Agricole and Lendosphere.
   (Revolut), `staking` (crypto), `no date` (CAMT.053) and `amount zero`.
 - A fault of reading, naming or filing is fixed in the library, with a test.
 
-What stays here, for now: the reader of PDF. The categorizer, the formatters, iCompta, the AI and the batch stay
-here.
+- Of a PDF, `parser.Parsed` also says whether the rows are proven, whether their reading is a guess, and each total or
+  balance that does not agree. An unproven file is written, warned about, named in the manifest and ends with status 1.
+  A guess invites to open an issue with the name of the bank, and never to attach a real statement.
+- The text of a PDF comes from [go-pdf](https://github.com/fjacquet/go-pdf), through the library: no subprocess.
+
+What stays here: the categorizer, the formatters, iCompta, the AI and the batch.
 
 ## Accepted differences of output
 
@@ -39,6 +43,16 @@ here.
 |---|---|---|
 | Every format | a row that cannot be read is skipped, guessed, or fails the file | rejected with its line and reason, status 1 |
 | Every format | any size | a file above 10 MB or 5,000 rows is refused |
+| PDF | `pdftotext` | go-pdf; above 50 pages refused; encrypted or unreliable text refused |
+| PDF | no total checked | unproven, or a total that disagrees: warned, in the manifest, status 1 |
+| Reka | a balance that does not follow: file refused | rows written, gap reported |
+| Viseca PDF | recognised by a card name | by the heading of its table |
+| PDF of another bank | amount taken from the date | the only amount after the date; rejected when it is not clear which number it is |
+| PDF of another bank | payee and description with date and amount; money in has no name | without them; named |
+| PDF of another bank | the second of two equal payments dropped; rows sorted by date | both kept, in the order of the document |
+| PDF of another bank | always CHF; direction from words | the currency printed; a minus sign means money out |
+| PDF of another bank | no or uncertain amount, impossible date: a made-up value | rejected: an amount is never guessed, so a row where it is not clear which number is the amount is rejected |
+| PDF of another bank | no payment: empty result | error |
 | CAMT.053 | money out with no payment method names the debtor | names the creditor |
 | CAMT.053 | `PartyIBAN` may be the customer's own | that of the other party, or empty |
 | CAMT.053 | an entry without status has none (`cleared` in iCompta) | `PDNG` (`pending`) |
@@ -82,6 +96,9 @@ here.
 | Crédit Agricole, Lendosphere | an unreadable or unknown row: the file refused, or the row skipped | rejected, the others written |
 | Crédit Agricole | the opening balance of an account logged, whatever was read | not logged for an account with a rejected row |
 | Lendosphere | a balance computed from the rows and logged | not logged |
+| Viseca PDF | an unreadable rate, fee or original amount: written without it | rejected |
+| Viseca PDF | always CHF | the currency that is printed; none printed: rows rejected |
+| Reka | direction from the balance, guessed from words for the first row | from the column, Débit or Crédit |
 
 The [change log](https://github.com/fjacquet/camt-csv/blob/main/CHANGELOG.md) says each of them in full.
 

@@ -67,9 +67,6 @@ type Config struct {
 		CAMT struct {
 			StrictValidation bool `mapstructure:"strict_validation" yaml:"strict_validation"`
 		} `mapstructure:"camt" yaml:"camt"`
-		PDF struct {
-			OCREnabled bool `mapstructure:"ocr_enabled" yaml:"ocr_enabled"`
-		} `mapstructure:"pdf" yaml:"pdf"`
 		Revolut struct {
 			DateFormatDetection bool `mapstructure:"date_format_detection" yaml:"date_format_detection"`
 		} `mapstructure:"revolut" yaml:"revolut"`
@@ -204,7 +201,6 @@ func setDefaults(v *viper.Viper) {
 
 	// Parser defaults
 	v.SetDefault("parsers.camt.strict_validation", true)
-	v.SetDefault("parsers.pdf.ocr_enabled", false)
 	v.SetDefault("parsers.revolut.date_format_detection", true)
 	v.SetDefault("parsers.viseca.keep_payments", false)
 	v.SetDefault("parsers.selma.icompta_db", "")

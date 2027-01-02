@@ -31,7 +31,6 @@ docker pull ghcr.io/fjacquet/camt-csv:latest
 git clone https://github.com/fjacquet/camt-csv.git
 cd camt-csv
 make build
-# For PDF support: brew install poppler (macOS) or apt-get install poppler-utils (Ubuntu)
 ```
 
 ## Usage

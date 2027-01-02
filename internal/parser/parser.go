@@ -4,6 +4,8 @@ import (
 	"context"
 	"io"
 
+	"github.com/shopspring/decimal"
+
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/models"
 )
@@ -15,11 +17,46 @@ type Rejection struct {
 	Reason string `json:"reason"`
 }
 
-// Parsed is what a file holds: its transactions, and the rows that could not be
-// read.
+// Gap is a total or a balance that a file prints and its rows do not give.
+type Gap struct {
+	Line     int             `json:"line"`
+	Printed  decimal.Decimal `json:"printed"`
+	Read     decimal.Decimal `json:"read"`
+	Gap      decimal.Decimal `json:"gap"` // Printed less Read
+	Currency string          `json:"currency"`
+}
+
+// Parsed is what a file holds: its transactions, the rows that could not be
+// read, and what the file says of the whole.
 type Parsed struct {
 	Transactions []models.Transaction
 	Rejected     []Rejection
+	Gaps         []Gap
+	Unproven     bool // no total of the file holds the rows: a person must check them
+	Guessed      bool // of a bank that is not known: its reading is a guess
+}
+
+// issuesURL is where a guess that went wrong is told.
+const issuesURL = "https://github.com/fjacquet/go-bankfiles/issues"
+
+// WarnUnproven says why the rows of file are not proven.
+func WarnUnproven(logger logging.Logger, file string, parsed Parsed) {
+	at := logging.Field{Key: "file", Value: file}
+	for _, g := range parsed.Gaps {
+		logger.Warn("A total of the file does not agree with its rows", at,
+			logging.Field{Key: "line", Value: g.Line},
+			logging.Field{Key: "printed", Value: g.Printed.StringFixed(2)},
+			logging.Field{Key: "read", Value: g.Read.StringFixed(2)},
+			logging.Field{Key: "gap", Value: g.Gap.StringFixed(2)},
+			logging.Field{Key: "currency", Value: g.Currency})
+	}
+	switch {
+	case parsed.Guessed:
+		logger.Warn("The bank of this file is not known, its reading is a guess: compare the CSV with the statement. "+
+			"Open an issue on "+issuesURL+" with the name of the bank and what went wrong. Never attach a real statement.", at)
+	case parsed.Unproven && len(parsed.Gaps) == 0:
+		logger.Warn("Nothing printed in the file proves its rows: compare the CSV with the statement", at)
+	}
 }
 
 // WarnRejected names each row of file that could not be read.

@@ -1,0 +1,9 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+03.03.2026;EXAMPLE SOFTWARE, BERN CH;-10.00;EXAMPLE SOFTWARE, BERN CH - Ordinateurs et logiciels;cleared;Out Software;-10.00;0.00;0.00;;04.03.2026;DBIT;;;;;;EXAMPLE SOFTWARE, BERN CH;*;
+04.03.2026;EXAMPLE SHOP, WWW.EXAMPLE IE;-101.85;EXAMPLE SHOP, WWW.EXAMPLE IE - Télémarketing, vente directe;cleared;Uncategorized;-101.85;0.00;0.00;;05.03.2026;DBIT;;;;;1.85;EXAMPLE SHOP, WWW.EXAMPLE IE;*;
+04.03.2026;EXAMPLE SHOP, WWW.EXAMPLE IE;-91.65;EXAMPLE SHOP, WWW.EXAMPLE IE - Télémarketing, vente directe;cleared;Uncategorized;-91.65;0.00;0.00;;05.03.2026;DBIT;;;;;1.65;EXAMPLE SHOP, WWW.EXAMPLE IE;*;
+05.03.2026;EXAMPLE TRAVEL, ZURICH CH;-1234.56;EXAMPLE TRAVEL, ZURICH CH;cleared;Uncategorized;-1234.56;0.00;0.00;;06.03.2026;DBIT;;;;;;EXAMPLE TRAVEL, ZURICH CH;*;
+06.03.2026;EXAMPLE HOTEL, PARIS FR;-2011.25;EXAMPLE HOTEL, PARIS FR;cleared;Uncategorized;-2011.25;0.00;0.00;;07.03.2026;DBIT;;;;;;EXAMPLE HOTEL, PARIS FR;*;
+07.03.2026;CAFE SA, Berne CH;-150.00;CAFE SA, Berne CH - Restaurants, bistros;cleared;Uncategorized;-150.00;0.00;0.00;;08.03.2026;DBIT;;;;;;CAFE SA, Berne CH;*;
+09.03.2026;EXAMPLE APPS, WWW.EXAMPLE IE;5.00;EXAMPLE APPS, WWW.EXAMPLE IE - Biens numériques;cleared;In Apps;5.00;0.00;0.00;;10.03.2026;CRDT;;;;;;;*;
+10.03.2026;NO CATEGORY MERCHANT, ZURICH CH;-5.00;NO CATEGORY MERCHANT, ZURICH CH;cleared;Uncategorized;-5.00;0.00;0.00;;11.03.2026;DBIT;;;;;;NO CATEGORY MERCHANT, ZURICH CH;*;

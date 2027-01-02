@@ -73,8 +73,6 @@ The `camt-csv` project, particularly its `internal` packages, demonstrates a str
   * **`logging/`**: Framework-agnostic logging abstraction layer with `Logger` interface and `LogrusAdapter` implementation. Provides structured logging with `Field` struct for key-value pairs, enabling dependency injection and easier testing with mock loggers.
   * **`models/`**: Defines the core data structures with decomposed transaction types (`TransactionCore`, `TransactionWithParties`, `CategorizedTransaction`, `Transaction`). Includes `TransactionBuilder` for fluent construction with validation, `Money` and `Party` value objects, and comprehensive constants in `constants.go` to eliminate magic strings and numbers throughout the codebase.
   * **`parser/`**: Defines segregated parser interfaces following Interface Segregation Principle (`Parser`, `Validator`, `LoggerConfigurable`, `CategorizerConfigurable`, `FullParser`) and provides the `BaseParser` foundation that all parsers embed for the logger and the categorizer.
-  * **`parsererror/`**: `ParseError`, used by the PDF parser.
-  * **`pdfparser/`**: Parses PDF bank statements with dependency injection for PDF extraction. Embeds `BaseParser` and implements the `parser.Parser` interface. Includes specialized logic for Viseca credit card statements.
   * **`store/`**: Manages loading and saving categorization data (categories, creditors, debtors) from YAML files.
   * **`textutils/`**: Utilities for text extraction and manipulation.
   * **`xmlutils/`**: Utilities for XML processing (e.g., XPath, constants).
@@ -110,7 +108,7 @@ library into transactions. See [Adding New Parsers](developer-guide.md#adding-ne
 **Error Handling:**
 
 A row that cannot be read is a `parser.Rejection`: its line and reason, never its content. An error means that the
-whole file failed. The PDF parser uses `parsererror.ParseError`.
+whole file failed.
 
 **Constants and Magic String Elimination:**
 
@@ -164,12 +162,12 @@ categorizer := categorizer.NewCategorizer(store, aiClient, logger)
 
 The project employs a comprehensive testing strategy using Go's built-in `testing` package and the `stretchr/testify/assert` library for assertions.
 
-* **Unit Tests:** Each significant package (e.g., `bankparser`, `categorizer`, `common`, `dateutils`, `models`, `pdfparser`, `store`) has its own `_test.go` file containing unit tests.
+* **Unit Tests:** Each significant package (e.g., `bankparser`, `categorizer`, `common`, `dateutils`, `models`, `store`) has its own `_test.go` file containing unit tests.
 * **Test Setup and Teardown:** Tests frequently use `t.TempDir()` to create temporary directories for test files, ensuring isolation and automatic cleanup (`defer os.RemoveAll(tempDir)`).
 * **Mocking:**
   * **File System:** Tests often create mock input files (`os.WriteFile`) to simulate real data without relying on external resources.
   * **External Dependencies:** For the `categorizer` package, `os.Setenv("TEST_MODE", "true")` is used to disable actual Gemini API calls during tests, ensuring tests are fast and deterministic. A `SetTestCategoryStore` function allows injecting a mock `store.CategoryStore` to control data loading.
-  * **PDF Extraction:** The `pdfparser_test.go` uses a `mockPDFExtraction()` function to prevent actual `pdftotext` calls, returning predefined mock transactions.
+  * **PDF files:** `internal/pdftest` writes made-up PDF files from text.
 * **Assertions:** The `github.com/stretchr/testify/assert` library is used extensively for clear and concise assertions (e.g., `assert.NoError`, `assert.True`, `assert.Equal`, `assert.Contains`).
 * **Non-Regression Testing:** The presence of numerous test files across all core functionalities indicates a strong emphasis on non-regression testing. Running `go test ./...` from the project root would execute the entire suite, ensuring existing features are not broken by new changes.
 * **Logger Configuration:** Many test files include an `init()` function or `SetLogger` calls to configure `logrus` for debug output during testing, aiding in debugging test failures.

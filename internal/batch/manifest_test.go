@@ -197,3 +197,14 @@ func TestSummary_FormatsCorrectly(t *testing.T) {
 		})
 	}
 }
+
+// A file that nothing proves ends the run with status 1, and is named in the manifest.
+func TestUnprovenFileExitsWithOne(t *testing.T) {
+	m := &BatchManifest{TotalFiles: 1, SuccessCount: 1, TransactionCount: 1,
+		Results: []BatchResult{{Success: true, Unproven: true, Guessed: true}}}
+
+	assert.Equal(t, 1, m.ExitCode())
+	data, err := json.Marshal(m)
+	require.NoError(t, err)
+	assert.Contains(t, string(data), `"unproven":true,"guessed":true`)
+}

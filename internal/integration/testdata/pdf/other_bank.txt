@@ -1,0 +1,12 @@
+Banque Imaginaire SA
+Relevé de compte
+Compte 000-000000.00
+Titulaire: Jeanne Exemple
+Libellé des opérations
+05.01.26 06.01.26 Boulangerie Alpha CHF 12.50
+07.01.26 07.01.26 Kiosque Beta CHF 4.20
+07.01.26 07.01.26 Kiosque Beta CHF 4.20
+08.01.26 08.01.26 Incoming credit Iota Employer CHF 2'500.00
+09.01.26 09.01.26 Gamma Rent
+10.01.26 10.01.26 Card purchase at Delta Shop Exemple
+CHF 33.00

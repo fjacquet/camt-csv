@@ -1,0 +1,5 @@
+Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
+05.01.2026;Boulangerie Alpha;-12.50;Boulangerie Alpha;cleared;Out Boulangerie;-12.50;0.00;0.00;;06.01.2026;DBIT;;;;;;Boulangerie Alpha;*;
+07.01.2026;Kiosque Beta;-4.20;Kiosque Beta;cleared;Uncategorized;-4.20;0.00;0.00;;07.01.2026;DBIT;;;;;;Kiosque Beta;*;
+07.01.2026;Kiosque Beta;-4.20;Kiosque Beta;cleared;Uncategorized;-4.20;0.00;0.00;;07.01.2026;DBIT;;;;;;Kiosque Beta;*;
+08.01.2026;Incoming Iota Employer;2500.00;Incoming credit Iota Employer;cleared;Uncategorized;2500.00;0.00;0.00;;08.01.2026;CRDT;;;;;;;*;

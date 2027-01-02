@@ -15,7 +15,6 @@ import (
 	"fjacquet/camt-csv/internal/icompta"
 	"fjacquet/camt-csv/internal/logging"
 	"fjacquet/camt-csv/internal/parser"
-	"fjacquet/camt-csv/internal/pdfparser"
 	"fjacquet/camt-csv/internal/store"
 )
 
@@ -156,8 +155,8 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	camtParser.SetCategorizer(cat)
 	parsers[CAMT] = camtParser
 
-	// PDF parser - needs special handling for extractor
-	pdfParser := pdfparser.NewAdapter(logger, nil) // nil for real extractor
+	// PDF parser
+	pdfParser := bankparser.NewPDF(logger)
 	pdfParser.SetCategorizer(cat)
 	parsers[PDF] = pdfParser
 

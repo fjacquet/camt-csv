@@ -1,0 +1,6 @@
+Status,Date,ValueDate,Name,PartyName,PartyIBAN,Description,RemittanceInfo,Amount,CreditDebit,Currency,Product,AmountExclTax,TaxRate,InvestmentType,Number,Category,Type,Fund,NumberOfShares,Fees,IBAN,EntryReference,Reference,AccountServicer,BankTxCode,OriginalCurrency,OriginalAmount,ExchangeRate,(AccountKey)
+BOOK,05.01.2026,05.01.2026,Reka,Reka,,Reka Berne,,1000.00,CRDT,CHF,,0.00,0.00,,,In Reka,,,0,0.00,112223334,,,,,,0.00,0.00,
+BOOK,02.06.2026,02.06.2026,Reka,Reka,,"Achat chez Schweizer Reisekasse (Reka) Genossenschaft, Bern",,-995.80,DBIT,CHF,,0.00,0.00,,,Uncategorized,,,0,0.00,112223334,,,,,,0.00,0.00,
+BOOK,02.06.2026,02.06.2026,Reka,Reka,,"Remboursement de Schweizer Reisekasse (Reka) Genossenschaft, Bern",,995.80,CRDT,CHF,,0.00,0.00,,,In Reka,,,0,0.00,112223334,,,,,,0.00,0.00,
+BOOK,07.07.2026,07.07.2026,Bahn Exemple,Bahn Exemple,,"Achat chez Bahn Exemple, Modeleville",,-33.00,DBIT,CHF,,0.00,0.00,,,Out Train,,,0,0.00,112223334,,,,,,0.00,0.00,
+BOOK,02.11.2026,02.11.2026,Reka,Reka,,Frais pour la carte principale,,-12.00,DBIT,CHF,,0.00,0.00,,,Uncategorized,,,0,0.00,112223334,,,,,,0.00,0.00,
