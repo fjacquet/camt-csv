@@ -69,3 +69,10 @@ XBBB,Retrait du staking,"2",,"4,00 EUR",,"8 avr. 2031, 00:00:00"
 	}
 	assert.Equal(t, []any{"staking", 2}, left)
 }
+
+func TestCryptoRejectsUnknownKinds(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), "XBBB,Envoi,\"2\",,\"4,00 EUR\",,\"9 mai 2031, 00:00:00\"\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
+}

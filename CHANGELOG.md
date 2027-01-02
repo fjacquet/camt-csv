@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mapping learnt for the sale of a coin belongs in the creditors now.
 - Revolut Crypto: coins put at stake or taken back are left out and counted in the log; before, they were written as
   money out.
+- Revolut Crypto: a row of another kind than a buy, a sale, a staking reward or a stake is rejected; before, it was
+  written as money out.
 - Selma exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and the
   command ends with status 1. A file above 10 MB or 5,000 rows is refused.
 - Selma: a number of shares or an amount with its thousands apart (`1'000`), and a date with a time, are read; before,
