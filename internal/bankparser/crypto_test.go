@@ -76,3 +76,10 @@ func TestCryptoRejectsUnknownKinds(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
 }
+
+func TestCryptoReadsNoBreakSpaces(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), "XBBB,Achat,\"1\",,\"1\u00a0500,00\u00a0EUR\",,\"10 juin 2031, 00:00:00\"\n")
+
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "-1500", parsed.Transactions[0].Amount.String())
+}
