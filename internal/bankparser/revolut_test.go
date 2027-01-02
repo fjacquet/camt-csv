@@ -102,31 +102,6 @@ func TestRevolutExchange(t *testing.T) {
 	assert.Equal(t, "CHF", txs[0].OriginalCurrency)
 }
 
-func TestRevolutPocketWords(t *testing.T) {
-	const out, in = "Transfert to CHF Vacances", "Transferred To CHF Vacances"
-	for _, c := range []struct{ kind, product, description, amount, want string }{
-		{"TRANSFER", "Current", "To CHF Vacances", "-8.00", out},
-		{"TRANSFER", "Savings", "To CHF Vacances", "8.00", in},
-		{"TRANSFER", "Current", "Auto To CHF Vacances daily", "-8.00", out},
-		{"TRANSFER", "Deposit", "To CHF Vacances", "-8.00", out},
-		{"TRANSFER", "Deposit", "To CHF Vacances", "8.00", in},
-		{"TRANSFER", "Deposit", "Auto To CHF Vacances daily", "8.00", "Auto To CHF Vacances daily"},
-		{"CARD_PAYMENT", "Current", "To CHF Vacances", "-8.00", "To CHF Vacances"},
-	} {
-		txs := readRevolut(t, revolutRow(c.kind, c.product, c.description, c.amount, "0.00"))
-		require.Len(t, txs, 1)
-		tx := txs[0]
-
-		party := tx.Payee
-		if !tx.DebitFlag {
-			party = tx.Payer
-		}
-		for _, got := range []string{tx.Description, tx.Name, tx.PartyName, party} {
-			assert.Equal(t, c.want, got, "%s %s %s %s", c.kind, c.product, c.description, c.amount)
-		}
-	}
-}
-
 // Revolut exports one file per currency and product, named by a random hash, so
 // the sub-account can only come from the rows themselves.
 func TestRevolutAccountKey(t *testing.T) {

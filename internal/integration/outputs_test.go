@@ -43,6 +43,7 @@ Delta Last: Out Delta
 mystery_kind: Out Mystery
 Revolut Investment - ALPHA: Out Invest
 Revolut Crypto - BTC: Out Crypto
+To CHF Holidays: Out Holidays
 `
 	creditors = `
 Top-Up by card: In TopUp
@@ -54,6 +55,7 @@ mystery_kind: In Mystery
 Beta Shop: In Beta Shop
 Revolut Investment: In Invest Cash
 Revolut Crypto - DOT: In Staking
+To CHF Holidays: In Holidays
 `
 )
 

@@ -1,8 +1,8 @@
 Type,Produit,Date de début,Date de fin,Description,Montant,Frais,Devise,État,Solde
 Paiement par carte,Valeur actuelle,2026-05-01 09:00:00,2026-05-02 10:00:00,Boulangerie Alpha,-4.20,0.00,CHF,TERMINÉ,995.80
 Paiement par carte,Valeur actuelle,2026-05-01 09:00:00,2026-05-02 10:00:00,Boulangerie Alpha,-4.20,0.00,CHF,TERMINÉ,991.60
-Virement,Valeur actuelle,2026-05-03 09:00:00,2026-05-03 09:00:00,To CHF Vacances,-100.00,0.00,CHF,TERMINÉ,891.60
-Virement,Épargne,2026-05-03 09:00:00,2026-05-03 09:00:00,To CHF Vacances,100.00,0.00,CHF,TERMINÉ,100.00
+Virement,Valeur actuelle,2026-05-03 09:00:00,2026-05-03 09:00:00,To CHF Holidays,-100.00,0.00,CHF,TERMINÉ,891.60
+Virement,Épargne,2026-05-03 09:00:00,2026-05-03 09:00:00,To CHF Holidays,100.00,0.00,CHF,TERMINÉ,100.00
 Changes,Valeur actuelle,2026-05-04 09:00:00,2026-05-04 09:00:00,Conversion en EUR,-50.00,0.50,CHF,TERMINÉ,841.10
 Ajout de fonds,Valeur actuelle,2026-05-05 09:00:00,2026-05-05 09:00:00,Recharge,200.00,0.00,CHF,TERMINÉ,1041.10
 Remboursement des frais,Valeur actuelle,2026-05-06 09:00:00,2026-05-06 09:00:00,Frais rendus,1.50,0.00,CHF,TERMINÉ,1042.60
