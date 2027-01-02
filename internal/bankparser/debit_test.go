@@ -124,3 +124,10 @@ func TestDebitEmptyAmountIsRejected(t *testing.T) {
 	assert.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "amount"}}, parsed.Rejected)
 }
+
+func TestDebitUnknownCurrencyIsRejected(t *testing.T) {
+	parsed := readDebit(t, debitRow("14.02.2026", "-8,35"), "Kappa;14.02.2026;-1,10;ZZZZ;700003;R-3;Booked")
+
+	assert.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "currency"}}, parsed.Rejected)
+}
