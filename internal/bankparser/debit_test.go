@@ -103,3 +103,10 @@ func TestDebitUnreadableDateIsRejected(t *testing.T) {
 	assert.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "date"}}, parsed.Rejected)
 }
+
+func TestDebitEmptyDateIsRejected(t *testing.T) {
+	parsed := readDebit(t, debitRow("14.02.2026", "-8,35"), debitRow("", "-1,10"))
+
+	assert.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "date"}}, parsed.Rejected)
+}

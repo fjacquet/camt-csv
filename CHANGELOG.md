@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer fails the whole file; `--from debit` on a file without the columns of the export is an error, where it gave no
   rows before.
 - Visa Debit: a row whose date cannot be read is rejected with its line; before, it was written with the date of the day.
+- Visa Debit: a row without a date is rejected with its line; before, it was skipped in silence.
 - Revolut investment exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason,
   and the command ends with status 1. A file above 10 MB or 5,000 rows is refused. A ticker is written in capitals.
 - Revolut Invest: a sale or a fee of 1,000 or more, written with its thousands apart, is written; before, the sale was
