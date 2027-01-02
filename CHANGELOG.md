@@ -42,8 +42,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the shares were written as zero and the other two rows were dropped.
 - Selma: a duty that no trade can take is a row of its own, `stamp_duty`, in « Impôts »; before, one without a trade
   of its day was dropped.
-- Selma: several duties of one day for one security go each to their trade, by the number of shares; before, every
-  trade of the day was given the last one. A duty that cannot be told apart is a row of its own.
+- Selma: several duties of one day for one security go each to their trade; before, every trade of the day was given
+  the last one. A duty is found by its legal rate, 0.15 % or 0.075 % of the trade, whatever number of shares it names,
+  else by the number of shares. Several duties of one trade are summed in `Fees`. A duty that cannot be told apart is a
+  row of its own.
+- Selma: a row whose currency is empty or unknown is rejected.
 - Selma: a row whose number of shares cannot be read, or is negative, is rejected; before, a trade was written with
   zero shares, or with the negative number.
 - Selma: a row of an unknown kind, or of none, is rejected; before, it was written, and categorized by its text.
