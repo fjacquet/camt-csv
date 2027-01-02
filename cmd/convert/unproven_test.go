@@ -66,3 +66,25 @@ func TestGuessedPDFIsReported(t *testing.T) {
 		assert.Contains(t, string(data), `"guessed": true`)
 	})
 }
+
+// An unproven file with nothing to write says so: an older CSV may be taken for it.
+func TestUnprovenFileWithNoTransaction(t *testing.T) {
+	c := newTestContainer(t)
+	resolve, err := resolverFor(c, "pdf", c.GetLogger())
+	require.NoError(t, err)
+	input := filepath.Join(t.TempDir(), "in.pdf")
+	require.NoError(t, os.WriteFile(input, pdftest.PDF(t, "05.01.26 Boulangerie Alpha CHF 0.00\n"), 0o600))
+	res, err := resolve(input)
+	require.NoError(t, err)
+	root.ResetExitCode()
+	defer root.ResetExitCode()
+	logger := logging.NewMockLogger()
+	output := filepath.Join(t.TempDir(), "out.csv")
+
+	require.NoError(t, processFileWithErrorFormatted(
+		context.Background(), res.Parser, input, output, false, logger, c, "standard"))
+
+	assert.NoFileExists(t, output)
+	assert.Equal(t, 1, root.ExitCode())
+	assert.True(t, logger.HasEntry("WARN", noCSV))
+}

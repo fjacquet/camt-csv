@@ -16,6 +16,9 @@ import (
 // errInvalidFormat is returned when a file fails format validation.
 var errInvalidFormat = errors.New("file is not in a valid format")
 
+// noCSV warns that an older file at the output path is not of this run.
+const noCSV = "No transaction to write: no CSV was written, and an older file may stand at the output path"
+
 // processFile processes a single file using the given parser with formatter support.
 // Calls processFileWithErrorFormatted and calls log.Fatalf on error.
 func processFile(ctx context.Context, p parser.FullParser, inputFile, outputFile string, validate bool, log logging.Logger, c *container.Container, format string) {
@@ -81,8 +84,11 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 		root.SetExitCode(1)
 	}
 	if n == 0 {
-		if !parsed.Unproven {
+		switch {
+		case !parsed.Unproven:
 			log.Info("Conversion completed successfully!")
+		case len(parsed.Transactions) == 0:
+			log.Warn(noCSV)
 		}
 		return nil
 	}
@@ -91,7 +97,7 @@ func processFileWithErrorFormatted(ctx context.Context, p parser.FullParser, inp
 	parser.WarnRejected(log, inputFile, parsed.Rejected)
 	message := "Some rows could not be read"
 	if len(parsed.Transactions) == 0 {
-		message = "No transaction to write: no CSV was written, and an older file may stand at the output path"
+		message = noCSV
 	}
 	log.Warn(message, logging.Field{Key: "rejected", Value: n})
 	root.SetExitCode(1)
