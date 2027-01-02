@@ -58,8 +58,8 @@ camt-csv convert -i input_dir/ -o output.csv
 # Use iCompta output format (semicolon-delimited, default)
 camt-csv convert -i export.csv -o output.csv --format icompta
 
-# Enable AI categorization
-camt-csv --ai-enabled --auto-learn convert -i statement.xml -o output.csv
+# Enable AI categorization (needs an API key, see Configuration)
+CAMT_AI_ENABLED=true camt-csv convert -i statement.xml -o output.csv
 
 # Check version
 camt-csv --version
@@ -67,7 +67,7 @@ camt-csv --version
 
 `convert` detects the format automatically by offering each file to every
 parser in turn. Supported formats: CAMT.053 XML, PDF (including Viseca card
-statements), Revolut, Revolut Crypto, Revolut Investment, Selma, Viseca CSV,
+and Reka-Pay account statements), Revolut, Revolut Crypto, Revolut Investment, Selma, Viseca CSV,
 Crédit Agricole XLSX, Lendosphere XLSX, and generic debit CSV. Prefer the Viseca CSV export over the PDF statement
 when both are available — the export carries the merchant name, the
 foreign-currency detail and a stable transaction identifier that the PDF
@@ -75,12 +75,14 @@ does not.
 
 ## Configuration
 
-Settings can be provided via config file, environment variables, or CLI flags (highest precedence).
+Settings come from a config file and from environment variables, which take precedence over the file.
+The flags `--config`, `--log-level`, `--log-format`, `--csv-delimiter`, `--ai-enabled` and `--auto-learn` are
+accepted but currently have no effect.
 
 ```bash
 # Config file
 mkdir -p ~/.camt-csv
-cat > ~/.camt-csv/camt-csv.yaml << EOF
+cat > ~/.camt-csv/config.yaml << EOF
 log:
   level: "info"
 ai:
@@ -105,9 +107,9 @@ Five-tier strategy pattern for transaction categorization:
 2. **Name Families** - A branch never seen takes the category of the known names that read alike
 3. **Keyword Matching** - Pattern rules from `categories.yaml`
 4. **Semantic Search** - Vector embedding similarity matching
-5. **AI Fallback** - Gemini API for unknown transactions (optional, requires `--ai-enabled`)
+5. **AI Fallback** - Gemini API for unknown transactions (optional, requires `CAMT_AI_ENABLED=true`)
 
-When `--auto-learn` is enabled, AI results are saved directly to the main YAML files. When disabled (the default), AI suggestions are saved to staging files (`database/staging_creditors.yaml`, `database/staging_debtors.yaml`) for manual review.
+When `categorization.auto_learn` (`CAMT_CATEGORIZATION_AUTO_LEARN`) is enabled, AI results are saved directly to the main YAML files. When disabled (the default), AI suggestions are saved to staging files (`database/staging_creditors.yaml`, `database/staging_debtors.yaml`) for manual review.
 
 ## Documentation
 
