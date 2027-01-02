@@ -1,0 +1,46 @@
+package bankparser
+
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"fjacquet/camt-csv/internal/logging"
+	"fjacquet/camt-csv/internal/parser"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+const cryptoHeader = "Symbol,Type,Quantity,Price,Value,Fees,Date\n"
+
+func readCrypto(t *testing.T, logger logging.Logger, rows string) parser.Parsed {
+	t.Helper()
+	parsed, err := New(logger, "revolut-crypto", Crypto).
+		Parse(context.Background(), strings.NewReader(cryptoHeader+rows))
+	require.NoError(t, err)
+	return parsed
+}
+
+// cryptoWritten is what Crypto chooses of a transaction.
+func cryptoWritten(parsed parser.Parsed) []string {
+	var got []string
+	for _, tx := range parsed.Transactions {
+		got = append(got, strings.Join([]string{tx.Date.Format("01-02 15:04"), tx.Description, tx.PartyName, tx.Type,
+			tx.Investment, tx.Fund, tx.Amount.String(), tx.Currency, tx.Fees.String(), tx.CreditDebit}, "|"))
+	}
+	return got
+}
+
+func TestCryptoBuyAndReward(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), `XBBB,Achat,"1,50","2,00 EUR","3,00 EUR","0,10 EUR","3 janv. 2031, 10:11:12"
+XBBB,Récompense de staking,"0,004",,,,"4 févr. 2031, 00:00:00"
+XBBB,Achat,"1","0,00 EUR","0,00 EUR",,"5 févr. 2031, 00:00:00"
+`)
+
+	assert.Empty(t, parsed.Rejected)
+	assert.Equal(t, []string{
+		"01-03 10:11|Achat XBBB (1,50 XBBB)|Revolut Crypto - XBBB|Achat|XBBB|XBBB|-3|EUR|0.1|DBIT",
+		"02-04 00:00|Récompense de staking XBBB (0,004 XBBB)|Revolut Crypto - XBBB|Récompense de staking|XBBB|XBBB|0.004|XBBB|0|CRDT",
+	}, cryptoWritten(parsed))
+}
