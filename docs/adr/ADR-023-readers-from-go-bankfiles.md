@@ -51,7 +51,7 @@ What stays here: the categorizer, the formatters, iCompta, the AI and the batch.
 | PDF of another bank | payee and description with date and amount; money in has no name | without them; named |
 | PDF of another bank | the second of two equal payments dropped; rows sorted by date | both kept, in the order of the document |
 | PDF of another bank | always CHF; direction from words | the currency printed; a minus sign means money out |
-| PDF of another bank | no or uncertain amount, impossible date: a made-up value | rejected |
+| PDF of another bank | no or uncertain amount, impossible date: a made-up value | rejected: an amount is never guessed, so a row where it is not clear which number is the amount is rejected |
 | PDF of another bank | no payment: empty result | error |
 | CAMT.053 | money out with no payment method names the debtor | names the creditor |
 | CAMT.053 | `PartyIBAN` may be the customer's own | that of the other party, or empty |
