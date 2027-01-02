@@ -72,3 +72,10 @@ func TestInvestRejectsUnreadableAmountOrDate(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}, {Line: 3, Reason: "date"}}, parsed.Rejected)
 }
+
+func TestInvestRejectsUnknownKinds(t *testing.T) {
+	parsed := readInvest(t, "2031-02-05T10:00:00Z,XAAA,SPINOFF,1,,€2,EUR,1\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "kind"}}, parsed.Rejected)
+}
