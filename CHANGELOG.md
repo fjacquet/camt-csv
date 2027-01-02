@@ -31,6 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Crédit Agricole operation of amount zero is left out and counted; before, the whole file was refused.
 - With `--validate`, or a folder with `--from`, a workbook over the limits is said to be too large.
 - The opening balance of a Crédit Agricole account with a rejected row is no longer logged: it could only be wrong.
+- Nor is it when the period of the file is not known to reach the day of the printed balance: before, the wrong one was
+  logged.
+- A section of a Crédit Agricole file in another currency than the euro is rejected; before, its plain numbers were
+  written as euros.
 - The balance that was computed and logged for a Lendosphere export is no longer: the export prints none.
 
 #### CAMT.053
