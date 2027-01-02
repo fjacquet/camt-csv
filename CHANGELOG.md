@@ -136,6 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### PDF
 
+- The setting `parsers.pdf.ocr_enabled`, which did nothing, is removed. A configuration file that has it still loads.
 - PDF statements are read by go-bankfiles too; `--from pdf` covers Viseca, Reka and the statements of other banks.
   `pdftotext` (poppler) is no longer needed.
 - **Breaking**: a PDF whose rows nothing proves ends with status 1, the CSV being written: one of a bank that is not

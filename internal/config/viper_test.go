@@ -37,7 +37,6 @@ func TestInitializeConfig_Defaults(t *testing.T) {
 	assert.Equal(t, 0.8, config.Categorization.ConfidenceThreshold)
 	assert.False(t, config.Categorization.CaseSensitive)
 	assert.True(t, config.Parsers.CAMT.StrictValidation)
-	assert.False(t, config.Parsers.PDF.OCREnabled)
 	assert.True(t, config.Parsers.Revolut.DateFormatDetection)
 }
 
@@ -492,7 +491,6 @@ func clearTestEnvVars(t *testing.T) {
 		"CAMT_CATEGORIZATION_CONFIDENCE_THRESHOLD",
 		"CAMT_CATEGORIZATION_CASE_SENSITIVE",
 		"CAMT_PARSERS_CAMT_STRICT_VALIDATION",
-		"CAMT_PARSERS_PDF_OCR_ENABLED",
 		"CAMT_PARSERS_REVOLUT_DATE_FORMAT_DETECTION",
 		"GEMINI_API_KEY",
 		"CAMT_AI_API_KEY",
@@ -504,4 +502,16 @@ func clearTestEnvVars(t *testing.T) {
 			fmt.Printf("Warning: failed to unset environment variable %s: %v\n", envVar, err)
 		}
 	}
+}
+
+// A configuration file that still has the removed parsers.pdf.ocr_enabled loads.
+func TestConfigWithRemovedSettingLoads(t *testing.T) {
+	t.Chdir(t.TempDir())
+	t.Setenv("HOME", t.TempDir())
+	require.NoError(t, os.MkdirAll(".camt-csv", 0o750))
+	require.NoError(t, os.WriteFile(".camt-csv/config.yaml", []byte("parsers:\n  pdf:\n    ocr_enabled: true\n"), 0o600))
+
+	_, err := InitializeConfig()
+
+	require.NoError(t, err)
 }

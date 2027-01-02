@@ -166,7 +166,6 @@ All commands support these global flags and configuration options:
 | YAML Key | Environment Variable | CLI Flag | Default | Description |
 |----------|---------------------|----------|---------|-------------|
 | `parsers.camt.strict_validation` | `CAMT_PARSERS_CAMT_STRICT_VALIDATION` | - | `true` | Strict CAMT validation |
-| `parsers.pdf.ocr_enabled` | `CAMT_PARSERS_PDF_OCR_ENABLED` | - | `false` | Enable OCR for PDF |
 | `parsers.revolut.date_format_detection` | `CAMT_PARSERS_REVOLUT_DATE_FORMAT_DETECTION` | - | `true` | Auto-detect date format |
 
 ### Command-Specific Flags
@@ -242,8 +241,6 @@ staging:
 parsers:
   camt:
     strict_validation: true
-  pdf:
-    ocr_enabled: false
   revolut:
     date_format_detection: true
 ```

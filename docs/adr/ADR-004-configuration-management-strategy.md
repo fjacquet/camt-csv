@@ -233,8 +233,6 @@ categorization:
 parsers:
   camt:
     strict_validation: true
-  pdf:
-    ocr_enabled: false
   revolut:
     date_format_detection: true
 ```
