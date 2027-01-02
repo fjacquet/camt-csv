@@ -60,6 +60,7 @@ iCompta, the AI and the batch stay here.
 | Crypto | staking is money out | left out |
 | Crypto | unknown kind, unreadable cell, fee in another currency, reward of no coins: guessed or dropped | rejected |
 | Crypto | an amount with a no-break space: row dropped | read |
+| Crypto | a purchase of no value with a fee dropped | the fee alone, money out |
 | Selma | a duty without its trade dropped | a row of its own |
 | Selma | of several duties of a day, the last one on every trade | each with its trade, by legal rate first |
 | Selma | unknown kind, no valid ISIN, unreadable or negative shares, ragged row: guessed or dropped | rejected |

@@ -527,6 +527,7 @@ PDF.
 **Features**:
 
 - A buy is money out and a sale money in, each with its fees in `Fees`
+- A buy or a sale of no value that has a fee is written as the fee alone, money out
 - The amount of a staking reward is the number of coins
 - Coins put at stake or taken back are left out: they stay yours, and no money moves
 

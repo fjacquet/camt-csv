@@ -83,6 +83,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   amount.
 - An amount whose thousands are parted by a no-break space is read; before, the row was dropped.
 - A symbol is written in capitals.
+- A buy or a sale of no value that has a fee is written as the fee alone, money out, with `Fees` empty; before, the
+  purchase was dropped.
 - A file with a header only gives no rows and no error; before, it was an error.
 
 #### Selma

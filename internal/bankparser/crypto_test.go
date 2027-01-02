@@ -111,3 +111,16 @@ func TestCryptoRejectsAFeeInAnotherCurrency(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
 }
+
+// A trade of no value cannot be a transaction, but the fee paid for it is one.
+func TestCryptoTradeOfNoValueKeepsItsFee(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(), `XBBB,Achat,"1","0,00 EUR","0,00 EUR","2,00 EUR","14 oct. 2031, 00:00:00"
+XBBB,Vente,"1","0,00 EUR","0,00 EUR","0,30 EUR","15 oct. 2031, 00:00:00"
+`)
+
+	assert.Empty(t, parsed.Rejected)
+	assert.Equal(t, []string{
+		"10-14 00:00|Achat XBBB (1 XBBB)|Revolut Crypto - XBBB|Achat|XBBB|XBBB|-2|EUR|0|DBIT",
+		"10-15 00:00|Vente XBBB (1 XBBB)|Revolut Crypto - XBBB|Vente|XBBB|XBBB|-0.3|EUR|0|DBIT",
+	}, cryptoWritten(parsed))
+}
