@@ -17,6 +17,7 @@ import (
 	"fjacquet/camt-csv/internal/config"
 	"fjacquet/camt-csv/internal/container"
 	"fjacquet/camt-csv/internal/models"
+	"fjacquet/camt-csv/internal/parser"
 	"fjacquet/camt-csv/internal/pdftest"
 
 	"github.com/stretchr/testify/assert"
@@ -80,6 +81,7 @@ type outputCase struct {
 	rows      [][]string // of a workbook, built in place of a fixture
 	parser    container.ParserType
 	configure func(t *testing.T, cfg *config.Config)
+	rejected  []parser.Rejection // of a PDF fixture
 }
 
 func outputCases() []outputCase {
@@ -103,7 +105,9 @@ func outputCases() []outputCase {
 		// The PDF fixtures are the text of the document: see pdftest.PDF.
 		{name: "pdf_viseca", fixture: "pdf/viseca.txt", parser: container.PDF},
 		{name: "pdf_reka", fixture: "pdf/reka.txt", parser: container.PDF},
-		{name: "pdf_other_bank", fixture: "pdf/other_bank.txt", parser: container.PDF},
+		{name: "pdf_other_bank", fixture: "pdf/other_bank.txt", parser: container.PDF,
+			// No amount on the dated line.
+			rejected: []parser.Rejection{{Line: 10, Reason: "amount"}, {Line: 11, Reason: "amount"}}},
 	}
 }
 
@@ -148,7 +152,7 @@ func newApp(t *testing.T, c outputCase) *container.Container {
 }
 
 // parseFixture reads a fixture as the convert command does.
-func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Transaction) {
+func parseFixture(t *testing.T, c outputCase) (*container.Container, parser.Parsed) {
 	t.Helper()
 	app := newApp(t, c)
 	path := filepath.Join("testdata", c.fixture)
@@ -169,15 +173,18 @@ func parseFixture(t *testing.T, c outputCase) (*container.Container, []models.Tr
 	defer func() { require.NoError(t, f.Close()) }()
 
 	parsed, err := p.Parse(context.Background(), f)
-	transactions := parsed.Transactions
 	require.NoError(t, err)
-	return app, transactions
+	return app, parsed
 }
 
 func TestOutputs(t *testing.T) {
 	for _, c := range outputCases() {
 		t.Run(c.name, func(t *testing.T) {
-			app, transactions := parseFixture(t, c)
+			app, parsed := parseFixture(t, c)
+			transactions := parsed.Transactions
+			if c.parser == container.PDF {
+				assert.Equal(t, c.rejected, parsed.Rejected)
+			}
 			for _, format := range []string{"standard", "icompta"} {
 				f, err := app.GetFormatterRegistry().Get(format)
 				require.NoError(t, err)
@@ -257,8 +264,8 @@ func mask(t *testing.T, output string, delimiter rune, accounts []models.Transac
 func TestBookkeepingNumbersNeverChange(t *testing.T) {
 	var got strings.Builder
 	for _, c := range outputCases() {
-		_, transactions := parseFixture(t, c)
-		for _, tx := range transactions {
+		_, parsed := parseFixture(t, c)
+		for _, tx := range parsed.Transactions {
 			if tx.BookkeepingNumber != "" {
 				fmt.Fprintf(&got, "%s %s %s\n", c.name, tx.Date.Format(time.DateOnly), tx.BookkeepingNumber)
 			}
