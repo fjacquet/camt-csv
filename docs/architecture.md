@@ -264,6 +264,10 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 4. **SemanticStrategy**: Vector-based embedding similarity matching transactions to category concepts (local AI)
 5. **AIStrategy**: Gemini API fallback with rate limiting (optional, controlled by `autoLearnEnabled`)
 
+**Cleaning of names:**
+- Names are cleaned by [go-bankfiles](https://github.com/fjacquet/go-bankfiles), package `payee`, which talent uses too
+- A fault of cleaning is fixed there, with a test, whichever program showed it
+
 **AI Result Persistence:**
 - **Auto-learn ON**: AI results saved directly to `creditors.yaml`/`debtors.yaml` (with backups)
 - **Auto-learn OFF** (default): AI results saved to staging files (`staging_creditors.yaml`/`staging_debtors.yaml`) for manual review via `StagingStore`
