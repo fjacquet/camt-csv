@@ -20,7 +20,7 @@ categories:
       - spotify
       - netflix
       - apple music
-      - disney+
+      - disney plus
       - prime video
       - youtube premium
       - dropbox
@@ -510,7 +510,9 @@ categories:
 
   - name: Prêts
     keywords:
-      - prêt
+      - prêt hypothécaire
+      - prêt personnel
+      - prêt bancaire
       - crédit
       - leasing
       - cembra
@@ -735,7 +737,6 @@ categories:
       - transfert
       - virement interne
       - compte joint
-      - compte epargne
       - transfert revolut
       - top-up
 

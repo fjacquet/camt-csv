@@ -157,7 +157,7 @@ DirectStrategy (1.00) → FamilyStrategy (0.97) → KeywordStrategy (0.95) → S
 |------|-----------|-------|--------|
 | 1. Direct | Exact string match on party name | Instant | `database/creditors.yaml` / `database/debtors.yaml` |
 | 2. Family | Known names alike without shop number and town, or beginning alike | Instant | The two files above |
-| 3. Keyword | Regex/substring match | Fast | `database/categories.yaml` |
+| 3. Keyword | Whole words, without accents or signs | Fast | `database/categories.yaml` |
 | 4. Semantic | Cosine similarity on Gemini embeddings | Medium | Computed from `categories.yaml` |
 | 5. AI | Gemini generative API | Slow | Google Gemini API |
 

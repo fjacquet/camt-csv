@@ -31,10 +31,11 @@ go test -v -coverprofile=coverage.txt ./...         # Coverage profile
 The readers of bank files and the cleaning and filing of payees move to [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
 in `/Users/fjacquet/Projects/go-bankfiles`, shared with talent in `/Users/fjacquet/Projects/talent`; its design is in `docs/superpowers/specs/` there.
 PDF text will come from go-pdf, in `/Users/fjacquet/Projects/go-pdf`. What has moved is no longer changed here.
-The categorizer and the reader of Crédit Agricole clean names with its package `payee`: a fault of that cleaning is fixed in go-bankfiles, with a test.
+The filing of payees has moved: the categorizer uses its package `payee` for families and words. The cleaning of names has
+moved for the categorizer and the reader of Crédit Agricole only. A fault there is fixed in go-bankfiles, with a test.
 The readers of CAMT, debit and PDF still clean names here until they move, so a fault there is fixed here.
-The readers and the filing by families and words have not moved yet. Until then, a fault
-fixed in a reader or a filing rule here is looked for in talent too, and the other way round. iCompta, output formats, AI and batch stay here.
+The readers have not moved yet. Until then, a fault fixed in a reader here is looked for in talent too, and the other way round.
+iCompta, output formats, AI and batch stay here.
 
 ## Architecture Overview
 
@@ -113,8 +114,8 @@ New parsers are registered inline in `internal/container/container.go` (`NewCont
 **Five-Tier Categorization** (`internal/categorizer/`):
 
 1. Direct mapping - exact match from `database/creditors.yaml` / `database/debitors.yaml`
-2. Name families - the category of the known names that read alike without shop number and town, or that begin alike (`family.go`, ADR-022); the cleaning comes from `github.com/fjacquet/go-bankfiles/payee`
-3. Keyword matching - rules from `database/categories.yaml`, the town left out
+2. Name families - the category of the known names that read alike without shop number and town, or that begin alike (`family.go`, ADR-022); the rules come from `github.com/fjacquet/go-bankfiles/payee`
+3. Keyword matching - rules from `database/categories.yaml`, as whole words (`payee.WordsOf`): accents and signs do not count, the town is left out
 4. Semantic search - vector embedding similarity via Gemini embeddings (`semantic_strategy.go`)
 5. AI fallback - Gemini API via `AIClient` interface (testable abstraction)
 
