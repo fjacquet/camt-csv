@@ -105,3 +105,11 @@ func TestUnreadableRateOrOriginalAmountRejectsTheRow(t *testing.T) {
 	assert.Len(t, parsed.Transactions, 1)
 	assert.Equal(t, []parser.Rejection{{Line: 3, Reason: "amount"}, {Line: 4, Reason: "amount"}}, parsed.Rejected)
 }
+
+func TestVisecaPDFCurrencyAsPrinted(t *testing.T) {
+	parsed, err := parsePDFText(t, strings.Replace(visecaPage, "Montant         CHF", "Montant         EUR", 1))
+
+	require.NoError(t, err)
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "EUR", parsed.Transactions[0].Currency)
+}

@@ -83,6 +83,7 @@ here.
 | Crédit Agricole | the opening balance of an account logged, whatever was read | not logged for an account with a rejected row |
 | Lendosphere | a balance computed from the rows and logged | not logged |
 | Viseca PDF | an unreadable rate, fee or original amount: written without it | rejected |
+| Viseca PDF | always CHF | the currency that is printed; none printed: rows rejected |
 
 The [change log](https://github.com/fjacquet/camt-csv/blob/main/CHANGELOG.md) says each of them in full.
 
