@@ -176,3 +176,15 @@ func TestSelmaDutyWithoutATradeIsARow(t *testing.T) {
 		"93|09-01|09-01|stamp_duty|XX0000000009|Tax|Impôts|XX0000000009|-0.33|0|0|DBIT",
 	}, written(parsed.Transactions))
 }
+
+func TestSelmaDutiesGoEachToTheirTrade(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), `2031-10-01,trade,94,XX0000000009,-40,CHF,2
+2031-10-01,trade,95,XX0000000009,-70,CHF,3
+2031-10-01,stamp_duty,96,XX0000000009,-0.06,CHF,2
+2031-10-01,stamp_duty,97,XX0000000009,-0.11,CHF,3
+`)
+
+	require.Len(t, parsed.Transactions, 2)
+	assert.Equal(t, "-0.06", parsed.Transactions[0].Fees.String())
+	assert.Equal(t, "-0.11", parsed.Transactions[1].Fees.String())
+}

@@ -1,8 +1,10 @@
 Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;SplitTaxRate;Type;ValueDate;CreditDebit;BookkeepingNumber;InvestmentType;Fund;NumberOfShares;Fees;Recipient;Number;TaxRate
 05.01.2026;Selma;5000.00;cash_transfer;cleared;Revenus Financiers;5000.00;0.00;0.00;;05.01.2026;CRDT;1000001;;;;;;*;
 06.01.2026;Made Up Fund;-1000.50;Buy XX0000000001;cleared;Investissements;-1000.50;0.00;0.00;;06.01.2026;DBIT;1000002;Buy;XX0000000001-Made Up Fund;10;-0.75;;*;
-07.01.2026;XX0000000002;-500.00;Buy XX0000000002;cleared;Investissements;-500.00;0.00;0.00;;07.01.2026;DBIT;1000004;Buy;XX0000000002;2.5;-0.45;;*;
-07.01.2026;XX0000000002;-500.00;Buy XX0000000002;cleared;Investissements;-500.00;0.00;0.00;;07.01.2026;DBIT;1000007;Buy;XX0000000002;2.5;-0.45;;*;
+07.01.2026;XX0000000002;-500.00;Buy XX0000000002;cleared;Investissements;-500.00;0.00;0.00;;07.01.2026;DBIT;1000004;Buy;XX0000000002;2.5;;;*;
+07.01.2026;XX0000000002;-0.30;stamp_duty;cleared;Impôts;-0.30;0.00;0.00;;07.01.2026;DBIT;1000005;Tax;XX0000000002;;;;*;
+07.01.2026;XX0000000002;-0.45;stamp_duty;cleared;Impôts;-0.45;0.00;0.00;;07.01.2026;DBIT;1000006;Tax;XX0000000002;;;;*;
+07.01.2026;XX0000000002;-500.00;Buy XX0000000002;cleared;Investissements;-500.00;0.00;0.00;;07.01.2026;DBIT;1000007;Buy;XX0000000002;2.5;;;*;
 08.01.2026;XX0000000003;-0.20;stamp_duty;cleared;Impôts;-0.20;0.00;0.00;;08.01.2026;DBIT;1000008;Tax;XX0000000003;;;;*;
 09.01.2026;XX0000000003;250.00;Sell XX0000000003;cleared;Investissements;250.00;0.00;0.00;;09.01.2026;CRDT;1000009;Sell;XX0000000003;-1.25;;;*;
 10.01.2026;;-10.00;Buy ;cleared;Investissements;-10.00;0.00;0.00;;10.01.2026;DBIT;1000010;Buy;;1;;;*;
