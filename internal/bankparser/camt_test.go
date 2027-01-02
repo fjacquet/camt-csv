@@ -324,3 +324,21 @@ func TestSetTransactionTypeFromDescription(t *testing.T) {
 		})
 	}
 }
+
+// An entry with no money or no date is not written, and the log counts it.
+func TestCAMTLeftOutCounts(t *testing.T) {
+	logger := logging.NewMockLogger()
+	parsed, err := NewCAMT(logger).Parse(context.Background(), strings.NewReader(camtFile(camtStmt(ownAccount,
+		camtEntry("0.00", "DBIT", "ZERO", ""),
+		`<Ntry><Amt Ccy="CHF">1.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts>PDNG</Sts></Ntry>`))))
+
+	require.NoError(t, err)
+	assert.Empty(t, parsed.Transactions)
+	var counts []any
+	for _, e := range logger.GetEntries() {
+		if e.Message == "Rows left out" {
+			counts = append(counts, e.Fields[0].Value, e.Fields[1].Value)
+		}
+	}
+	assert.Equal(t, []any{"amount zero", 1, "no date", 1}, counts)
+}

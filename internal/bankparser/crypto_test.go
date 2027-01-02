@@ -103,3 +103,11 @@ func TestCryptoRejectsAnEmptyReward(t *testing.T) {
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "quantity"}}, parsed.Rejected)
 }
+
+func TestCryptoRejectsAFeeInAnotherCurrency(t *testing.T) {
+	parsed := readCrypto(t, logging.NewMockLogger(),
+		"XBBB,Achat,\"1\",,\"4,00 EUR\",\"0,10 CHF\",\"13 sept. 2031, 00:00:00\"\n")
+
+	assert.Empty(t, parsed.Transactions)
+	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "amount"}}, parsed.Rejected)
+}

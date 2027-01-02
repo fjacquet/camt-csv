@@ -111,3 +111,12 @@ func TestInvestKeepsARowWithAnUnreadablePrice(t *testing.T) {
 	assert.True(t, parsed.Transactions[0].AmountExclTax.IsZero())
 	assert.Equal(t, "1", parsed.Transactions[0].ExchangeRate.String())
 }
+
+// A custody fee written negative is money out, and its Fees are positive.
+func TestInvestNegativeCustodyFee(t *testing.T) {
+	parsed := readInvest(t, "2031-03-01T10:00:00Z,,CUSTODY_FEE,,,-€0.20,EUR,1\n")
+
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "-0.2", parsed.Transactions[0].Amount.String())
+	assert.Equal(t, "0.2", parsed.Transactions[0].Fees.String())
+}
