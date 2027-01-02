@@ -1,6 +1,7 @@
 package bankparser
 
 import (
+	"strings"
 	"time"
 
 	"fjacquet/camt-csv/internal/models"
@@ -70,6 +71,93 @@ func Viseca(keepPayments bool) Converter {
 		}
 		return []models.Transaction{tx}, "", nil
 	}
+}
+
+// Revolut converts a row of the export of a Revolut account. Only completed rows
+// are written.
+func Revolut(_ statement.Statement, row statement.Row) ([]models.Transaction, string, error) {
+	if row.Pending != "" {
+		return nil, "not completed", nil
+	}
+	if row.Amount.IsZero() {
+		return nil, "amount zero", nil
+	}
+
+	booked, err := time.Parse(time.DateOnly, row.BookedOn)
+	if err != nil {
+		return nil, "", err
+	}
+	operated, err := dateOf(row)
+	if err != nil {
+		return nil, "", err
+	}
+
+	name, description := row.Bank.Name, row.Text
+	if words := pocketWords(row); words != "" {
+		name, description = words, words
+	}
+
+	// The fee is part of row.Amount, and Fees stays empty: iCompta reads it only
+	// on investments, so the balance would lose it.
+	builder := models.NewTransactionBuilder().
+		WithStatus(models.StatusCompleted).
+		WithDatetime(booked).
+		WithValueDatetime(operated).
+		WithDescription(description).
+		WithAmount(row.Amount, row.Currency).
+		WithPartyName(name).
+		WithType(row.Bank.Type).
+		WithInvestment(row.Bank.Type).
+		WithProduct(row.Bank.Product).
+		WithAccountKey(revolutAccountKey(row.Bank.Product, row.Currency))
+	if row.Bank.Type == "EXCHANGE" {
+		builder = builder.WithOriginalAmount(row.Amount.Abs(), row.Currency)
+	}
+	if row.Amount.IsNegative() {
+		builder = builder.AsDebit().WithPayee(name, "")
+	} else {
+		builder = builder.AsCredit().WithPayer(name, "")
+	}
+
+	tx, err := builder.Build()
+	if err != nil {
+		return nil, "", err
+	}
+	return []models.Transaction{tx}, "", nil
+}
+
+// pocketWords is what is written for a transfer to the pocket "CHF Vacances",
+// or "" for any other row. The learnt mappings know these words.
+func pocketWords(row statement.Row) string {
+	const pocket = "To CHF Vacances"
+	const out, in = "Transfert to CHF Vacances", "Transferred To CHF Vacances"
+	if row.Bank.Type != "TRANSFER" || !strings.Contains(row.Bank.Name, pocket) {
+		return ""
+	}
+	switch {
+	case row.Bank.Product == "CURRENT":
+		return out
+	case row.Bank.Product == "SAVINGS":
+		return in
+	case row.Bank.Name != pocket:
+		return ""
+	case row.Amount.IsNegative():
+		return out
+	default:
+		return in
+	}
+}
+
+// revolutAccountKey names the Revolut sub-account a row belongs to. Revolut
+// exports one file per product and currency under a random file name, so the row
+// is the only place the account is stated: revolut-chf, revolut-eur,
+// revolut-chf-savings.
+func revolutAccountKey(product, currency string) string {
+	key := "revolut-" + strings.ToLower(currency)
+	if p := strings.ToLower(product); p != "" && p != "current" {
+		key += "-" + p
+	}
+	return key
 }
 
 // dateOf is when the payment was made, with its time of day where the file gives
