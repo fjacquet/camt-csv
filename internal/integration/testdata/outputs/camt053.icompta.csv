@@ -26,8 +26,6 @@ Date;Name;Amount;Description;Status;Category;SplitAmount;SplitAmountExclTax;Spli
 03.08.2026;Phi Booking Date Only;-41.00;Phi Booking Date Only;cleared;Uncategorized;-41.00;0.00;0.00;;03.08.2026;DBIT;SVC-025;;;;;;;
 03.08.2026;Chi Abroad;-42.00;PMT CARTE Chi Abroad;cleared;Uncategorized;-42.00;0.00;0.00;CB;04.08.2026;DBIT;SVC-026;;;;;Chi Abroad;;
 03.08.2026;Psi No Reference;-43.00;Psi No Reference;cleared;Uncategorized;-43.00;0.00;0.00;;04.08.2026;DBIT;;;;;;;;
-03.08.2026;Comma Amount;1234.50;Comma Amount;cleared;Uncategorized;1234.50;0.00;0.00;;04.08.2026;CRDT;SVC-030;;;;;;;
-03.08.2026;Unknown Indicator;44.00;Unknown Indicator;cleared;Uncategorized;44.00;0.00;0.00;;04.08.2026;CRDT;SVC-031;;;;;;;
 03.08.2026;Shared dinner;-45.00;Shared dinner;cleared;Uncategorized;-45.00;0.00;0.00;;04.08.2026;DBIT;SVC-032;;;;;;;
 03.08.2026;Alpha Bakery;-12.50;PMT CARTE Alpha Bakery;cleared;Out Alpha;-12.50;0.00;0.00;CB;04.08.2026;DBIT;SVC-101;;;;;Alpha Bakery;;
 03.08.2026;Own Account;100.00;VIRT BANC Own Account;cleared;Uncategorized;100.00;0.00;0.00;Virement;04.08.2026;CRDT;SVC-102;;;;;;;

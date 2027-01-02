@@ -10,8 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - CAMT.053 files are read by go-bankfiles. An entry that cannot be read is rejected with its line and reason, and the
-  command ends with status 1; one with no amount or currency was skipped with a warning before. A file above 10 MB or
-  5,000 entries, or with a document type, is refused. An entry without a status is `PDNG`.
+  command ends with status 1; one with no amount or currency was skipped with a warning before.
+- CAMT.053: an amount that is not written as ISO 20022 asks (`1'234,50`), or a `CdtDbtInd` that is neither `DBIT` nor
+  `CRDT`, is rejected; before, the amount was read anyway, and the entry written as money in.
+- CAMT.053: an entry in another currency than its account is rejected.
+- CAMT.053: a file above 10 MB or 5,000 rows, or with a document type, is refused.
+- CAMT.053: an entry without a status is pending: `PDNG`, and `pending` in the iCompta `Status` column. Before, the
+  status was empty, and iCompta's column said `cleared`.
 - CAMT.053, money out with no payment method in the text: the name is that of the creditor, no longer of the debtor,
   who is the customer. A mapping learnt under the former name no longer applies.
 - CAMT.053: an entry whose date has a time or a time zone, skipped before, is written.
