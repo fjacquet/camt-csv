@@ -78,7 +78,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 
     parsers := make(map[parser.ParserType]parser.FullParser)
     parsers[CAMT] = bankparser.NewCAMT(logger)
-    parsers[PDF] = pdfparser.NewAdapter(logger, nil)
+    parsers[PDF] = bankparser.NewPDF(logger)
     // ... other parsers, each given the categorizer with SetCategorizer
     
     return &Container{
@@ -182,8 +182,9 @@ internal/
 │   ├── securities.go      # Selma
 │   ├── invest.go          # Revolut Invest
 │   ├── crypto.go          # Revolut Crypto
-│   └── workbooks.go       # Crédit Agricole and Lendosphere XLSX
-└── pdfparser/             # PDF statements
+│   ├── workbooks.go       # Crédit Agricole and Lendosphere XLSX
+│   └── pdf.go             # Viseca, Reka and other PDF statements
+└── pdftest/               # Made-up PDF files for tests
 ```
 
 **The way of a file:**
@@ -200,7 +201,9 @@ flowchart LR
 `Adapter.Parse` gives each row to the `Converter` of its format, puts the transactions back in the order of the file,
 categorizes them, and passes on the rejected rows with their line and reason. A converter that leaves a row out says
 why, and the log counts these rows. A workbook is read whole to tell its bank, since its first bytes do not say it.
-PDF is still read here, and rejects no row one by one.
+A PDF is one format whose converter depends on the bank that the library found. It also says whether its rows are
+proven: `Parsed.Unproven`, `Guessed` and `Gaps`, which the commands warn about, write to the manifest and answer with
+status 1.
 
 ### Categorization Layer
 
@@ -268,7 +271,6 @@ func (c *Categorizer) Categorize(ctx context.Context, tx Transaction) (Category,
 - The rules of families and of words are those of go-bankfiles' `payee`; camt-csv keeps the order of its steps and its mappings
 - The categorizer, and the library for the rows of Crédit Agricole, clean names with [go-bankfiles](https://github.com/fjacquet/go-bankfiles),
   package `payee`, which talent uses too; a fault there is fixed there, with a test, whichever program showed it
-- The PDF reader still cleans names here until it moves, so a fault there is fixed here
 
 **AI Result Persistence:**
 - **Auto-learn ON**: AI results saved directly to `creditors.yaml`/`debtors.yaml` (with backups)
@@ -379,48 +381,15 @@ func (t *Transaction) GetAmountAsFloat() float64 {
 
 ### Custom Error Types
 
-`internal/parsererror` holds one type, used by the PDF parser. The other formats report a row that cannot be read as a
-`parser.Rejection` (line and reason).
-```go
-// Base parsing error with context
-type ParseError struct {
-    Parser string
-    Field  string
-    Value  string
-    Err    error
-}
-
-func (e *ParseError) Error() string {
-    return fmt.Sprintf("%s: failed to parse %s='%s': %v", 
-        e.Parser, e.Field, e.Value, e.Err)
-}
-
-func (e *ParseError) Unwrap() error {
-    return e.Err
-}
-```
-
-### Error Handling Patterns
+A row that cannot be read is a `parser.Rejection` (line and reason), and rows that nothing proves are said by
+`Parsed.Unproven`. An error means that the whole file failed; it is wrapped with `%w`, so that `errors.Is` finds the
+one of the library.
 
 **Pattern 1: Unrecoverable Errors (Return)**
+
 ```go
 if err := json.Unmarshal(data, &document); err != nil {
-    return nil, &parsererror.ParseError{
-        Parser: "Example",
-        Field:  "document",
-        Err:    err,
-    }
-}
-```
-
-**Pattern 2: Recoverable Errors (Log and Continue)**
-```go
-amount, err := decimal.NewFromString(entry.Amt.Value)
-if err != nil {
-    p.logger.Warn("Failed to parse amount, using zero",
-        logging.Field{Key: "value", Value: entry.Amt.Value},
-        logging.Field{Key: "error", Value: err})
-    amount = decimal.Zero
+    return fmt.Errorf("read document: %w", err)
 }
 ```
 

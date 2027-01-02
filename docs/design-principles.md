@@ -291,24 +291,10 @@ type OutputFormatter interface {
 
 **Implementation**:
 
-- **Custom Error Types**: Comprehensive error types in `internal/parsererror/`
-  - `ParseError`: General parsing failures with parser, field, and value context
 - **Error Wrapping**: Proper error context using `fmt.Errorf` with `%w` verb
 - **Error Inspection**: Use of `errors.Is` and `errors.As` for error type checking
 - **Graceful Degradation**: Log warnings for recoverable issues, return errors for unrecoverable ones
 - **Resource Cleanup**: Proper cleanup in error scenarios with `defer` statements
-
-**Example**:
-```go
-if err != nil {
-    return nil, &parsererror.ParseError{
-        Parser: "PDF",
-        Field:  "amount",
-        Value:  rawValue,
-        Err:    err,
-    }
-}
-```
 
 **Benefits**:
 

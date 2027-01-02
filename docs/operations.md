@@ -73,7 +73,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     -o camt-csv .
 
 FROM alpine:3.21
-RUN apk --no-cache add ca-certificates poppler-utils
+RUN apk --no-cache add ca-certificates
 RUN adduser -D -g '' appuser
 WORKDIR /app
 COPY --from=builder /app/camt-csv .

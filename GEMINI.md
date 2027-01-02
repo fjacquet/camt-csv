@@ -133,14 +133,14 @@ Launching external processes with user input is risky. If you must do so, never 
 **Bad:**
 
 ```go
-out, err := exec.Command("bash", "-c", "pdftotext " + userInput).Output()
+out, err := exec.Command("bash", "-c", "file " + userInput).Output()
 ```
 
 **Good:**
 
 ```go
 // Arguments are passed separately and not interpreted by the shell.
-cmd := exec.Command("pdftotext", "-layout", "-raw", pdfFile, tempFile)
+cmd := exec.Command("file", "--brief", path)
 err := cmd.Run()
 ```
 

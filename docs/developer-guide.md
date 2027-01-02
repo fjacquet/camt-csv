@@ -19,7 +19,6 @@
 
 - **Go, at least the version of the `go` line in `go.mod`**: [Download Go](https://golang.org/dl/)
 - **Git**: For version control
-- **pdftotext**: For PDF processing (`brew install poppler` on macOS)
 - **golangci-lint**: For code quality checks
 - **IDE/Editor**: VS Code, GoLand, or similar with Go support
 
@@ -59,7 +58,7 @@ camt-csv/
 │   ├── logging/           # Logging abstraction
 │   ├── container/         # Dependency injection
 │   ├── bankparser/        # Formats read by go-bankfiles
-│   └── ...                # PDF parser, formatters, batch
+│   └── ...                # formatters, batch
 ├── database/              # Configuration YAML files
 ├── docs/                  # Documentation
 ├── samples/               # Sample input files
@@ -376,8 +375,8 @@ file to each `ValidateFormat` and the source of the `--from` values: a parser mi
 
 `README.md`, `docs/user-guide.md` and `CHANGELOG.md`.
 
-PDF is still read here (`pdfparser`) until it moves to the library. Its adapter embeds `parser.BaseParser` and returns
-`parser.Parsed`.
+PDF is one format with several banks: `bankparser.NewPDF` picks the converter from the format that the library found.
+Tests write their PDF files from text with `internal/pdftest`.
 
 ## Adding Categorization Strategies
 
