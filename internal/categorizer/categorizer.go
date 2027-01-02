@@ -106,8 +106,8 @@ func NewCategorizer(chatClient, embeddingClient AIClient, store CategoryStoreInt
 	for _, cat := range c.categories {
 		c.knownCategories[strings.ToLower(strings.TrimSpace(cat.Name))] = cat.Name
 	}
-	if len(c.knownCategories) == 0 && chatClient != nil {
-		c.logger.Warn("No categories loaded from categories.yaml; AI answers will not be validated")
+	if len(c.knownCategories) == 0 {
+		c.logger.Warn("No categories loaded from categories.yaml: keyword rules are off and AI answers are not validated")
 	}
 
 	// Load creditor mappings

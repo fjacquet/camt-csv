@@ -159,8 +159,8 @@ func TestCAMTStatus(t *testing.T) {
 	for _, tx := range parsed.Transactions {
 		got = append(got, tx.Status)
 	}
-	// Without a date, or with no money, an entry is left out.
-	assert.Equal(t, []string{"BOOK", "PDNG", "INFO"}, got)
+	// Without a date, with no money, or for information only, an entry is left out.
+	assert.Equal(t, []string{"BOOK", "PDNG"}, got)
 	assert.Empty(t, parsed.Rejected)
 }
 

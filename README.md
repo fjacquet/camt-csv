@@ -95,7 +95,7 @@ categorization:
 EOF
 
 # Environment variables
-export GEMINI_API_KEY=your_api_key_here
+export GEMINI_API_KEY=your_api_key_here   # OPENROUTER_API_KEY when ai.provider is openrouter
 export CAMT_AI_ENABLED=true
 export CAMT_LOG_LEVEL=debug
 ```

@@ -24,6 +24,10 @@ func CAMT(s statement.Statement, row statement.Row) ([]models.Transaction, strin
 	if row.Amount.IsZero() {
 		return nil, "amount zero", nil
 	}
+	// INFO and FUTR entries move no money: iCompta must not count them.
+	if row.Pending == "info" || row.Pending == "futr" {
+		return nil, "not booked: " + row.Pending, nil
+	}
 	// The library reads an entry that is not booked without any date.
 	day := row.BookedOn
 	if day == "" {
