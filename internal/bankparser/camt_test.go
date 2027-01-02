@@ -226,6 +226,20 @@ func TestCAMTValidateFormat(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestCAMTISO88591(t *testing.T) {
+	document := strings.Replace(camtFile(camtStmt(ownAccount, camtEntry("3.40", "DBIT", "REF-1",
+		"<AddtlNtryInf>Invented Caf\xe9</AddtlNtryInf>"))), "UTF-8", "ISO-8859-1", 1)
+	file := filepath.Join(t.TempDir(), "in.xml")
+	require.NoError(t, os.WriteFile(file, []byte(document), 0o600))
+
+	valid, err := NewCAMT(logging.NewMockLogger()).ValidateFormat(file)
+	require.NoError(t, err)
+	assert.True(t, valid)
+	parsed := readCAMT(t, document)
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "Invented Café", parsed.Transactions[0].Name)
+}
+
 type recordingCategorizer struct {
 	parties, dates, infos []string
 }
