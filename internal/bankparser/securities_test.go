@@ -68,13 +68,13 @@ func TestSelmaKinds(t *testing.T) {
 func TestSelmaJoinedTaxIsARowAtItsOwnLine(t *testing.T) {
 	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), `2031-05-01,dividend,81,XX0000000009,20,CHF,6
 2031-05-01,selma_fee,82,,-1,CHF,
-2031-05-01,withholding_tax,83,XX0000000009,-7,CHF,
+2031-05-01,withholding_tax,83,XX0000000009,-7,CHF,6
 `)
 
 	assert.Equal(t, []string{
 		"81|05-01|05-01|dividend|XX0000000009|Dividend|Revenus Financiers|XX0000000009|20|0|6|CRDT",
 		"82|05-01|05-01|selma_fee|Selma|Expense|Frais Bancaires||-1|0|0|DBIT",
-		"83|05-01|05-01|withholding_tax|XX0000000009|Tax|Impôts|XX0000000009|-7|0|0|DBIT",
+		"83|05-01|05-01|withholding_tax|XX0000000009|Tax|Impôts|XX0000000009|-7|0|6|DBIT",
 	}, written(parsed.Transactions))
 }
 
@@ -245,4 +245,15 @@ func TestSelmaRejectsRaggedRows(t *testing.T) {
 
 	assert.Empty(t, parsed.Transactions)
 	assert.Equal(t, []parser.Rejection{{Line: 2, Reason: "row"}, {Line: 3, Reason: "row"}}, parsed.Rejected)
+}
+
+func TestSelmaDutiesOfOneTradeAreSummed(t *testing.T) {
+	parsed := readSelma(t, NewSelma(logging.NewMockLogger()), `2031-12-01,trade,107,XX0000000009,-40,CHF,2
+2031-12-01,stamp_duty,108,XX0000000009,-0.5,CHF,
+2031-12-01,stamp_duty,109,XX0000000009,-0.7,CHF,
+`)
+
+	require.Len(t, parsed.Transactions, 1)
+	assert.Equal(t, "-40", parsed.Transactions[0].Amount.String())
+	assert.Equal(t, "-1.2", parsed.Transactions[0].Fees.String())
 }

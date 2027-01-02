@@ -80,7 +80,7 @@ func apart(row statement.Row) []statement.Row {
 		rows = append(rows, statement.Row{
 			Line: c.Line, OperatedOn: row.OperatedOn, Currency: row.Currency, Amount: c.Amount,
 			Security: &statement.Movement{ISIN: security.ISIN},
-			Bank:     statement.Bank{Type: c.Kind, Number: c.Number},
+			Bank:     statement.Bank{Type: c.Kind, Number: c.Number, Quantity: c.Quantity},
 		})
 	}
 	security.Attached = slices.DeleteFunc(slices.Clone(security.Attached), isWithholding)
