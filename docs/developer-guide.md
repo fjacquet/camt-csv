@@ -17,7 +17,7 @@
 
 ### Prerequisites
 
-- **Go 1.27.2 or higher**: [Download Go](https://golang.org/dl/)
+- **Go, at least the version of the `go` line in `go.mod`**: [Download Go](https://golang.org/dl/)
 - **Git**: For version control
 - **pdftotext**: For PDF processing (`brew install poppler` on macOS)
 - **golangci-lint**: For code quality checks

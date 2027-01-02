@@ -19,11 +19,11 @@ tests/
 
 ## Commands
 
-# Add commands for Go 1.22+
+# Add commands for Go
 
 ## Code Style
 
-Go 1.22+: Follow standard conventions
+Go (see the `go` line in `go.mod`): Follow standard conventions
 
 ## Go Development Guidelines
 
