@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   written.
 - Selma: a row whose date or amount cannot be read is rejected with its line; before, it was dropped with a warning,
   or in silence without a date.
+- Selma: a trade without shares or without an amount is rejected; before, it was written without shares, or dropped.
 - CAMT.053 files are read by go-bankfiles. An entry that cannot be read is rejected with its line and reason, and the
   command ends with status 1; one with no amount or currency was skipped with a warning before.
 - CAMT.053: an amount that is not written as ISO 20022 asks (`1'234,50`), or a `CdtDbtInd` that is neither `DBIT` nor
