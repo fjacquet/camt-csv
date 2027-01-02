@@ -45,8 +45,6 @@ type Parser interface {
 	// the rows it could not read. An error never comes with transactions.
 	// It is responsible for understanding the specific input format (e.g., CAMT XML, PDF, CSV)
 	// and transforming it into the standardized Transaction structure.
-	// Implementations should return custom error types (e.g., InvalidFormatError, DataExtractionError)
-	// for specific parsing failures.
 	//
 	// Parameters:
 	//   - ctx: Context for cancellation and timeout control

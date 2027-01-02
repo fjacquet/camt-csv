@@ -161,7 +161,7 @@ func TestDebitFileFormats(t *testing.T) {
 	}
 }
 
-// A slash date is day first, unless most dates of the file can only be month first.
+// A slash date that fits both ways is day first.
 func TestDebitAmbiguousDateIsDayFirst(t *testing.T) {
 	parsed := readDebit(t, debitRow("03/04/2026", "-1,10"))
 

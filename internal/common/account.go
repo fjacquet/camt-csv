@@ -81,7 +81,7 @@ var (
 // AccountKeyFromFilename returns the number of the account a statement file
 // belongs to, or "" when its name carries none.
 //
-// The name is the fallback source: camtparser already reads the statement's
+// The name is the fallback source: the CAMT reader already puts the statement's
 // own <Stmt><Acct> into Transaction.IBAN, which wins where present, but PDF
 // and Selma carry no account, and parser.Parser.Parse takes an io.Reader with
 // no filename channel, so those formats are attributed from the file name.
