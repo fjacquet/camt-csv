@@ -9,7 +9,6 @@ import (
 	"os"
 
 	"fjacquet/camt-csv/internal/bankparser"
-	"fjacquet/camt-csv/internal/camtparser"
 	"fjacquet/camt-csv/internal/categorizer"
 	"fjacquet/camt-csv/internal/config"
 	"fjacquet/camt-csv/internal/creditagricoleparser"
@@ -159,7 +158,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers := make(map[ParserType]parser.FullParser)
 
 	// CAMT parser
-	camtParser := camtparser.NewAdapter(logger)
+	camtParser := bankparser.NewCAMT(logger)
 	camtParser.SetCategorizer(cat)
 	parsers[CAMT] = camtParser
 

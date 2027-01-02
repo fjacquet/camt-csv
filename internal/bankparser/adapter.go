@@ -32,6 +32,8 @@ type Adapter struct {
 	parser.BaseParser
 	format        string // as the library names it
 	toTransaction Converter
+	// partyName is what the categorizer is given of a transaction.
+	partyName func(models.Transaction) string
 }
 
 // New creates the adapter of one format of the library.
@@ -40,6 +42,7 @@ func New(logger logging.Logger, format string, toTransaction Converter) *Adapter
 		BaseParser:    parser.NewBaseParser(logger),
 		format:        format,
 		toTransaction: toTransaction,
+		partyName:     common.DefaultPartyName,
 	}
 }
 
@@ -82,8 +85,8 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 			logging.Field{Key: "count", Value: leftOut[why]})
 	}
 
-	transactions, err = common.ProcessTransactionsWithCategorizationStats(ctx, transactions,
-		a.GetLogger(), a.GetCategorizer(), a.format)
+	transactions, err = common.ProcessTransactionsWithPartyName(ctx, transactions,
+		a.GetLogger(), a.GetCategorizer(), a.format, a.partyName)
 	if err != nil {
 		return parser.Parsed{}, err
 	}
