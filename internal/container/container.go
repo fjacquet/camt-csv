@@ -21,7 +21,6 @@ import (
 	"fjacquet/camt-csv/internal/pdfparser"
 	"fjacquet/camt-csv/internal/revolutcryptoparser"
 	"fjacquet/camt-csv/internal/revolutinvestmentparser"
-	"fjacquet/camt-csv/internal/selmaparser"
 	"fjacquet/camt-csv/internal/store"
 )
 
@@ -183,7 +182,7 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	parsers[RevolutCrypto] = revolutCryptoParser
 
 	// Selma parser
-	selmaParser := selmaparser.NewAdapter(logger)
+	selmaParser := bankparser.NewSelma(logger)
 	selmaParser.SetCategorizer(cat)
 	if dbPath := cfg.Parsers.Selma.ICComptaDB; dbPath != "" {
 		names, err := icompta.SecurityNames(context.Background(), dbPath)

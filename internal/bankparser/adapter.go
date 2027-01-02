@@ -61,15 +61,17 @@ func (a *Adapter) Parse(ctx context.Context, r io.Reader) (parser.Parsed, error)
 	var rows []converted
 	leftOut := map[string]int{}
 	for _, s := range result.Statements {
-		for _, row := range s.Rows {
-			txs, why, err := a.toTransaction(s, row)
-			if err != nil {
-				return parser.Parsed{}, fmt.Errorf("line %d: %w", row.Line, err)
+		for _, joined := range s.Rows {
+			for _, row := range apart(joined) {
+				txs, why, err := a.toTransaction(s, row)
+				if err != nil {
+					return parser.Parsed{}, fmt.Errorf("line %d: %w", row.Line, err)
+				}
+				if why != "" {
+					leftOut[why]++
+				}
+				rows = append(rows, converted{row.Line, txs})
 			}
-			if why != "" {
-				leftOut[why]++
-			}
-			rows = append(rows, converted{row.Line, txs})
 		}
 	}
 	// The library groups the rows by account and currency.
