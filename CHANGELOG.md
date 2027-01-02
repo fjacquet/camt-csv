@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CAMT.053 files are read by go-bankfiles. An entry that cannot be read is rejected with its line and reason, and the
   command ends with status 1; one with no amount or currency was skipped with a warning before. A file above 10 MB or
   5,000 entries, or with a document type, is refused. An entry without a status is `PDNG`.
+- CAMT.053, money out with no payment method in the text: the name is that of the creditor, no longer of the debtor,
+  who is the customer. A mapping learnt under the former name no longer applies.
 - Revolut account exports are read by go-bankfiles. A row that cannot be read is rejected with its line and reason, and
   the command ends with status 1; a row with an unreadable fee, written with no fee before, is one. Rows of one day in a folder may come in another order.
   Products are written in capitals (`CURRENT`, `SAVINGS`), and a transfer to the pocket `CHF Vacances` has one name,
